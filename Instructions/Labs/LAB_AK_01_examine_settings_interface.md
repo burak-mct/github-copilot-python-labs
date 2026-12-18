@@ -44,7 +44,7 @@ Use the following steps to complete this section of the exercise:
     - Modify the **Eagerness** setting to adjust how proactively the AI offers suggestions. 
     - You can also use the **Snooze** button to temporarily pause inline suggestions for five-minute increments, and then select **Cancel Snooze** to resume them.
 
-1. To open the Chat view, select the **Toggle Chat** icon to the right of the **Quick Access** search bars. Or select **View > Chat**.
+1. To open the Chat view, select the **Toggle Chat** icon to the right of the **Quick Access** search bars. Or select **View > Chat**, or press **Ctrl+Alt+I** (macOS **⌃⌘I**).
 
      The Chat window is where you can interact with GitHub Copilot using natural language prompts. You can ask questions, request code suggestions, or get help with specific tasks.
 
@@ -72,9 +72,9 @@ Use the following steps to complete this section of the exercise:
 
     We recommend keeping the default settings during this training. This helps to ensure that you have the expected experience when working through the exercises. When you have completed the training, you can experiment with these settings to customize your experience.
 
-1. In the search bar at the top of the settings editor, type **GitHub Copilot Enable**.
+1. In the search bar at the top of the settings editor, search for `github.copilot.enable`.
 
-    You should now see the setting that can be used to enable or disable GitHub Copilot completions for specified languages.
+    You should now see the setting that enables or disables GitHub Copilot completions for specific languages.
 
 1. In the list of languages, select **markdown**.
 
@@ -94,7 +94,7 @@ GitHub Copilot's features are organized into the following categories:
 
 - Agents: An agent is an AI assistant that works autonomously to complete a coding task. Give it a high-level goal, and it breaks the goal into steps, edits files across your project, runs commands, and self-corrects when something goes wrong. Agents can run locally, in the background, or in the cloud.
 
-- Natural language chat: Visual Studio Code works with GitHub Copilot to provide multiple chat interfaces: Chat view, Quick Chat, and Inline Chat. The Chat view supports three modes (Ask, Plan, and Agent) that you can switch between during a conversation.
+- Natural language chat: Visual Studio Code works with GitHub Copilot to provide multiple chat interfaces: Chat view, Quick Chat, and Inline Chat. The Chat view has three built-in agents (Ask, Plan, and Agent). You can switch between them in the agent picker during a conversation.
 
 - Inline suggestions: GitHub Copilot provides two kinds of inline suggestions as you type. Ghost text suggestions provide dimmed code suggestions at your current cursor location. Next edit suggestions (NES) predict both the location and content of your next edit based on changes you're already making.
 
@@ -104,11 +104,11 @@ GitHub Copilot's productivity features are easy to access and fit seamlessly int
 
 ### Explore the Chat view features
 
-Visual Studio Code's Chat view provides a comprehensive interface for interacting with GitHub Copilot. The Chat view is a unified experience that supports Ask, Plan, and Agent modes, so you can switch between asking questions, planning a task, and running an agent all within the same conversation. The Chat view also provides features for managing your chat sessions, such as saving and loading chat history, adding context to your chats, and selecting different models for generating responses.
+Visual Studio Code's Chat view provides a comprehensive interface for interacting with GitHub Copilot. The Chat view is a unified experience that supports the Ask, Plan, and Agent agents, so you can switch between asking questions, planning a task, and running an agent all within the same conversation. The Chat view also provides features for managing your chat sessions, such as saving and loading chat history, adding context to your chats, and selecting different models for generating responses.
 
 Use the following steps to complete this section of the exercise:
 
-1. To toggle the Chat view from open to closed, select the **Toggle Chat** button (or press **Ctrl+Alt+I**).
+1. To toggle the Chat view from open to closed, select the **Toggle Chat** button (or press **Ctrl+Alt+I**, macOS **⌃⌘I**).
 
     The default location for the Chat view is the Secondary Side Bar on the right side of the Visual Studio Code window. A **Views and More Actions** button (three dots on the top menu of the Chat view) can be used to open a context menu with options for moving the Chat view to different locations, opening the Chat view in an editor tab, or opening it in a separate window.
 
@@ -124,15 +124,15 @@ Use the following steps to complete this section of the exercise:
 
     - Add Context button: The Add Context button is located in bottom section of the Chat view. You can use this button search for resources that add context to Chat session. The resources can be anything from internal project files to public repositories on GitHub that are external to your organization.
 
-    - Set Agent menu: The Set Agent dropdown menu is located to the right of the Add Context button (or to the right of the Start Voice Chat button if the VS Code Speech extension is installed). Based on your specific needs, you can choose between different modes of chat:
+    - Agent picker: Use the agent picker to choose the built-in agent for your chat. Based on your specific needs, you can choose between:
 
-        - **Ask**: Use this mode to ask GitHub Copilot questions about your codebase. You can use Ask mode to explain code, suggest changes, or provide information about the codebase.
-        - **Plan**: Use this mode to plan code changes in your workspace before implementing them. When you select the Plan mode, GitHub Copilot provides a structured response that breaks down the task into smaller steps, helping you understand the overall approach before any code changes are made. The Plan mode is usually reserved for highly complex tasks.
-        - **Agent**: Use this mode to run GitHub Copilot as an agent. You can use GitHub Copilot to run commands, execute code, or perform other tasks in your workspace.
+        - **Ask**: Use Ask to ask GitHub Copilot questions about your codebase. You can use Ask to explain code, suggest changes, or provide information about the codebase.
+        - **Plan**: Use Plan to plan code changes in your workspace before implementing them. When you select Plan, GitHub Copilot provides a structured response that breaks down the task into smaller steps, helping you understand the overall approach before any code changes are made. Plan is usually reserved for highly complex tasks.
+        - **Agent**: Use Agent to run GitHub Copilot as an agent. You can use GitHub Copilot to run commands, execute code, or perform other tasks in your workspace.
 
-    - Pick Model menu: The Pick Model menu is located to the right of the Chat Mode menu. You can use this button to select the model that GitHub Copilot uses to generate responses. Model selections may be limited based on your GitHub Copilot subscription, your GitHub Copilot settings, and the models available in your region.
+    - Pick Model menu: You can use the Pick Model menu to select the model that GitHub Copilot uses to generate responses. Model selections may be limited based on your GitHub Copilot subscription, your GitHub Copilot settings, and the models available in your region.
 
-    - Configure Tools button: The Configure Tools button is located to the right of the Pick Model menu. You can use this button to manage tools that GitHub Copilot can use in Agent mode. For example, you can use the Configure Tools menu to connect GitHub Copilot to your codebase, terminal, or other resources that an agent might need to access when performing a task.
+    - Configure Tools button: You can use the Configure Tools button to manage tools that GitHub Copilot can use when you select Agent. For example, you can use the Configure Tools menu to connect GitHub Copilot to your codebase, terminal, or other resources that an agent might need to access when performing a task.
 
     - Start Voice Chat button: The microphone button in the Chat input area starts a voice chat session with GitHub Copilot. Voice Chat requires the **VS Code Speech** extension to be installed (the microphone icon does not appear if the VS Code Speech extension isn't installed). When a voice session is active, your spoken input is transcribed and submitted as a chat prompt.
 
@@ -142,19 +142,11 @@ Use the following steps to complete this section of the exercise:
 
     - Set Permissions button: The Set Permissions button is located to the right of the Delegate Session button. You can use this button to manage permissions for the current chat session. For example, you can use this menu to allow or restrict GitHub Copilot's access to your codebase, terminal, or other resources.
 
-1. In the Chat view, select the **Ask** agent and set the model to **Auto**.
+1. In the Chat view, select **Ask** in the agent picker, and set the model to **Auto**. Copilot Free uses **Auto** only.
 
     The Ask agent is designed for asking questions and generating code suggestions. You can use the Ask agent to explain code, suggest changes, or provide information about your codebase.
 
 1. Use the Prompt textbox to enter the following prompt, and then submit the prompt:
-
-    **For C#:**
-
-    ```text
-    Create a C# console app that prints Hello World to the console.
-    ```
-
-    **Or for Python:**
 
     ```text
     Create a Python console app that prints Hello World to the console.
@@ -162,37 +154,31 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a minute to review the response.
 
-    Notice that GitHub Copilot's response provides instructions for creating a console app project, but doesn't offer to complete the task on your behalf.
+    Notice that GitHub Copilot's response provides instructions for creating a console app, but doesn't offer to complete the task on your behalf.
 
-1. To create the console app project, follow the instructions provided in the Chat view response.
+1. Create the console app yourself in a scratch folder. Use the folder and file names below, even if Copilot's response suggests other names, so that the rest of this exercise matches.
 
-    For example:
+    Create the app **outside** your labs repository, so that these practice files don't end up in your copy of the labs.
 
-    Open Visual Studio Code's integrated terminal, and then run the following commands:
+    1. If Visual Studio Code has your labs repository open, select **File > New Window** first. Your labs window stays open, and you do the rest of this exercise in the new window.
 
-    **For C#:**
+    1. Select **File > Open Folder**.
 
-    ```bash
-    dotnet new console -n HelloWorldApp
-    code HelloWorldApp
-    ```
+    1. In the dialog, go to your home folder or your Documents folder. Create a folder named `copilot-scratch`, and inside it a folder named `HelloWorldApp`. You can use the dialog's new folder button, or your file manager.
 
-    **Or for Python:**
+    1. Select the `HelloWorldApp` folder, and then open it.
 
-    ```bash
-    mkdir HelloWorldApp
-    code HelloWorldApp
-    ```
+        If Visual Studio Code asks whether you trust the authors of the files in this folder, select **Yes, I trust the authors**.
 
-    In the new Visual Studio Code window, select **File** > **New File**, name the file **Program.py**, add the following line of code, and then save the file:
+    1. In the Explorer view, hover over the **HELLOWORLDAPP** heading, select the **New File** icon, type `hello.py`, and then press **Enter**.
 
-    ```python
-    print('Hello World')
-    ```
+    1. Add the following line of code to `hello.py`, and then save the file (**Ctrl+S**, macOS **⌘S**):
 
-    > **NOTE**: Create **Program.py** in the code editor rather than with a terminal command such as `echo "print('Hello World')" > Program.py`. In Windows PowerShell 5.1, that command saves the file as UTF-16, and Python can't run the file.
+        ```python
+        print('Hello World')
+        ```
 
-    The remaining steps in this exercise refer to **Program.cs** for C#. If you're using Python, use **Program.py** wherever the steps refer to **Program.cs**, and use the Python code snippets.
+    > **NOTE**: Create `hello.py` in Visual Studio Code rather than with a terminal command such as `echo "print('Hello World')" > hello.py`. In Windows PowerShell 5.1, that command saves the file as UTF-16, and Python can't run the file.
 
 ### Explore the Quick Chat features
 
@@ -204,11 +190,13 @@ Use the following steps to complete this section of the exercise:
 
     The Chat menu includes options such as:
 
-    - Open Chat         **Ctrl+Alt+I**
-    - Open Inline Chat  **Ctrl+I**
-    - Open Quick Chat   **Ctrl+Shift+Alt+L**
+    - Open Chat: **Ctrl+Alt+I** (macOS **⌃⌘I**)
+    - Open Inline Chat: **Ctrl+I** (macOS **⌘I**)
+    - Open Quick Chat: **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**)
 
-1. Use the shortcut **Ctrl+Shift+Alt+L** to open the Quick Chat window.
+1. If `hello.py` is open in the editor, close its tab.
+
+1. Press **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**) to open the Quick Chat window.
 
     By default, the Quick Chat window opens at the top center of the Visual Studio Code window.
 
@@ -217,76 +205,42 @@ Use the following steps to complete this section of the exercise:
 1. Use the Quick Chat window to submit the following prompt:
 
     ```text
-    Tell me about the Program.cs file
+    Tell me about the hello.py file
     ```
-
-    If you're using Python, submit `Tell me about the Program.py file` instead.
 
 1. Take a moment to review the response.
 
-    As long as you haven't opened the Program.cs file in the editor or added it to the Quick Chat context, GitHub Copilot is unable to provide specific information about the file. It may ask you to add the file to the context.
+    As long as you haven't opened the `hello.py` file in the editor or added it to the Quick Chat context, GitHub Copilot is unable to provide specific information about the file. It may ask you to add the file to the context.
 
-1. To add your Program.cs file to the Quick Chat context, drag-and-drop the Program.cs file from the Explorer view to the very top of the Quick Chat window.
+1. To add `hello.py` to the Quick Chat context, drag-and-drop the `hello.py` file from the Explorer view to the very top of the Quick Chat window.
 
-1. Notice that the Quick Chat window now includes **Program.cs** just below the prompt textbox.
+1. Notice that the Quick Chat window now includes **hello.py** just below the prompt textbox.
 
     > **TIP**: Adding context to the Chat helps GitHub Copilot provide more relevant responses. When adding project files to the Chat context, it's often easier to use a drag-and-drop operation rather than the Add Context button.
 
 1. Scroll to the top of the Quick Chat window and resubmit the same prompt:
 
     ```text
-    Tell me about the Program.cs file
+    Tell me about the hello.py file
     ```
 
-    If you're using Python, resubmit `Tell me about the Program.py file` instead.
-
-1. Notice that the new response provides a detailed description of your Program.cs file, including what it does and how to run it.
+1. Notice that the new response provides a detailed description of your `hello.py` file, including what it does and how to run it.
 
 1. In the top-right corner of the Quick Chat window, select **Open in Chat View**.
 
-    Notice that the Quick Chat window closes and the Chat view opens with responses that appeared the Quick Chat window. If the Chat view doesn't display the Quick Chat session, use the Copilot Chat menu to open the Quick Chat window, and then select **Open in Chat View**.
+    Notice that the Quick Chat window closes and the Chat view opens with responses that appeared the Quick Chat window. If the Chat view doesn't display the Quick Chat session, use the Chat menu to open the Quick Chat window, and then select **Open in Chat View**.
 
     Switching to the Chat view is useful when you need to extend and manage a chat session that started in the Quick Chat window.
 
     > **TIP**: The Quick Chat window is great for quick questions and simple tasks. However, if you want a more dedicated Chat environment, you should use the Chat view.
 
-### Review the Inline Chat features
+### Try Inline Chat
 
-Inline Chat lets you interact with GitHub Copilot directly in the code editor without switching to the Chat view. When you have a file open in the editor, you can press **Ctrl+I** to open a chat prompt at your cursor position, describe a change, and VS Code shows the suggested edits as a diff inline in the editor. Use the **Keep** or **Undo** controls to accept or reject the changes.
-
-When a file belongs to an active chat editing session, pressing **Ctrl+I** opens "Ask in Chat" in the Chat view instead of regular inline chat. The editor context menu also shows **Ask in Chat** instead of **Open Inline Chat** for these files. This routes your prompt into the existing session so it can use the full conversation context. You can disable this behavior by setting `inlineChat.askInChat` to `false`.
-
-To configure the default model for inline chat, use the `inlineChat.defaultModel` setting. An experimental `inlineChat.affordance` setting controls whether a visual hint appears in the editor when you select text, providing quick access to inline chat for the selection.
-
-You can also add a code selection or file to an existing Chat session without opening Inline Chat. Right-click selected code in the editor and choose **Add Selection to Chat**, or right-click a file in the Explorer and choose **Add File to Chat**. This attaches the code or file as context in the Chat view, so you can ask questions or request edits that reference it.
-
-### Compare the Chat view's Ask and Agent modes
-
-The Chat view has three modes: **Ask**, **Plan**, and **Agent**. The Ask mode is designed for asking questions and generating code suggestions. The Agent mode is designed for autonomous coding tasks where Copilot can search your workspace, edit files, run terminal commands, and use tools. The Plan mode is designed for planning complex tasks by breaking them down into smaller steps.
+Inline Chat lets you interact with GitHub Copilot directly in the code editor without switching to the Chat view. When you have a file open in the editor, you can press **Ctrl+I** (macOS **⌘I**) to open a chat prompt at your cursor position and describe a change. VS Code shows the suggested edits as a diff inline in the editor. Use **Keep** or **Undo** to accept or reject the changes.
 
 Use the following steps to complete this section of the exercise:
 
-1. Open the Program.cs file in the code editor, and then replace the existing code with the following code snippet:
-
-    **For C#:**
-
-    ```csharp
-
-    using System;
-    
-    namespace HelloWorldApp;
-    
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello World");
-        }
-    }
-
-    ```
-
-    **Or for Python (Program.py):**
+1. Open `hello.py` in the code editor, replace the existing code with the following code, and then save the file:
 
     ```python
     def main():
@@ -297,63 +251,79 @@ Use the following steps to complete this section of the exercise:
         main()
     ```
 
-1. Ensure that you have the Chat view open and that the **Ask** agent is selected.
+1. Place the cursor inside the `main()` function, for example at the end of the `print` line.
 
-1. Select the following code:
+1. Press **Ctrl+I** (macOS **⌘I**).
 
-    **For C#:**
+    The inline chat prompt opens in the editor, at the cursor.
 
-    ```csharp
+1. Type the following prompt, and then press **Enter**:
 
-    static void Main(string[] args)
-    {
-        Console.WriteLine("Hello World");
-    }
-
+    ```text
+    add a docstring
     ```
 
-    **Or for Python:**
+1. Review the suggested change in the editor, and then select **Keep**.
 
-    ```python
-    def main():
-        print("Hello World")
-    ```
+    The `main()` function now has a docstring, a short description in triple quotes on the line after `def main():`.
 
-    Notice that the Chat view context is updated to specify the selected code lines in the Program.cs (or Program.py) file.
+You can also add a code selection or file to an existing Chat session without opening Inline Chat. Right-click selected code in the editor and choose **Add Selection to Chat**, or right-click a file in the Explorer and choose **Add File to Chat**. This attaches the code or file as context in the Chat view, so you can ask questions or request edits that reference it.
+
+> **NOTE**: To learn more about Inline Chat, search for `inlineChat` in the settings editor. For example:
+>
+> - `inlineChat.askInChat`: When a file belongs to an active chat editing session, **Ctrl+I** (macOS **⌘I**) opens **Ask in Chat** in the Chat view instead of inline chat, so your prompt uses the full conversation context. Set this setting to `false` to turn that off.
+> - `inlineChat.defaultModel`: Sets the default model for inline chat.
+> - `inlineChat.affordance` (experimental): Shows a visual hint for inline chat when you select text in the editor.
+
+### Compare the Chat view's Ask and Agent agents
+
+The Chat view has three built-in agents: **Ask**, **Plan**, and **Agent**. You choose one in the agent picker. Ask is designed for asking questions and generating code suggestions. Agent is designed for autonomous coding tasks where Copilot can search your workspace, edit files, run terminal commands, and use tools. Plan is designed for planning complex tasks by breaking them down into smaller steps.
+
+Use the following steps to complete this section of the exercise:
+
+1. Open `hello.py` in the code editor.
+
+    It contains the `main()` function from the previous section.
+
+1. Ensure that you have the Chat view open, and select **Ask** in the agent picker.
+
+1. In the editor, select the whole `main()` function, from `def main():` to the `print` line.
+
+    Notice that the Chat view context is updated to specify the selected code lines in the `hello.py` file.
 
 1. In the Chat view, enter the following prompt:
 
     ```text
-
     Refactor the selected code to display "Generate equations for addition and subtraction:"
-
     ```
 
 1. Take a minute to review response displayed in the Chat view.
 
     Notice that the response includes a code snippet. When you hover the mouse pointer over the code, the Chat view displays buttons in the upper right corner of the code that provide the following options:
 
-    - **Apply to Program.cs** (or **Apply to Program.py**): Use this option to apply the suggested code update to the file.
+    - **Apply**: Use this option to apply the suggested code update to `hello.py`.
     - **Insert at Cursor**: Use the Insert at Cursor option to insert the suggested code update at the current cursor position in the editor.
     - **Copy**: Use the Copy option to copy the suggested code update to the clipboard.
 
-    You could use one of these options to apply the suggested code update, but for this exercise, you use Agent mode to apply the update directly.
+    You could use one of these options to apply the suggested code update, but for this exercise, you use Agent to apply the update directly.
 
-1. In the Chat view, open the Set Agent dropdown, and then select **Agent**.
+1. In the agent picker, select **Agent**.
+
+1. In the editor, select the `main()` function again.
+
+    The selection from the earlier step might no longer be attached to the chat.
 
 1. Submit the following prompt:
 
     ```text
-
     Refactor the selected code to display "Generate equations for addition and subtraction:"
-
     ```
 
 1. Take a minute to review the updates suggested in the code editor.
 
     Notice the following:
 
-    - In Agent mode, Copilot applies edits directly to your files. The code editor displays a *Diff-style* view that shows the changes, similar to the Diff view used in GitHub pull requests.
+    - With Agent selected, Copilot applies edits directly to your files. The code editor displays a *Diff-style* view that shows the changes, similar to the Diff view used in GitHub pull requests.
     - The code editor displays **Keep** and **Undo** buttons that you can use to apply or reject the changes made to the code.
     - The code editor displays additional buttons that can be used to manage the suggested edits.
 
@@ -361,7 +331,7 @@ Use the following steps to complete this section of the exercise:
 
 1. In the Chat view, select **Keep** to apply all suggested code updates.
 
-> **NOTE**: In Agent mode, Copilot may also run terminal commands, search your workspace for context, and use other tools autonomously. By default, Copilot asks for your approval before running terminal commands. To conserve GitHub Copilot resources, this exercise uses a simple prompt that only requires file edits.
+> **NOTE**: When you use Agent, Copilot may also run terminal commands, search your workspace for context, and use other tools autonomously. By default, Copilot asks for your approval before running terminal commands. To conserve GitHub Copilot resources, this exercise uses a simple prompt that only requires file edits.
 
 ### Explore code completion and next edit suggestions
 
@@ -376,7 +346,7 @@ Both features are enabled by default and can be configured via the GitHub Copilo
 
 Use the following steps to complete this section of the exercise:
 
-1. With the Program.cs (or Program.py) file open in the code editor, position the cursor at the end of the `Console.WriteLine` statement (or the `print` statement in Python).
+1. With the `hello.py` file open in the code editor, position the cursor at the end of the `print` statement.
 
 1. To generate a code completion suggestion, press **Enter**.
 
@@ -394,33 +364,9 @@ Next edit suggestions predict your next code edit based on changes you've alread
 
 Use the following steps to complete this section of the exercise:
 
-1. Ensure that you have the Program.cs (or Program.py) file open in the code editor.
+1. Ensure that you have the `hello.py` file open in the code editor.
 
-1. Replace the existing code with the following code snippet:
-
-    **For C#** (replace the existing Program class):
-
-    ```csharp
-
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Generate equations for addition and subtraction:");
-            for (int i = 0; i < 5; i++)
-            {
-                int num1 = new Random().Next(1, 100);
-                int num2 = new Random().Next(1, 100);
-                Console.WriteLine($"{num1} + {num2} = {num1 + num2}");
-                Console.WriteLine($"{num1} - {num2} = {num1 - num2}");
-            }
-    
-        }
-    }
-
-    ```
-
-    **Or for Python** (replace all of the code in Program.py):
+1. Replace all of the code in `hello.py` with the following code snippet:
 
     ```python
     import random
@@ -439,13 +385,15 @@ Use the following steps to complete this section of the exercise:
         main()
     ```
 
+    This code has a deliberate inefficiency: it creates a new `random.Random()` object for every number. Leave it as it is. The Review smart action finds it at the end of this exercise.
+
 1. In the code editor, select the variable name **num1**.
 
 1. To change the variable name, type **position1**
 
 1. Look for the next edit suggestions.
 
-    You should see next edit suggestions to update the variable name **num1** to **position1** on the other lines of code in the Main method (or the `main` function in Python). You may also see next edit suggestions to change the **num2** variable name to **position2**. The suggestions may not appear on all lines at once. Instead, they may appear one at a time as you make changes to the code.
+    You should see next edit suggestions to update the variable name **num1** to **position1** on the other lines of code in the `main()` function. You may also see next edit suggestions to change the **num2** variable name to **position2**. The suggestions may not appear on all lines at once. Instead, they may appear one at a time as you make changes to the code.
 
 1. Look for an arrow indicator in the left gutter of the editor.
 
@@ -453,25 +401,25 @@ Use the following steps to complete this section of the exercise:
 
     You should see options that include accepting or rejecting the next suggestion(s).
 
-1. Press **Tab** to "Go To / Accept" the suggested edits.
+1. Press **Tab** to go to the suggested edit, and then press **Tab** again to accept it.
 
     NES helps you stay in the flow of coding by predicting related changes you need to make. Suggestions might span a single symbol, an entire line, or multiple lines, depending on the scope of the change.
 
 ### Access Smart Actions
 
-Smart Actions are a set of predefined actions that are available from the Copilot context menu. You can use Smart Actions to quickly perform common tasks in Visual Studio Code without having to write prompts.
+Smart Actions are a set of predefined actions that are available when you right-click code in the editor. You can use Smart Actions to quickly perform common tasks in Visual Studio Code without having to write prompts.
 
 Use the following steps to complete this section of the exercise:
 
-1. Ensure that you have the Program.cs (or Program.py) file open in the code editor.
+1. Ensure that you have the `hello.py` file open in the code editor.
 
-1. In the code editor, select the Main method (or the `main` function in Python), right-click the selected code, and then select **Explain**.
+1. In the code editor, select the `main()` function, right-click the selected code, and then select **Explain**.
 
 1. Take a minute to consider the results of the smart action.
 
     Notice that the Explain smart action constructs a prompt that's based on the code selection and submits the prompt in the Chat view.
 
-    The explanation includes a detailed description of the selected code, and may include suggested updates. For example, the explanation may include a suggestion to update the use of the `Random` class (or `random.Random` in Python).
+    The explanation includes a detailed description of the selected code, and may include suggested updates. For example, the explanation may include a suggestion to update the use of `random.Random`.
 
     The Explain smart action isn't designed as a code review tool. You could make updates based on its suggestions, but there is another option. The **Review** smart action.
 
@@ -483,14 +431,18 @@ Use the following steps to complete this section of the exercise:
 
 1. Review the suggested updates provided by the Review smart action.
 
-    The Review smart action should recommend a single instance of the `Random` class that's reused across loop iterations, which is a best practice for generating random numbers in .NET. For Python, it should recommend creating a single `random.Random` instance outside the loop, or using the `random.randint` module function. It may also suggest improved variable names that replace `position1` and `position2`, since the current names might not be descriptive in the current context.
+    The review comments appear inline in the editor and in the **Comments** panel.
+
+    The Review smart action should recommend creating a single `random.Random` instance outside the loop, or using the `random.randint` module function. It may also suggest improved variable names that replace `position1` and `position2`, since the current names might not be descriptive in the current context.
 
 ## Summary
 
-In this exercise, you examined GitHub Copilot settings and explored the GitHub Copilot user interface in Visual Studio Code. You configured Copilot settings and explored the Chat view, including Ask mode for questions and Agent mode for autonomous code edits. You used Quick Chat for lightweight interactions and reviewed how Inline Chat integrates with the editor. You also used ghost text code completions and next edit suggestions (NES) to accelerate coding, and applied Smart Actions such as Explain and Review to analyze and improve your code.
+In this exercise, you examined GitHub Copilot settings and explored the GitHub Copilot user interface in Visual Studio Code. You configured Copilot settings and explored the Chat view, including Ask for questions and Agent for autonomous code edits. You used Quick Chat for lightweight interactions and used Inline Chat to add a docstring in the editor. You also used ghost text code completions and next edit suggestions (NES) to accelerate coding, and applied Smart Actions such as Explain and Review to analyze and improve your code.
 
 ## Clean up
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any changes, revert them now.
+
+You can delete the `copilot-scratch` folder. The other labs don't use it.
 
 **Next:** [Analyze and document code using GitHub Copilot](LAB_AK_02_analyze_document_code_py.md)
