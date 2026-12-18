@@ -2,7 +2,7 @@
 lab:
   title: Prepare - Configure your lab environment for GitHub Copilot exercises (Python)
   description: Review lab requirements and configure resources before starting GitHub Copilot exercises.
-  duration: 20 minutes
+  duration: 30 minutes
   level: 200
   primarytopics:
     - GitHub
@@ -11,68 +11,173 @@ lab:
 
 # Configure your lab environment for GitHub Copilot exercises
 
-Your lab environment must be configured for Python development using Visual Studio Code and GitHub Copilot. Access to a GitHub account with GitHub Copilot enabled is required.
+In this lab, you check your tools, get your own copy of the labs, and set up one Python environment that every lab uses.
 
-Complete the following steps to verify that your lab environment is configured correctly:
+You need:
 
-1. Verify that Git version 2.48 or later is installed in your lab environment.
+- A GitHub account with access to GitHub Copilot.
+- Git, Python 3.10 or later, and Visual Studio Code with the Python extension.
 
-    Run the following command in a terminal window to check the installed version of Git:
+Commands are given for Windows (PowerShell) and for macOS/Linux (bash or zsh). Keyboard shortcuts are given as Windows/Linux first, then macOS.
+
+## Check your tools
+
+1. Check that Git 2.40 or later is installed.
+
+    Open a terminal and run:
 
     ```bash
     git --version
     ```
 
-    If you're running Windows and you want to update Git, you can use the following command:
+    If Git is missing or older, download it from <a href="https://git-scm.com/downloads" target="_blank">Download Git</a>. On Windows, you can also update an existing Git for Windows with:
 
-    ```bash
+    ```powershell
     git update-git-for-windows
     ```
 
-    If necessary, you can download Git using the following URL: <a href="https://git-scm.com/downloads" target="_blank">Download Git</a>.
+1. Check that Python 3.10 or later is installed.
 
-1. Verify that Python 3.10 or later is installed in your lab environment.
-
-    Run the following command in a terminal window to check the installed version of Python:
+    Run:
 
     ```bash
     python --version
     ```
 
-    > **NOTE**: The exercises use the `python` command. On macOS and Linux, the command might be named `python3` instead. If `python` isn't found, use `python3` wherever the exercises use `python`.
+    > **NOTE**: The labs use the `python` command. If `python` isn't found, try `python3` on macOS or Linux, or `py` on Windows. Use that command until you activate your virtual environment later in this lab. After that, `python` works on every system.
 
-    If necessary, you can download Python using the following URL: <a href="https://www.python.org/downloads/" target="_blank">Download Python</a>. To configure Python in Visual Studio Code, see <a href="https://code.visualstudio.com/docs/python/python-tutorial" target="_blank">Getting Started with Python in VS Code</a>.
+    If Python is missing or older, download it from <a href="https://www.python.org/downloads/" target="_blank">Download Python</a>.
 
-1. Install the pytest testing framework.
+1. Check that Visual Studio Code and the Python extension are installed.
 
-    The unit testing exercises use pytest, which isn't included with Python or the Python extension for Visual Studio Code. Run the following command in a terminal window to install pytest:
+    If needed, download Visual Studio Code from <a href="https://code.visualstudio.com/download" target="_blank">Download Visual Studio Code</a>.
+
+    In Visual Studio Code, open the Extensions view (**Ctrl+Shift+X**, macOS **⇧⌘X**), search for **Python**, and install the **Python** extension from Microsoft. It also installs the **Python Debugger** and **Pylance** extensions. Lab 02 uses the Python Debugger.
+
+1. Check that you have a GitHub account and access to GitHub Copilot.
+
+    Sign in at <a href="https://github.com/login" target="_blank">GitHub login</a>. If you don't have an account, select **Create an account** on that page.
+
+    GitHub Copilot has individual plans (including Free and Student) and organization plans. Any of them works for these labs. If you don't have a plan yet, you can set up Copilot Free in the next lab, [Enable GitHub Copilot in Visual Studio Code](LAB_AK_00_enable_github_copilot_in_visual_studio_code.md).
+
+    > **IMPORTANT**: Copilot Free is meant for learning and trying Copilot. It has a monthly allowance and only some features. If you use Copilot Free for other work, you might reach its limits before you finish the labs. Limits and features change over time. For the current details, see <a href="https://docs.github.com/copilot/get-started/plans" target="_blank">Plans for GitHub Copilot</a>.
+
+## Set your Git name and email
+
+Git adds your name and email to every commit you make. Set them once, with your own values.
+
+1. Check the current values:
 
     ```bash
-    python -m pip install pytest
+    git config --global user.name
+    git config --global user.email
     ```
 
-    To verify the installation, run the following command:
+    If both commands print your own name and email, skip to the next section.
+
+1. If a value is empty or wrong, set it. Replace the text in quotes with your own name and email:
+
+    ```bash
+    git config --global user.name "Your Name"
+    git config --global user.email "you@example.com"
+    ```
+
+    > **TIP**: To keep your email private, use the `noreply` address that GitHub shows in your account's email settings.
+
+## Get your copy of the labs
+
+1. Create your own copy of this repository with **Use this template**. Follow the steps in [Start here](../../README.md#start-here).
+
+    You work in your copy for all labs.
+
+1. Clone your copy in Visual Studio Code.
+
+    1. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**).
+    1. Run **Git: Clone**.
+    1. Select **Clone from GitHub** and sign in if asked, then pick your copy. You can also paste your copy's URL (from the green **Code** button on GitHub).
+    1. Choose a folder on your computer to clone into.
+    1. When Visual Studio Code asks, select **Open** to open the cloned folder.
+
+    The Explorer view now shows the root of your copy, with `Instructions`, `LabFiles`, `README.md` and `requirements.txt`.
+
+## Set up your Python environment
+
+You create one virtual environment, named `.venv`, in the root of your copy. All labs use it. Git ignores the `.venv` folder, so it never ends up in your commits.
+
+1. Open a terminal in Visual Studio Code (**Ctrl+`**, macOS **⌃`**).
+
+    The terminal opens in the root of your copy. Check that `requirements.txt` is listed when you run `ls`.
+
+1. Create the virtual environment:
+
+    ```bash
+    python -m venv .venv
+    ```
+
+    If `python` isn't found, use `python3` on macOS or Linux, or `py` on Windows.
+
+1. Activate the virtual environment.
+
+    Windows (PowerShell):
+
+    ```powershell
+    .venv\Scripts\Activate.ps1
+    ```
+
+    macOS/Linux:
+
+    ```bash
+    source .venv/bin/activate
+    ```
+
+    The prompt now starts with `(.venv)`.
+
+    > **NOTE**: On Windows, PowerShell might block the script with an error that says running scripts is disabled. Run this command once, then activate again:
+    >
+    > ```powershell
+    > Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+    > ```
+
+    > **IMPORTANT**: Don't go on until the prompt shows `(.venv)`. Installing packages outside the virtual environment can fail with an `externally-managed-environment` error on macOS and Linux, or change your system Python.
+
+1. Install the packages the labs need:
+
+    ```bash
+    python -m pip install -r requirements.txt
+    ```
+
+    This installs pytest, the testing framework used in the labs. Check the installation:
 
     ```bash
     python -m pytest --version
     ```
 
-    > **NOTE**: On some macOS and Linux systems, installing packages into the system Python returns an `externally-managed-environment` error. If you see this error, create and activate a virtual environment, and then install pytest into it. For example: `python3 -m venv ~/copilot-labs-venv`, then `source ~/copilot-labs-venv/bin/activate`, then `python -m pip install pytest`. Activate the same virtual environment, and select it as the Python interpreter in Visual Studio Code, whenever you complete a Python exercise.
+    You should see `pytest 7` or a later version.
 
-1. Verify that Visual Studio Code and the Python extension are installed in your lab environment.
+1. Select the virtual environment as the Python interpreter in Visual Studio Code.
 
-    If necessary, you can download Visual Studio Code using the following URL: <a href="https://code.visualstudio.com/download" target="_blank">Download Visual Studio Code</a>
+    1. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**).
+    1. Run **Python: Select Interpreter**.
+    1. Select the interpreter in `.venv`.
 
-    You can install the Python extension using the Extensions view in Visual Studio Code.
+    The Python version in the Status Bar now shows your `.venv` environment. The terminal and the Testing view now use the same Python. New terminals that you open in Visual Studio Code activate `.venv` for you.
 
-1. Verify that you have access to a GitHub account and GitHub Copilot subscription.
+## Check your setup
 
-    You can log in to your GitHub account using the following URL: <a href="https://github.com/login" target="_blank">GitHub login</a>.
+Run the Lab 05 starter tests from the root of your copy:
 
-    If you don't have a GitHub account, you can create an individual account from the GitHub login page. On the login page, select **Create an account**.
+```bash
+python -m pytest -q LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot/library
+```
 
-    Open the settings/profile page of your GitHub account and verify that you have access to a GitHub Copilot subscription. If you have an active subscription for GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise that you can use for training, you can use your existing GitHub Copilot subscription to complete the GitHub Copilot exercises.
+The last line of the output starts with:
 
-    If you have an individual GitHub account, but you don't have a GitHub Copilot subscription, you can set up a GitHub Copilot Free plan either from the GitHub settings page or from Visual Studio Code during a training exercise.
+```text
+23 passed
+```
 
-    > **IMPORTANT**: GitHub Copilot Free is a limited version of GitHub Copilot intended for learning and evaluation purposes. It includes a monthly allowance of code completions and limited access to Copilot Chat and other AI-powered features. If you use GitHub Copilot Free outside of the training exercises, you may reach its usage limits before completing the course. Usage limits and included capabilities vary by plan and can change over time. For the current limits, see <a href="https://docs.github.com/copilot/get-started/plans" target="_blank">Plans for GitHub Copilot</a>.
+If you see `No module named pytest`, your virtual environment isn't active. Activate it again and rerun the command.
+
+> **TIP**: Each time you open a new terminal outside Visual Studio Code, activate `.venv` again before you run Python commands.
+
+Your environment is ready.
