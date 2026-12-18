@@ -31,193 +31,122 @@ Each team member will work on one of the new features and then regroup. You'll w
 
 This exercise includes the following tasks:
 
-1. Set up the Library application in Visual Studio Code.
+1. Check the Library application in Visual Studio Code.
 
-1. Use Visual Studio Code to create a GitHub repository for the Library application.
-
-1. Create a "book availability" branch in the code repository.
+1. Create a `book-availability` branch in your copy of the repository.
 
 1. Develop a new "book availability" feature.
 
     - Use GitHub Copilot suggestions to help implement the code more quickly and accurately.
-    - Sync your code updates to the "book availability" branch of your remote repository.
+    - Push your code updates to the `book-availability` branch of your repository on GitHub.
 
-1. Merge your "book availability" updates into the main branch of the repository.
+1. Merge your "book availability" updates into the `main` branch with a pull request.
 
-## Set up the Library application in Visual Studio Code
+## Check the Library application in Visual Studio Code
 
-You need to clone the training repository and then open the Library project in Visual Studio Code.
+You work in your own copy of this repository. You don't clone another repository or create a new one.
 
-Use the following steps to set up the Library application:
+Use the following steps to check the Library application:
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below. Open the cloned repository in Visual Studio Code and continue with the step that copies the exercise project.
+1. Check that Visual Studio Code has the `LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot` folder from your copy open (see [Before you start](#before-you-start)).
 
-1. Open a new Visual Studio Code window.
-
-1. On the Welcome page, select **Clone Git Repository...** (or open the Command Palette with **Ctrl+Shift+P** and run **Git: Clone**), and then enter the following URL:
+1. In the Explorer view, check that you see the following project structure:
 
     ```plaintext
-    https://github.com/MicrosoftLearning/mslearn-github-copilot-dev.git
+    AccelerateDevGHCopilot
+    ├── library
+    │   ├── application_core
+    │   ├── console
+    │   ├── infrastructure
+    │   └── tests
+    └── README.md
     ```
 
-1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
+1. Check that the tests pass.
 
-1. After the clone completes, select **Open** to open the cloned repository in Visual Studio Code.
-
-1. Copy the exercise project to a new folder outside the cloned repository.
-
-    In this exercise, you publish the library application to a new GitHub repository in your own GitHub account. The cloned training repository is already connected to the MicrosoftLearning repository on GitHub, and you can't push changes to that repository. Copying the project to a folder outside the cloned repository lets you publish the project as a new repository.
-
-    To copy the project, open a terminal in Visual Studio Code (select **Terminal** > **New Terminal**). The terminal opens in the root folder of the cloned repository. Run the command for your operating system:
-
-    **Windows (PowerShell):**
-
-    ```powershell
-    Copy-Item -Path .\LabFiles\03-python-develop-code-features\AccelerateDevGHCopilot -Destination $HOME\AccelerateDevGHCopilot -Recurse
-    ```
-
-    **macOS or Linux:**
+    In the terminal, go to the **library** folder and run the tests:
 
     ```bash
-    cp -R LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot ~/AccelerateDevGHCopilot
+    cd library
+    python -m unittest discover tests
     ```
 
-    > **NOTE**: If an **AccelerateDevGHCopilot** folder already exists in your home folder from a previous attempt, delete or rename that folder before you run the command.
+    You should see `Ran 4 tests` and then `OK`.
 
-1. Open the copied project folder as your workspace.
+## Create a branch for the feature
 
-    Select **File** > **Open Folder**, browse to the **AccelerateDevGHCopilot** folder in your home folder, and then select **Select Folder**.
-
-    > **IMPORTANT**: Open the copy in your home folder, not the folder inside the cloned repository. The copy isn't connected to the training repository, which lets you publish it to your own GitHub account later in this exercise.
-
-1. In the Visual Studio Code Explorer view, verify the following project structure:
-
-    - AccelerateDevGHCopilot/library
-        ├── application_core
-        ├── console
-        ├── infrastructure
-        └── tests
-        └── readme.md
-
-1. Ensure that the application runs successfully.
-
-    For example, open a terminal in Visual Studio Code, navigate to the **library** directory (for example, run `cd library`), and run the following command:
-
-    ```bash
-    python -m unittest discover -v tests
-    ```
-
-    You'll see some Warnings, but there shouldn't be any Errors.
-
-## Create the GitHub repository for your code
-
-Creating the GitHub repository for your code will enable you to share your work with others and collaborate on the project.
-
-> **NOTE**: You use your own GitHub account to create a private GitHub repository for the library application.
+Before you start developing the new "book availability" feature, you create a new branch. This lets you work on the feature without changing the `main` branch. You merge the feature into `main` when the code is ready.
 
 Use the following steps to complete this section of the exercise:
 
-1. Open a browser window and navigate to your GitHub account.
+1. Open the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**).
 
-    The GitHub login page is: [https://github.com/login](https://github.com/login).
+    The lab folder is inside your copy of the repository, so the Git repository is in a parent folder. If VS Code asks whether to open the Git repository it found in a parent folder, select **Yes**.
 
-1. Sign in to your GitHub account.
+    > **NOTE**: If the Source Control view doesn't show your repository, use the notification or the button in the Source Control view to open the repository from the parent folder. To always open it, set `git.openRepositoryInParentFolders` to `always` in Settings.
 
-1. Open your GitHub account menu, and then select **Your repositories**.
+1. Check that the current branch is **main**. The status bar at the bottom of the window shows the branch name.
 
-1. Switch to the Visual Studio Code window.
+1. Select **main** in the status bar, and then select **Create new branch...**.
 
-1. In Visual Studio Code, open the Source Control view.
+1. Type `book-availability` (with the hyphen) as the branch name, and then press Enter.
 
-1. Select **Publish to GitHub**.
+    The status bar now shows **book-availability**.
 
-1. Name for the repository **AccelerateDevGHCopilot**.
+    > **TIP**: You can also create the branch in the terminal: `git switch -c book-availability`.
 
-    > **NOTE**: If you're not signed in to GitHub in Visual Studio Code, you'll be prompted to sign in. Once you're signed in, authorize Visual Studio Code with the requested permissions.
+You push the branch to GitHub later, after you commit your changes.
 
-1. Select **Publish to GitHub private repository**.
+## Use GitHub Copilot to develop a new "book availability" feature
 
-1. Notice that Visual Studio Code displays status messages during the publish process.
-
-    When the publish process is finished, you'll see a message informing you that your code was successfully published to the GitHub repository that you specified.
-
-1. Switch to the browser window for your GitHub account.
-
-1. Open the new AccelerateDevGHCopilot repository in your GitHub account.
-
-    If you don't see your AccelerateDevGHCopilot repository, refresh the page. If you still don't see the repository, try the following steps:
-
-    1. Switch to Visual Studio Code.
-    1. Open your notifications (a notification was generated when the new repository was published).
-    1. Select **Open on GitHub** to open your repository.
-
-## Create a new branch in the repository
-
-Before you start developing the new "book availability" feature, you need to create a new branch in the repository. This enables you to work on the new feature without affecting the main branch of the repository. You can merge the new feature into the main branch when the code is ready.
-
-Use the following steps to complete this section of the exercise:
-
-1. Ensure that you have the AccelerateDevGHCopilot project open in Visual Studio Code.
-
-1. Select the Source Control view and ensure that the local repository is synchronized with the remote repository (Pull or Sync).
-
-1. In the bottom-left corner of the window, select **main**.
-
-1. To create a new branch, type **book availability** and then select **+ Create new branch**.
-
-1. To push the new branch to the remote repository, select **Publish Branch**.
-
-## Use GitHub Copilot to Develop a new "book availability" feature
-
-In this section of the exercise, you use GitHub Copilot to develop a new feature for the Library application. The requested feature will enable a librarian to check whether a book is available for loan, a common scenario that isn't currently supported by your current Library application.
+In this section of the exercise, you use GitHub Copilot to develop a new feature for the Library application. The requested feature will enable a librarian to check whether a book is available for loan, a common scenario that your current Library application doesn't support.
 
 To implement the book availability feature, you'll need to complete the following updates:
 
-- Add a new **SEARCH_BOOKS** action to the **CommonActions** enum in **library/console/common_actions.py**.
+- Add a new `SEARCH_BOOKS` action to the `CommonActions` class in **library/console/common_actions.py**.
 
-- Update the **WriteInputOptions** method in **library/console/console_app.py**.
+- Update the `write_input_options` method in **library/console/console_app.py**.
 
-  - Add support for the new **CommonActions.SEARCH_BOOKS** option.
+  - Add support for the new `CommonActions.SEARCH_BOOKS` option.
   - Display the option to check if a book is available for loan.
 
-- Update the **ReadInputOptions** method in **library/console/console_app.py**.
+- Update the `_handle_patron_details_selection` method in **library/console/console_app.py**.
 
-  - Add support for the new **CommonActions.SEARCH_BOOKS** option.
+  - Add an `elif` block that handles the `SEARCH_BOOKS` action (the user enters `b`).
 
-- Update the **PatronDetails** method in **library/console/console_app.py**.
+- Update the `patron_details` method in **library/console/console_app.py**.
 
-  - Add **CommonActions.SEARCH_BOOKS** to **options** before calling **ReadInputOptions**.
-  - Add an **else if** to handle the **SEARCH_BOOKS** action.
-  - The **else if** block should call a new method named **SEARCH_BOOKS**.
+  - Add `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`.
+  - The `elif` block for the `SEARCH_BOOKS` action should call a new method named `search_books`.
 
-- Create a new **SEARCH_BOOKS** method in **library/console/console_app.py**.
+- Create a new `search_books` method in **library/console/console_app.py**.
 
-  - The **SEARCH_BOOKS** method should read a user provided book title.
+  - The `search_books` method should read a user provided book title.
   - Check if a book is available for loan, and display a message stating either:
 
-    - "**book.title** is available for loan", or
-    - "**book.title** is on loan to another patron. The return due date is **loan.DueDate**."
+    - "`{book.title}` is available for loan", or
+    - "`{book.title}` is on loan to another patron. The return due date is `{loan.due_date}`."
 
 GitHub Copilot Chat can help you implement the code updates needed to complete the new feature.
 
-- You can use inline chat sessions to implement smaller, more discreet code updates based on your requirements.
+- You can use inline chat to implement smaller, more discrete code updates based on your requirements.
 - You can use the Chat view to work on larger code updates that may require a more conversational and iterative approach.
 
 ### Implement "book availability" updates using Copilot inline chat
 
-**Copilot Inline Chat** sessions allow you to interact with GitHub Copilot directly in your code editor. You can use inline chat to ask questions, request code suggestions, and get explanations for the code generated by GitHub Copilot.
+Inline chat lets you interact with GitHub Copilot directly in your code editor. You can use inline chat to ask questions, request code suggestions, and get explanations for the code generated by GitHub Copilot. To open inline chat, select some code and press **Ctrl+I** (macOS **⌘I**).
 
 Use the following steps to complete this section of the exercise:
 
 1. Open the Explorer view.
 
-1. Expand the **library/console** project.
+1. Expand the **library/console** folder.
 
-1. Open the **console/common_actions.py** file, and then **select** the **CommonActions** class.
+1. Open the **console/common_actions.py** file, and then **select** the `CommonActions` class.
 
-    You need to add a new **SEARCH_BOOKS** action to **CommonActions**.
+    You need to add a new `SEARCH_BOOKS` action to `CommonActions`.
 
-1. Open the inline chat: Hover on the selection, right click and a menu opens, choose **"Copilot"**, and select **Editor Inline Chat**.
+1. To open inline chat, press **Ctrl+I** (macOS **⌘I**).
 
 1. Enter the following prompt:
 
@@ -225,14 +154,13 @@ Use the following steps to complete this section of the exercise:
     Update selection to include a new `SEARCH_BOOKS` action.
     ```
 
-    GitHub Copilot should suggest a code update that adds the new **SEARCH_BOOK** action to the **CommonActions** class.
+    GitHub Copilot should suggest a code update that adds the new `SEARCH_BOOKS` action to the `CommonActions` class.
 
-1. Review the suggested update and then select **Accept**.
+1. Review the suggested update and then select **Keep**.
 
     Your updated code should look similar to the following code snippet:
 
     ```python
-
     class CommonActions(Flag):
         REPEAT = 0
         SELECT = auto()
@@ -248,11 +176,11 @@ Use the following steps to complete this section of the exercise:
 
 1. Open the **library/console/console_app.py** file.
 
-1. Find and then select the `write_input_options` method in the `ConsoleApp` class. Hover on the selection, right click and a menu opens, choose **"Copilot"**, and select **Editor Inline Chat**.
+1. Find and then select the `write_input_options` method in the `ConsoleApp` class.
 
     You need to add support for the new `CommonActions.SEARCH_BOOKS` option. If the `SEARCH_BOOKS` option is present, display the option to check if a book is available for loan.
 
-1. Open the inline chat and then enter the following prompt:
+1. Press **Ctrl+I** (macOS **⌘I**) to open inline chat, and then enter the following prompt:
 
     ```plaintext
     Update selection to include an option for the `CommonActions.SEARCH_BOOKS` action. Use the letter "b" and the message "to check for book availability".
@@ -260,7 +188,7 @@ Use the following steps to complete this section of the exercise:
 
     GitHub Copilot should suggest a code update that adds a new `if` block for the `SEARCH_BOOKS` action.
 
-1. Review the suggested update and then select **Accept**.
+1. Review the suggested update and then select **Keep**.
 
     The suggested update should be similar to the following code snippet:
 
@@ -283,11 +211,11 @@ Use the following steps to complete this section of the exercise:
             print(' - type a number to select a list item.')
     ```
 
-1. Scroll down to find and then select the `_handle_patron_details_selection` method (or the input handling section) in the **library/console/console_app.py** file.
+1. Scroll down to find and then select the `_handle_patron_details_selection` method in the **library/console/console_app.py** file.
 
-    Once again, you need to add support for the new `CommonActions.SEARCH_BOOKS` option. Include a case that handles the user selecting the `SEARCH_BOOKS` action (for example, when the user enters "b").
+    Once again, you need to add support for the new `CommonActions.SEARCH_BOOKS` option. Include a case that handles the user selecting the `SEARCH_BOOKS` action (when the user enters "b").
 
-1. Open the inline chat and then enter the following prompt:
+1. Press **Ctrl+I** (macOS **⌘I**) to open inline chat, and then enter the following prompt:
 
     ```plaintext
     Update selection to include an option for the `CommonActions.SEARCH_BOOKS` action.
@@ -295,7 +223,7 @@ Use the following steps to complete this section of the exercise:
 
     GitHub Copilot should suggest an update that adds a new `elif` block that handles the user selecting the `SEARCH_BOOKS` action.
 
-1. Review the suggested update and then select **Accept**.
+1. Review the suggested update and then select **Keep**.
 
     The suggested update should be similar to the following code snippet:
 
@@ -319,9 +247,11 @@ Use the following steps to complete this section of the exercise:
             return ConsoleState.PATRON_DETAILS
     ```
 
-#### Use Copilot Inline Chat to share a code selection to GitHub Copilot Chat
+### Send a selection to the Chat view (Ask)
 
-1. Ensure that GitHub Copilot Chat is open in **Ask mode**.
+In this section, you send a code selection from the editor to the Chat view and ask for an update.
+
+1. Open the Chat view (**Ctrl+Alt+I**, macOS **⌃⌘I**), and then select **Ask** in the agent picker.
 
 1. There are two things that you need to accomplish:
 
@@ -332,7 +262,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Locate and then **select** the `patron_details` method in the **library/console/console_app.py** file.
 
-1. With the `patron_details` method still selected, hover on the selection. **Right click** and a menu opens, choose **"Copilot"** and select **"Add Selection to Chat"**.
+1. Right-click the selection, and then select **Add Selection to Chat**.
 
 1. Enter the following prompt:
 
@@ -340,11 +270,14 @@ Use the following steps to complete this section of the exercise:
     Update selection to add `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`. Add an `if` or `elif` block to handle the `"b"` selection for the `SEARCH_BOOKS` action. The block should call a new method named `search_books`.
     ```
 
-    GitHub Copilot Chat should suggest a code update that adds `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`. For the supplied code, select the "Apply in Editor" icon.
+    GitHub Copilot Chat should suggest a code update that adds `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`. Hover over the suggested code, and then select the **Apply in Editor** icon.
 
     ![Screenshot showing a GitHub Copilot Ask mode - Apply in Editor icon.](./Media/m03-github-copilot-chat-view-response-ask-mode.png)
 
-1. Review the suggested update and then select **Accept**.
+1. Review the suggested update and then select **Keep**.
+
+    The updated code should be similar to the following code snippet:
+
     ```python
     def patron_details(self) -> ConsoleState:
         patron = self.selected_patron_details
@@ -412,80 +345,37 @@ Use the following steps to complete this section of the exercise:
     def search_books(self) -> ConsoleState:
         print("Book search functionality is not implemented yet.")
         return ConsoleState.PATRON_DETAILS
-
     ```
-<!-- TODO: Delete or restore? Previous version that resulted in the Agent bug fix
-     ```python
 
-    def patron_details(self) -> ConsoleState:
-    patron = self.selected_patron_details
-    print(f"\nName: {patron.name}")
-    print(f"Membership Expiration: {patron.membership_end}")
-    loans = self._loan_repository.get_loans_by_patron_id(patron.id)
-    print("\nBook Loans History:")
+    > **NOTE**: Copilot's answer might include a stub for the `search_books` method, as in the sample above. You can keep that stub. You implement the `search_books` method in the next section.
 
-    valid_loans = self._print_loans(loans)
+### Plan the search_books method in Ask mode
 
-    if valid_loans:
-        options = (
-            CommonActions.RENEW_PATRON_MEMBERSHIP
-            | CommonActions.SEARCH_PATRONS
-            | CommonActions.QUIT
-            | CommonActions.SELECT
-            | CommonActions.SEARCH_BOOKS
-        )
-        selection = self._get_patron_details_input(options)
-        if selection == 'b':
-            return self.search_books()
-        return self._handle_patron_details_selection(selection, patron, valid_loans)
-    else:
-        print("No valid loans for this patron.")
-        options = (
-            CommonActions.SEARCH_PATRONS
-            | CommonActions.QUIT
-            | CommonActions.SEARCH_BOOKS
-        )
-        selection = self._get_patron_details_input(options)
-        if selection == 'b':
-            return self.search_books()
-        return self._handle_no_loans_selection(selection)
+There's one step remaining to implement the "book availability" updates: create the `search_books` method. The `search_books` method will read a user provided book title, check if a book is available for loan, and display a message indicating the book's availability status. You'll use the Chat view to evaluate the requirements and implement the `search_books` method.
 
-    def search_books(self) -> ConsoleState:
-        print("Book search option selected.")
-        return ConsoleState.PATRON_DETAILS
-    ``` 
+GitHub Copilot's Chat view provides a conversational and interactive environment that isn't available when using inline chat. You can use the Chat view to ask questions, request code suggestions, and get explanations for the code generated by GitHub Copilot. You choose how Copilot works in the agent picker, which has three built-in agents:
 
--->
+- **Ask**: Use Ask to gain a better understanding of your codebase, brainstorm ideas, and get help with coding tasks. The code suggestions generated in Ask can be applied directly to your code or copied to the clipboard.
+- **Plan**: Use Plan to plan code changes before implementing them. Copilot breaks a complex task into smaller steps that you can review before any code changes are made.
+- **Agent**: Use Agent to define a high-level task and start an agentic code editing session to accomplish that task. Copilot plans the work needed and determines the relevant files and context. The agent can make changes to your code, run commands and tests, and iterate on the results.
 
-    > **NOTE**: The code suggested by Inline chat may include stub code for the **search_books()** method as in the previous code sample. You can accept that code stub, but you'll implement the **search_books** method in the next section.
-
-### Implement a SEARCH_BOOKS method using Copilot Chat Ask mode
-
-There's one step remaining to implement the "book availability" updates, create the **search_books** method. The **search_books** method will read a user provided book title, check if a book is available for loan, and display a message indicating the book's availability status. You'll use the Chat view to evaluate the requirements and implement the **search_books** method.
-
-GitHub Copilot's Chat view provides a conversational and interactive environment that isn't available when using inline chat. You can use the Chat view to ask questions, request code suggestions, and get explanations for the code generated by GitHub Copilot. The Chat view supports the following three modes:
-
-- Ask mode: Ask mode is used to gain a better understanding of your codebase, brainstorm ideas, and help with coding tasks. The code suggestions generated in Ask mode can be implemented directly into your codebase or copied to the clipboard.
-- Plan mode: Plan mode is used to plan code changes before implementing them. Copilot breaks a complex task into smaller steps that you can review before any code changes are made.
-- Agent mode: Agent mode is used to define a high-level task and to start an agentic code editing session to accomplish that task. In agent mode, Copilot autonomously plans the work needed and determines the relevant files and context. The agent can make changes to your code, run commands and tests, and iterate on the results.
-
-You'll be using **Inline Chat**, **Ask** mode, and **Agent** mode to implement the **search_books** method.
+You'll use **Ask** to plan the `search_books` method, and then **Agent** to implement it.
 
 Use the following steps to complete this section of the exercise:
 
-1. Take a minute to consider the process requirements for the **search_books** method.
+1. Take a minute to consider the process requirements for the `search_books` method.
 
     What's the process that the method needs to complete? What's the return type for this method? Does it require parameters?
 
-    The **search_books** method should implement the following process:
+    The `search_books` method should implement the following process:
 
     1. Prompt the user for a book title.
     1. Read the user provided book title.
     1. Check if a book is available for loan.
     1. Display a message stating one of the following options:
 
-        - "**{book.title}** is available for loan"
-        - "**{book.title}** is on loan to another patron. The return due date is **{loan.due_date}**."
+        - "`{book.title}` is available for loan"
+        - "`{book.title}` is on loan to another patron. The return due date is `{loan.due_date}`."
 
     To build the message options, your code will need to access the following JSON files:
 
@@ -493,34 +383,28 @@ Use the following steps to complete this section of the exercise:
     - **BookItems.json** is needed to find the **BookId** for each physical copy of a book (where **BookId** matches the **Id** in **Books.json**).
     - **Loans.json** is needed to find the **ReturnDate** and **DueDate** for the matching **BookItemId** (where **BookItemId** matches the **Id** in **BookItems.json**).
 
-> **Note:**  
-> The **BookItemId** in **Loans.json** refers to the **Id** in **BookItems.json**.  
-> The **BookId** in **BookItems.json** refers to the **Id** in **Books.json**.
+    > **NOTE**: The **BookItemId** in **Loans.json** refers to the **Id** in **BookItems.json**. The **BookId** in **BookItems.json** refers to the **Id** in **Books.json**.
 
-1. Ensure that you have the following **search_books** method created in the **console_app.py** file:
+1. Ensure that you have the following `search_books` method in the **console_app.py** file:
 
     ```python
-
     def search_books(self) -> ConsoleState:
         print("Book search functionality is not implemented yet.")
         return ConsoleState.PATRON_DETAILS
-
     ```
 
     > **NOTE**: Be sure to remove any code comments created by GitHub Copilot. Unnecessary and inaccurate comments can negatively influence GitHub Copilot's suggestions.
 
-1. Open the **console_app.py** in VSCode, select the **search_books** method.
+1. In the **console_app.py** file, select the `search_books` method.
 
-1. Set the chat mode to **Ask** and select the **Auto** model.
+1. In the Chat view, select **Ask** in the agent picker and **Auto** in the model picker.
 
-    The Set Mode and Pick Model menus are in the bottom-left corner of the Chat view.
-
-    > **NOTE**: You can use a different model if your plan allows it, but responses may differ from those shown in this exercise. Free-plan users have a limited number of monthly chat requests, so each prompt counts against your quota.
+    > **NOTE**: You can use a different model if your plan allows it, but responses may differ from those shown in this exercise. Copilot Free uses Auto only. Free-plan users have a limited number of monthly chat requests, so each prompt counts against your quota.
 
 1. In the Chat view, enter the following prompt:
 
     ```plaintext
-    Update selection to obtain a book title. Prompt the user to "Enter a book title to search for". Read the user input and ensure the book title isn't null.
+    Update selection to obtain a book title. Prompt the user to "Enter a book title to search for". Read the user input and ensure the book title isn't empty.
     ```
 
 1. Review the suggested update.
@@ -528,7 +412,6 @@ Use the following steps to complete this section of the exercise:
     The suggested update should be similar to the following code snippet:
 
     ```python
-
     def search_books(self) -> ConsoleState:
         while True:
             book_title = input("Enter a book title to search for: ").strip()
@@ -539,18 +422,17 @@ Use the following steps to complete this section of the exercise:
                 print(f"Searching for book titled: {book_title}")
                 break
         return ConsoleState.PATRON_DETAILS
-
     ```
 
-1. Hover the mouse pointer over the suggested code, and then select **Apply to library\console\console_app.py**.
+1. Hover over the suggested code, and then select the **Apply in Editor** icon.
 
     The suggested code should be visible in the code editor, with options to **Keep** or **Undo**.
 
 1. In the code editor, to accept the suggested code, select **Keep**.
 
-1. Select the **search_books** method.
+1. Select the `search_books` method.
 
-1. Use drag-and-drop operations to add the following files to the Chat context:
+1. Use drag-and-drop operations to add the following files from the Explorer view to the Chat context:
 
     - library/console/**console_app.py** (current file selected)
     - library/console/**main.py**
@@ -563,7 +445,7 @@ Use the following steps to complete this section of the exercise:
 1. Enter the following prompt:
 
     ```plaintext
-    Provide a simple text overview plan of how to update the search_books method and ConsoleApps class to find a matching book title in the Books.json file. Use the user supplied book title to find a matching book. If a book is found, use Loans.json to check if the book is available for loan. If the book has been returned, display a message stating "book.title is available for loan". If the book is on loan, display a message stating "book.title is on loan to another patron. The return due date is loan.DueDate". Don't provide code yet. List the general change recommendations for each high level item as a numbered list of paragraphs.
+    Provide a simple text overview plan of how to update the search_books method and ConsoleApp class to find a matching book title in the Books.json file. Use the user supplied book title to find a matching book. If a book is found, use Loans.json to check if the book is available for loan. If the book has been returned, display a message stating "book.title is available for loan". If the book is on loan, display a message stating "book.title is on loan to another patron. The return due date is loan.due_date". Don't provide code yet. List the general change recommendations for each high level item as a numbered list of paragraphs.
     ```
 
 1. Take a minute to review the suggested updates.
@@ -571,63 +453,32 @@ Use the following steps to complete this section of the exercise:
     The response should include the following information:
 
     ```plaintext
-
-    1. Update the ConsoleApp class to access book data:  
+    1. Update the ConsoleApp class to access book data:
     Add a reference to the book repository or the loaded books data from JsonData within the ConsoleApp class. This will allow the search_books method to access the list of all books and perform searches based on user input.
-    
-    2. Modify the search_books method to search for a book:  
+
+    2. Modify the search_books method to search for a book:
     Update the search_books method to use the user-supplied book title to search for a matching book in the loaded books data (from Books.json). The search should be case-insensitive and match the title exactly or partially, depending on requirements.
-    
-    3. Check book availability using loan data:  
+
+    3. Check book availability using loan data:
     Once a matching book is found, use the book's ID to find all related book items (copies) and then check the Loans.json data to determine if any copies are currently on loan (i.e., have a loan record with a null ReturnDate). If all copies are returned, the book is available for loan.
-    
-    4. Display book availability status to the user:  
-    If at least one copy of the book is available (not currently on loan), display a message such as "book.title is available for loan." If all copies are on loan, display a message such as "book.title is on loan to another patron. The return due date is loan.DueDate," using the due date from the active loan.
-    
-    5. Handle no match or multiple matches:  
+
+    4. Display book availability status to the user:
+    If at least one copy of the book is available (not currently on loan), display a message such as "book.title is available for loan." If all copies are on loan, display a message such as "book.title is on loan to another patron. The return due date is loan.due_date," using the due date from the active loan.
+
+    5. Handle no match or multiple matches:
     If no book matches the search, display an appropriate message to the user. Optionally, if multiple books match, prompt the user to refine their search or select from a list.
-    
-    6. Keep user in the book search loop:  
+
+    6. Keep user in the book search loop:
     After displaying the result, allow the user to search for another book or return to the previous menu, maintaining a smooth user experience.
-
     ```
 
-    > **NOTE**: you may have received code updates in the GitHub Copilot response. 
-    > The code updates will be addressed in the next step.
+    > **NOTE**: The response might include code updates. You don't apply them now. You implement the code updates in the next section.
 
-    You can use the Chat view's **Ask** mode to analyze code updates, then use the **Agent** mode to implement the code updates.
+    You can use **Ask** to analyze code updates, and then use **Agent** to implement them.
 
-1. Review sample prompts (you will prompt later).
+### Implement the search_books method in Agent mode
 
-    ```plaintext
-
-    Update the search_books method and ConsoleApp class so that when a user enters a book title, the app searches 
-    Books.json for a matching title (case-insensitive, partial match allowed). If a match is found, check all 
-    related BookItem records and their loan status in Loans.json. If any copy is not currently on loan (no active 
-    loan or has a ReturnDate), display "book.title is available for loan". If all copies are on loan, display 
-    "book.title is on loan to another patron. The return due date is loan.DueDate" (show the soonest due date). 
-    Integrate this logic into the user flow and ensure clear user messaging.
-    ```
-
-    You can adjust the prompt to achieve specific requirements by asking Copilot to generate you a prompt from the Copilot feedback. A Copilot generated example prompt follows for review:
-
-    ```plaintext
-
-    Update the ConsoleApp class and its search_books method to implement the following:
-    
-    1. Add access to the loaded books data (from JsonData) in ConsoleApp.
-    2. In search_books, use the user-supplied book title to search for a matching book in Books.json (case-insensitive, partial or exact match).
-    3. If a book is found, use its ID to find all related book items (copies) and check Loans.json to see if any copies are currently on loan (ReturnDate is null).
-    4. If at least one copy is available, display: "book.title is available for loan." If all are on loan, display: "book.title is on loan to another patron. The return due date is loan.DueDate."
-    5. If no book matches, inform the user. If multiple books match, prompt for refinement or selection.
-    6. After displaying the result, allow the user to search again or return to the previous menu.
-        
-    Please provide the complete implementation for this book search and availability feature.
-    ```
-
-### Implement search_books method using Copilot Chat Agent mode
-
-1. In the Chat view, use the **Set Agent** dropdown to select **Agent** mode.
+1. In the Chat view, select **Agent** in the agent picker.
 
     In Agent mode, GitHub Copilot edits your files directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
 
@@ -642,12 +493,11 @@ Use the following steps to complete this section of the exercise:
     - library/infrastructure/Json/**Loans.json**
     - library/infrastructure/Json/**BookItems.json**
 
-1. Select the **search_books** method from **console_app.py**.
+1. Select the `search_books` method in **console_app.py**.
 
 1. Enter the following prompt:
 
     ```plaintext
-
     Update the ConsoleApp class so it can access the loaded books data from JsonData, and update main.py to instantiate ConsoleApp with the loaded JsonData instance by passing json_data=json_data. In the search_books method, prompt the user for a book title and search for a matching book in Books.json using a case-insensitive, partial or exact match. If a book is found, use its ID to find all related book items (copies) and check Loans.json to determine if any copies are currently on loan (ReturnDate is null). If at least one copy is available, display a message stating the book is available for loan; if all are on loan, display a message with the book title and the due date of the loan. If no book matches, inform the user, and if multiple books match, prompt for refinement or selection. After displaying the result, allow the user to search again or return to the previous menu.
     ```
 
@@ -657,7 +507,7 @@ Use the following steps to complete this section of the exercise:
 
     **console_app.py**
 
-    Code updates that add the **json_data** dependency to the **console_app** constructor can be found near the top of the ConsoleApp class.
+    Code updates that add the `json_data` parameter to the `ConsoleApp` constructor can be found near the top of the `ConsoleApp` class.
 
     ```python
     class ConsoleApp:
@@ -680,7 +530,7 @@ Use the following steps to complete this section of the exercise:
             self._json_data = json_data   # <-- store json_data
     ```
 
-    Code completes the `search_books` method to implement functionality in the stub code to check if to use **json_data** to find a book by title, retrieve its BookItem, check for an active loan, and display availability or loan status as requested.
+    The completed `search_books` method uses `json_data` to find a book by title, find its copies (book items), check for an active loan, and display the availability or loan status.
 
     ```python
     def search_books(self) -> ConsoleState:
@@ -758,7 +608,7 @@ Use the following steps to complete this section of the exercise:
             if again == 'y':
                 continue
             else:
-                return ConsoleState.PATRON_DETAILS 
+                return ConsoleState.PATRON_DETAILS
     ```
 
     **main.py**
@@ -767,7 +617,7 @@ Use the following steps to complete this section of the exercise:
 
     ```python
     # ...existing code...
-            app = ConsoleApp(
+        app = ConsoleApp(
             loan_service=loan_service,
             patron_service=patron_service,
             patron_repository=patron_repo,
@@ -775,30 +625,27 @@ Use the following steps to complete this section of the exercise:
             json_data=json_data  # <-- Pass json_data so ConsoleApp can access books/items/loans
         )
     # ...existing code...
-    
     ```
 
 1. In the Chat view, to keep all edits, select **Keep**.
 
-    Always review GitHub Copilot suggestions before accepting updates.
+    Always review GitHub Copilot suggestions before you keep them.
 
-    If you're unsure about the suggested updates, you can accept changes and then ask GitHub Copilot for an explanation. You can revert the edits if you decide against the updates.
+    If you're unsure about the suggested updates, you can keep the changes and then ask GitHub Copilot for an explanation. You can undo the edits if you decide against the updates.
 
-    > **NOTE**: If GitHub Copilot suggests formatting the return date using a specific locale or format, ensure you use Python's datetime.strftime() method to format the date as needed.
+    > **NOTE**: If GitHub Copilot suggests formatting the return date using a specific locale or format, use Python's `datetime.strftime()` method to format the date as needed.
 
-1. Ensure that you've accepted updates in both the console_app.py and main.py files.
+1. Ensure that you kept the updates in both the console_app.py and main.py files.
 
-1. Open Visual Studio Code's Explorer view.
+1. Run the tests to check that your code updates didn't break anything.
 
-1. Run your tests or start the application to ensure that no errors were introduced by your code updates.
-
-    You may see warning messages, but there shouldn't be any errors.
-
-    To run the tests, open a terminal in Visual Studio Code, navigate to the AccelerateDevGHCopilot/library directory, and run:
+    In the terminal, from the **library** folder, run:
 
     ```bash
     python -m unittest discover tests
     ```
+
+    You should see `Ran 4 tests` and then `OK`.
 
 ## Merge your "book availability" updates into the main branch of the repository
 
@@ -807,7 +654,7 @@ It's important to test your code before merging it into the main branch of the r
 In this section of the exercise, you complete the following tasks:
 
 1. Test the "book availability" feature.
-1. Sync your changes with the remote repository.
+1. Commit and push your changes.
 1. Create a pull request to merge your changes into the main branch of the repository.
 
 ### Test the "book availability" feature
@@ -816,100 +663,93 @@ Manual testing can be used to verify that the new feature works as expected. Usi
 
 Use the following steps to complete this section of the exercise:
 
-1. To ensure that you start with the original sample data, open a terminal in Visual Studio Code, and then run the following command from the **AccelerateDevGHCopilot** folder:
+1. To ensure that you start with the original sample data, run the following command in the terminal from the **AccelerateDevGHCopilot** folder. If the terminal is in the **library** folder, run `cd ..` first.
 
     ```bash
-    git checkout -- library/infrastructure/Json
+    git restore library/infrastructure/Json
     ```
 
-    This command restores the JSON data files to the version that you published to GitHub. Running the application earlier in this exercise, for example to return a book, might have changed the data.
+    This command restores the JSON data files to your last commit. Running the application earlier in this exercise, for example to return a book, might have changed the data.
 
-1. To run the application, navigate to the **library** folder (for example, run `cd library`), and then run the following command:
+1. To run the application, go to the **library** folder and start the app:
 
     ```bash
+    cd library
     python console/main.py
     ```
 
-1. When prompted for a patron name, type **One** and then press Enter.
+1. At the `Enter a string to search for patrons by name:` prompt, type **One** and then press Enter.
 
-    You should see a list of patrons that match the search query.
+    You should see a list of patrons that match the search query, followed by an `Input Options:` menu and the `Enter your choice:` prompt.
 
-1. At the "Input Options" prompt, type **2** (selection "Patron One") and then press Enter.
+1. Type **2** (to select "Patron One") and then press Enter.
 
-    - Entering **2** selects the second patron in the list.
-    - You should see the patron's name and membership status followed by book loan details.
+    You should see the patron's name and membership expiration, followed by the **Book Loans History** list. The first loan is `1) Book One - Due: … - Returned: False`. The input options include `"b" to check for book availability`.
 
-1. To Choose "Book One" which shows "Returned: False" enter: **1**.
+1. To select "Book One", enter **1**.
 
-   - Notice the state is **Returned: False**
-   - Or find a patron with a book that has status **"Returned: False"**. Note the name of the book the book.
+    The loan details show **Returned: False**.
 
 1. To return the book, enter **r**.
 
-    Notice that the state is updated to **Returned: True**.
+    You should see `Book was successfully returned.`, and the loan details now show **Returned: True**.
 
 1. Return to the patron details for "Patron One":
 
     - To start a new search, enter **s**.
     - When prompted for a patron name, type **One**, and then enter **2** to select "Patron One".
 
-    Notice that the **Book Loans History** list shows "Book One" as **Returned: True**, and that the input options now include **"b" to check for book availability**.
+    Notice that the **Book Loans History** list shows "Book One" as **Returned: True**.
 
     > **IMPORTANT**: The **b** option is available on the patron details screen, which lists the patron's book loans. It isn't available after you select a specific book loan. If you enter **b** on the book loan details screen, the application displays "Invalid input."
 
 1. Check for book availability:
 
     - To check for book availability, enter **b**.
-    - When prompted for a book title, enter **One**.
+    - At the `Enter a book title to search for:` prompt, enter **One**.
 
-    Notice that the application reports that "Book One" is available for loan. Also notice that there is no option to check out "Book One".
+    The application should report that "Book One" is available for loan, for example `Book 'Book One' is available for loan.` The exact message depends on the code Copilot wrote. Notice that there's no option to check out "Book One".
 
-1. When you are asked "Search for another book? (y/n)", enter **n**.
+1. When you're asked `Search for another book? (y/n)`, enter **n**.
 
 1. To quit the application, enter **q**.
 
-**There is a problem with the application**. Book availability is being reported but there is no option to checkout a book.
+**There is a problem with the application**. Book availability is being reported, but there's no option to check out a book.
 
-### Fix checkout book bug with Agent Mode
+### Fix the checkout book bug in Agent mode
 
-Copilot is an AI tool, and like people, it can make mistakes, so you need to check the results. To fix this bug you will use Agent mode.
+Copilot is an AI tool, and like people, it can make mistakes, so you need to check the results. To fix this bug, you use Agent mode.
 
-1. Open Github Copilot Chat and select "**Agent mode**."
-1. To add the the manual testing from the terminal to the chat:
+1. In the Chat view, select **Agent** in the agent picker.
 
-    - In the Chat window select **Add Context** in the Copilot Chat (ensure it's Agent mode!)
-    - Type "Tools" and then type "Tools" and select with mouse or with "Enter" key.
-    - Type "terminalSelection" and select "**terminalLastCommand** the terminal's last run command"
+1. Add the output of your manual test to the chat context.
 
-1. Add files to Chat content by opening the files listed in the editor in VSCode. Then in Copilot chat window select **Add Context** and select **Open Editors**:
+    In the chat input, type `#terminalLastCommand` and select it. It adds the last command you ran in the terminal, and its output, to the chat context.
 
-    - **console_app.py** (contains the main application logic and user interaction)
-    - **loan_service.py** (logic for loans)
-    - **json_data.py** (handles loading/saving of books, book items, patrons, authors, loans)
-    - **json_loan_repository.py** (handles retrieving, adding, and updating loan records)
-    - **Books.json** (sample book data)
-    - **BookItems.json** (sample book item/copy data)
-    - **Patrons.json** (sample patron data)
-    - **Loans.json** (sample loan/checkout data)
-    - **Authors.json** (sample author data)
+    If `#terminalLastCommand` isn't offered, copy the application's output from the terminal and paste it into your prompt in the next steps.
 
-1. Review and enter the prompt to address the bug (Ensure Copilot Chat displays "**Agent**"):
+1. Add the code that the agent needs:
+
+    - In the chat input, type `#codebase` and select it. The agent can then search the whole project.
+    - Drag **library/console/console_app.py** and **library/application_core/services/loan_service.py** from the Explorer view into the Chat view.
+
+1. Enter the following prompt to address the bug:
 
     ```plaintext
-    My goal is to make it possible for a patron to check out an available book directly from the console app menu. Right now, when I search for a book and it is available, the app only tells me "...is available for loan" but doesn’t let me check it out. Please help me update the code so that when a book is available, the app prompts me to check it out, and if I choose yes, it creates a new loan for the current patron and book. Make sure the checkout works smoothly in the menu flow. For the loan_service add checkout functionality and ensure the console app calls this method. Only use the existing enum and menu option names as defined in the codebase. Only use enum values and menu option names that are already defined in the codebase. Do not invent, rename, or add new enum values or menu options.
+    My goal is to make it possible for a patron to check out an available book directly from the console app menu. Right now, when I search for a book and it is available, the app only tells me "...is available for loan" but doesn't let me check it out. Please update the search_books method so that when a book is available, the app asks me whether to check it out. If I choose yes, check out the first available copy to the current patron by calling the existing LoanService.checkout_book method, and display the due date of the new loan. checkout_book already creates and saves the loan and returns it, so don't add a new loan method. Only use enum values and menu option names that are already defined in the codebase. Do not invent, rename, or add new enum values or menu options.
     ```
 
-    You should notice that the Agent reads specific lines of several files. It makes updates and then checks it and makes further updates.
+    Notice that the agent reads specific lines of several files. It makes updates, then checks them, and makes further updates if needed.
 
-1. Review the agent mode updates in **console-app.py** towards then bottom of the `search_books` method, that should be similar to the following code:
+1. Review the agent's updates to **console_app.py** near the bottom of the `search_books` method. They should be similar to the following code:
 
     ```python
     def search_books(self) -> ConsoleState:
-    # ...existing code...
+        # ...existing code...
 
-           if available:
+            if available:
                 print(f"Book '{book.title}' is available for loan.")
-                # Prompt to check out
+                # Prompt for checkout
                 checkout = input("Would you like to check out this book? (y/n): ").strip().lower()
                 if checkout == 'y':
                     if not self.selected_patron_details:
@@ -917,90 +757,74 @@ Copilot is an AI tool, and like people, it can make mistakes, so you need to che
                         return ConsoleState.PATRON_SEARCH
                     # Use the first available copy
                     book_item = available[0]
-                    # Create a new loan using the loan service
-                    status = self._loan_service.create_loan(
-                        patron_id=self.selected_patron_details.id,
-                        book_item_id=book_item.id
-                    )
-                    print(status)
-                    # Reload loans to reflect the new loan
-                    if hasattr(self._json_data, 'load_data'):
-                        self._json_data.load_data()
-                    print(f"Book '{book.title}' checked out to {self.selected_patron_details.name}.")
+                    loan = self._loan_service.checkout_book(self.selected_patron_details, book_item)
+                    print(f"Book '{book.title}' checked out successfully. Due date: {loan.due_date}")
                     return ConsoleState.PATRON_DETAILS
+            else:
         # ...existing code...
     ```
 
-1. Review the updates to **loan_service.create_loan**.
+    The `search_books` method now asks whether to check out an available book. If you answer yes, it calls `LoanService.checkout_book` with the current patron and the first available copy. The `checkout_book` method already exists in **loan_service.py**: it creates a new `Loan` that's due in 14 days, saves it to **Loans.json**, and returns it. So the agent shouldn't need to change **loan_service.py**.
 
-```python
-    def create_loan(self, patron_id: int, book_item_id: int):
-        """Create a new loan for the given patron and book item, and add it to the repository."""
-        from ..entities.loan import Loan
-        from datetime import datetime, timedelta
-        # Check if the book item is already on loan
-        all_loans = getattr(self._loan_repository, 'get_all_loans', lambda: [])()
-        for loan in all_loans:
-            if loan.book_item_id == book_item_id and loan.return_date is None:
-                return "This copy is already on loan."
-        # Generate a new loan ID
-        max_id = max((l.id for l in all_loans if hasattr(l, 'id')), default=0)
-        new_id = max_id + 1
-        now = datetime.now()
-        due = now + timedelta(days=14)
-        new_loan = Loan(
-            id=new_id,
-            book_item_id=book_item_id,
-            patron_id=patron_id,
-            loan_date=now,
-            due_date=due,
-            return_date=None
-        )
-        self._loan_repository.add_loan(new_loan)
-        return f"Loan created. Due date: {due.date()}"
+1. In the Chat view, to keep all edits, select **Keep**.
 
-```
+1. Test the fix and **complete a book checkout**:
 
-1. Notice the updates of ConsoleApp.search_books and LoanService.:
+    - From the **library** folder, run `python console/main.py`.
+    - Type **One**, and then enter **2** to select "Patron One". "Book One" is still returned from your earlier test.
+    - Enter **b**, and then enter **One** as the book title.
+    - When you're asked `Would you like to check out this book? (y/n)`, enter **y**.
 
-    The search_books and loan_service methods are now updated so that when a book is available, the app prompts the user to check it out. If the user chooses yes, a new loan is created for the current patron and the selected book item, and the menu flow returns to the patron details. The checkout process is now integrated smoothly into the menu flow.
+    You should see `Book 'Book One' checked out successfully. Due date: …`. The **Book Loans History** list for "Patron One" now ends with a new "Book One" loan that shows **Returned: False**.
 
-1. Accept the changes.
+    To quit the application, enter **q**. If issues remain, continue troubleshooting with Agent or Ask as needed.
 
-1. Retest the previous test steps and **complete a book check out** to ensure the fix is correct. If issues remain continue with troubleshooting with the Agent or Ask mode as needed.
+### Commit and push your changes
 
-### Sync your changes with the remote repository
+1. Restore the sample data so you don't commit test data. Your manual tests changed **Loans.json**.
+
+    In the terminal, from the **AccelerateDevGHCopilot** folder (run `cd ..` first if you're in the **library** folder), run:
+
+    ```bash
+    git restore library/infrastructure/Json
+    ```
+
+1. Stage only the changes in this lab's folder. In the same terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git add .
+    ```
+
+    Run from this folder, `git add .` stages only the files in this lab. Changes you made in other labs aren't staged, so they don't end up in this commit.
 
 1. Select the Source Control view.
 
-1. Ensure that the files you updated are listed under **Changes**.
+1. Ensure that the files you updated are listed under **Staged Changes**.
 
-    You should see the common_actions.py and console_app.py files listed under **Changes**. The main.py, loan_service.py, and Loans.json files may also be listed.
+    You should see the common_actions.py, console_app.py, and main.py files listed under **Staged Changes**. No files from the **Json** folder should be listed. If the agent changed other files in this lab, they're listed too. Files from other labs might be listed under **Changes**. Leave them there.
 
 1. Use GitHub Copilot to generate a message for the **Commit**.
 
     ![Screenshot showing the Generate Commit Message with Copilot button.](./Media/m03-github-copilot-commit-message-python.png)
 
-1. To stage and commit your changes, select **Commit** and then select **Yes**.
+1. To commit your staged changes, select **Commit**.
 
-1. To synchronize changes to the remote repository, select **Sync Changes**.
+1. To push the `book-availability` branch to your repository on GitHub, select **Publish Branch**.
 
 ### Create a pull request to merge your changes into the main branch
 
-You've implemented the feature that enables a librarian to determine the availability status of a book. Now you need to merge your changes into the main branch of the repository. You can create a pull request to merge your changes into the main branch.
+You've implemented the feature that enables a librarian to determine the availability status of a book. Now you need to merge your changes into the `main` branch of your copy. You create a pull request to do this.
 
 Use the following steps to complete this section of the exercise:
 
-1. Open your GitHub repository in a web browser.
+1. In a web browser, open your copy of the repository on GitHub.
 
-    To open your GitHub repository from Visual Studio Code:
+1. Start a pull request:
 
-    1. In the bottom-left corner of of the Visual Studio Code window, select **book-availability**.
-    1. On the context menu, to the right of the **book-availability** branch, select the **Open in GitHub** icon.
+    - If GitHub shows a banner saying that `book-availability` had recent pushes, select the **Compare & pull request** button in the banner.
+    - If you don't see the banner, select the **Pull requests** tab, select **New pull request**, set **base** to `main` and **compare** to `book-availability`, and then select **Create pull request**.
 
-1. On your GitHub repository page, select the **Compare & pull request** tab.
-
-1. Ensure that **Base** specifies **main**, **compare** specifies **book-availability**, and **Able to merge** is checked.
+1. Ensure that **base** specifies **main**, **compare** specifies **book-availability**, and GitHub shows **Able to merge**.
 
 1. Under **Add a description**, select the Copilot Actions button (the GitHub Copilot icon), and then select the option to generate a summary.
 
@@ -1009,21 +833,18 @@ Use the following steps to complete this section of the exercise:
     If you're using the GitHub Copilot Free plan, you can write your own summary, or use the summary below to complete the pull request.
 
     ```plaintext
+    This pull request adds a book availability feature to the library console app. A librarian can now search for a book by title, see whether it's available for loan, and check out an available copy to the current patron.
 
-    This pull request introduces a new feature to the library console application: the ability to search for books and check their availability. It also includes updates to dependency injection and the CommonActions enumeration to support this functionality. Below are the most important changes grouped by theme.
+    New feature: book search
 
-    New Feature: Book Search
+    - Added a SEARCH_BOOKS action to CommonActions (library/console/common_actions.py).
+    - Updated write_input_options to show the "b" option, and patron_details to add SEARCH_BOOKS to the input options (library/console/console_app.py).
+    - Added an elif block for "b" in _handle_patron_details_selection and _handle_no_loans_selection that calls the new search_books method.
+    - Added search_books, which finds a book by title, checks its copies against the loans, and reports whether it's available or when it's due back. If a copy is available, it offers to check it out with LoanService.checkout_book.
 
-    Added a new SEARCH_BOOKS action to the CommonActions enumeration (library\console\common_actions.py).
+    Data access
 
-    Updated PatronDetails method to handle the SEARCH_BOOKS action, including a new SEARCH_BOOKS method that allows users to search for a book by title and check its availability (library\console\console_app.py).
-
-    Modified ReadInputOptions and WriteInputOptions methods to include the new SEARCH_BOOKS option (library/console/console_app.py).
-
-    Dependency Injection Updates
-
-    Added JsonData as a dependency in the ConsoleApp constructor and ensured it is registered in the DI container before ConsoleApp (library/console/console_app.py, library/console/main.py).
-
+    - ConsoleApp now takes a json_data parameter, and main.py passes the loaded JsonData instance to ConsoleApp (library/console/console_app.py, library/console/main.py).
     ```
 
 1. Once the summary is generated, select **Preview**.
@@ -1042,15 +863,15 @@ Use the following steps to complete this section of the exercise:
 
 1. Switch back to the Visual Studio Code window.
 
-1. Switch to the **main** branch of the repository.
+1. Switch to the **main** branch: select **book-availability** in the status bar, and then select **main**.
 
-1. Open the Source Control view, and then **Pull** the changes from the remote repository.
+1. Pull the changes from GitHub: run `git pull` in the terminal, or select **Pull** in the **...** menu of the Source Control view.
 
 1. Verify that the book-availability feature is available in the **main** branch.
 
 ## Summary
 
-In this exercise, you learned how to use GitHub Copilot to develop a new code feature for a Python application. You developed the feature in a new branch using GitHub Copilot's inline chat and Chat view, tested you code, and then merged your changes into the main branch of the repository. You also used GitHub Copilot to generate a commit message and a pull request summary.
+In this exercise, you learned how to use GitHub Copilot to develop a new code feature for a Python application. You developed the feature in a new branch using GitHub Copilot's inline chat and Chat view, tested your code, and then merged your changes into the main branch of your repository with a pull request. You also used GitHub Copilot to generate a commit message and a pull request summary.
 
 ## Clean up
 
