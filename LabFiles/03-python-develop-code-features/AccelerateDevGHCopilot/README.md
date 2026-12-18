@@ -6,8 +6,7 @@ Library App is a modular Python application designed to help library staff manag
 
 ## Project Structure
 
-- Library/
-  - readme.md
+- library/
   - application_core/
     - entities/
       - author.py
@@ -72,10 +71,10 @@ Library App is a modular Python application designed to help library staff manag
 
 ## Usage
 
-1. **Install Python 3.7+** if not already installed.
-2. **Navigate to the Library directory:**
+1. **Install Python 3.10+** if not already installed.
+2. **Navigate to the library directory:**
    ```
-   cd Library
+   cd library
    ```
 3. **Run the application:**
    ```
