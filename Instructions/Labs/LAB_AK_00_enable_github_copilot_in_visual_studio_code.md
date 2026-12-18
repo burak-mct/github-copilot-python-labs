@@ -1,15 +1,6 @@
----
-lab:
-  title: Prepare - Enable GitHub Copilot in Visual Studio Code
-  description: Complete the steps required to enable GitHub Copilot in Visual Studio Code.
-  duration: 10 minutes
-  level: 200
-  primarytopics:
-    - GitHub
-    - Visual Studio Code
----
-
 # Enable GitHub Copilot in Visual Studio Code
+
+This lab takes about 10 minutes.
 
 GitHub offers three GitHub Copilot plans for individual developers and two plans for organizations and enterprises. The plans are designed to meet the needs of individual developers, teams, and organizations. The GitHub Copilot Free plan is available to individual GitHub users, while the paid plans are available to individuals and organizations that require additional features and capabilities.
 
@@ -46,3 +37,5 @@ Complete the following steps to enable GitHub Copilot in Visual Studio Code:
     GitHub Copilot is activated when you receive a response. You can also hover the mouse pointer over the Copilot icon on the Status Bar to see your Copilot status and usage.
 
     > **NOTE**: Because GitHub Copilot is built into Visual Studio Code version 1.116 and later, it might not appear in the **Installed** section of the Extensions view. Use the Chat view to verify that Copilot is working.
+
+**Next:** [Examine GitHub Copilot settings and user interface features](LAB_AK_01_examine_settings_interface.md)

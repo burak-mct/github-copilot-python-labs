@@ -1,66 +1,14 @@
----
-lab:
-  title: Exercise - Examine GitHub Copilot settings and user interface features
-  description: Learn how to configure GitHub Copilot settings and how to access GitHub Copilot features in Visual Studio Code.
-  duration: 25 minutes
-  level: 200
-  islab: true
-  primarytopics:
-    - GitHub
-    - Visual Studio Code
----
-
 # Examine GitHub Copilot settings and user interface features
+
+This exercise takes about 25 minutes.
 
 Visual Studio Code provides a seamless and customizable GitHub Copilot experience for developers. In this exercise you examine GitHub Copilot settings and explore the GitHub Copilot user interface in Visual Studio Code.
 
-This exercise should take approximately **25** minutes to complete.
-
-> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can <a href="https://github.com/" target="_blank">sign up</a> for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
+> **IMPORTANT**: You need your own GitHub account with access to GitHub Copilot. Any Copilot plan works: individual plans (including Free and Student) and organization plans. See <a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank">Plans for GitHub Copilot</a>.
 
 ## Before you start
 
-Your lab environment must include the following:
-
-- Git 2.48 or later
-- Either .NET or Python:
-
-    - **.NET SDK 10.0** or later with Visual Studio Code with the **C# Dev Kit** extension.
-    - **Python 3.10** or later with Visual Studio Code with the **Python** extension
-
-- Access to a GitHub account with GitHub Copilot enabled.
-
-If you're using a local PC as a lab environment for this exercise:
-
-- For help configuring your local PC as your lab environment, open the following link in a browser: <a href="https://go.microsoft.com/fwlink/?linkid=2320147" target="_blank">Configure your lab environment resources</a>.
-
-- For help enabling your GitHub Copilot subscription in Visual Studio Code, open the following link in a browser: <a href="https://go.microsoft.com/fwlink/?linkid=2320158" target="_blank">Enable GitHub Copilot within Visual Studio Code</a>.
-
-If you're using a hosted lab environment for this exercise:
-
-- For help enabling your GitHub Copilot subscription in Visual Studio Code, paste the following URL into a browser's site navigation bar: <a href="https://go.microsoft.com/fwlink/?linkid=2320158" target="_blank">Enable GitHub Copilot within Visual Studio Code</a>.
-
-- To ensure that the .NET SDK is configured to use the official NuGet.org repository as a source for downloading and restoring packages:
-
-    Open a command terminal and then run the following command:
-
-    ```bash
-
-    dotnet nuget add source https://api.nuget.org/v3/index.json -n nuget.org
-
-    ```
-
-- To configure the hosted lab environment for Python, follow these steps:
-
-    1. To determine the version of Python installed in the hosted environment, run the following command:
-
-        ```bash
-        python --version
-        ```
-
-        If necessary, use the following steps at the following URL to Configure Python in Visual Studio Code: <a href="https://code.visualstudio.com/docs/python/python-tutorial" target="_blank">Getting Started with Python in VS Code</a>.
-
-    1. Install the Python extension using the Extensions view in Visual Studio Code.
+- Complete [Configure your lab environment](LAB_AK_00_configure_lab_environment_py.md) and [Enable GitHub Copilot in Visual Studio Code](LAB_AK_00_enable_github_copilot_in_visual_studio_code.md).
 
 ## Exercise scenario
 
@@ -544,3 +492,5 @@ In this exercise, you examined GitHub Copilot settings and explored the GitHub C
 ## Clean up
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any changes, revert them now.
+
+**Next:** [Analyze and document code using GitHub Copilot](LAB_AK_02_analyze_document_code_py.md)

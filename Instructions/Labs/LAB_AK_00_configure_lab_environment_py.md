@@ -1,15 +1,6 @@
----
-lab:
-  title: Prepare - Configure your lab environment for GitHub Copilot exercises (Python)
-  description: Review lab requirements and configure resources before starting GitHub Copilot exercises.
-  duration: 30 minutes
-  level: 200
-  primarytopics:
-    - GitHub
-    - Visual Studio Code
----
-
 # Configure your lab environment for GitHub Copilot exercises
+
+This lab takes about 30 minutes.
 
 In this lab, you check your tools, get your own copy of the labs, and set up one Python environment that every lab uses.
 
@@ -104,7 +95,7 @@ Git adds your name and email to every commit you make. Set them once, with your 
 
 You create one virtual environment, named `.venv`, in the root of your copy. All labs use it. Git ignores the `.venv` folder, so it never ends up in your commits.
 
-1. Open a terminal in Visual Studio Code (**Ctrl+`**, macOS **⌃`**).
+1. Open a terminal in Visual Studio Code (**Ctrl+\`**, macOS **⌃\`**).
 
     The terminal opens in the root of your copy. Check that `requirements.txt` is listed when you run `ls`.
 
@@ -181,3 +172,5 @@ If you see `No module named pytest`, your virtual environment isn't active. Acti
 > **TIP**: Each time you open a new terminal outside Visual Studio Code, activate `.venv` again before you run Python commands.
 
 Your environment is ready.
+
+**Next:** [Enable GitHub Copilot in Visual Studio Code](LAB_AK_00_enable_github_copilot_in_visual_studio_code.md)
