@@ -1,63 +1,19 @@
----
-lab:
-  title: Exercise - Analyze and document code using GitHub Copilot (Python)
-  description: Learn how to analyze new or unfamiliar code and how to generate documentation using GitHub Copilot in Visual Studio Code.
-  duration: 20 minutes
-  level: 200
-  islab: true
-  primarytopics:
-    - GitHub
-    - Visual Studio Code
----
-
 # Analyze and document code using GitHub Copilot
+
+This exercise takes about 20 minutes.
 
 GitHub Copilot can help you understand and document a codebase by generating explanations and documentation. In this exercise, you use GitHub Copilot to analyze a codebase and generate documentation for the project.
 
-This exercise should take approximately **20** minutes to complete.
-
-> **IMPORTANT**: To complete this exercise, you must provide your own GitHub account and GitHub Copilot subscription. If you don't have a GitHub account, you can sign up for a free individual account and use a GitHub Copilot Free plan to complete the exercise. If you have access to a GitHub Copilot Pro, GitHub Copilot Pro+, GitHub Copilot Business, or GitHub Copilot Enterprise subscription from within your lab environment, you can use your existing GitHub Copilot subscription to complete this exercise.
+> **IMPORTANT**: You need your own GitHub account with access to GitHub Copilot. Any Copilot plan works: individual plans (including Free and Student) and organization plans. See <a href="https://docs.github.com/en/copilot/get-started/plans" target="_blank">Plans for GitHub Copilot</a>.
 
 ## Before you start
 
-Your lab environment MUST include the following resources:
+- Complete [Configure your lab environment](LAB_AK_00_configure_lab_environment_py.md) and [Enable GitHub Copilot in Visual Studio Code](LAB_AK_00_enable_github_copilot_in_visual_studio_code.md).
+- Open `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` from your copy (**File** > **Open Folder**). It contains the starter code for this lab.
+- Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
+- Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
 
-- Git 2.48 or later.
-- Python 3.10 or later
-- Access to a GitHub account with GitHub Copilot enabled.
-- Visual Studio Code (version 1.116 or later) with the Python Extension for VS Code installed
-
-If you're using a local PC as a lab environment for this exercise:
-
-- For help configuring your local PC as your lab environment, open the following link in a browser: <a href="https://microsoftlearning.github.io/mslearn-github-copilot-dev/Instructions/Labs/LAB_AK_00_configure_lab_environment_py.html" target="_blank">Configure your lab environment resources</a>.
-
-- For help enabling your GitHub Copilot subscription in Visual Studio Code, open the following link in a browser: <a href="https://go.microsoft.com/fwlink/?linkid=2320158" target="_blank">Enable GitHub Copilot within Visual Studio Code</a>.
-
-If you're using a hosted lab environment for this exercise:
-
-- For help enabling your GitHub Copilot subscription in Visual Studio Code, paste the following URL into a browser's site navigation bar: <a href="https://go.microsoft.com/fwlink/?linkid=2320158" target="_blank">Enable GitHub Copilot within Visual Studio Code</a>.
-
-- Open a command terminal and then run the following commands:
-
-    To ensure that Visual Studio Code is configured to use the correct version of Python, verify your Python installation is version 3.10 or later:
-
-    ```bash
-    python --version
-    ```
-
-    To ensure that Git is configured to use your name and email address, update the following commands with your information, and then run the commands:
-
-    ```bash
-
-    git config --global user.name "John Doe"
-
-    ```
-
-    ```bash
-
-    git config --global user.email johndoe@example.com
-
-    ```
+> **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
 ## Exercise scenario
 
@@ -355,3 +311,5 @@ In this exercise, you learned how to use GitHub Copilot to analyze and document 
 ## Clean up
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any changes, revert them now.
+
+**Next:** [Develop code features using GitHub Copilot](LAB_AK_03_develop_code_features_py.md)
