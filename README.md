@@ -2,19 +2,38 @@
 
 Hands-on labs for developers learning GitHub Copilot in Visual Studio Code, using Python.
 
+## What you need
+
+- A GitHub account.
+- A GitHub Copilot plan. Any individual plan (including Copilot Free and Copilot Student) or an organization plan works. See [Plans for GitHub Copilot](https://docs.github.com/en/copilot/get-started/plans).
+- Visual Studio Code.
+- Python 3.10 or later.
+- Git.
+
+Lab 00 helps you check and set up each of these.
+
+## Start here
+
+1. On this repository's GitHub page, select **Use this template** > **Create a new repository**. Give it a name, for example `copilot-python-labs`. You do all the labs in this copy.
+2. In VS Code, open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**) and run **Git: Clone**. Select your new repository and choose where to save it.
+3. Complete both parts of Lab 00. They set up Git, a Python virtual environment (`.venv`) and GitHub Copilot.
+4. Do labs 01–05 in order. For labs 02–05, select **File** > **Open Folder** and open that lab's `AccelerateDevGHCopilot` folder from your copy (see the table below). Open that folder, not the root of your copy.
+
+Each lab's folder already contains the finished work from the previous lab. You don't need your own code from an earlier lab, so you can start any lab from a known state.
+
 ## Labs
 
-| Lab | Instructions | Starter code |
-|---|---|---|
-| 0 – Set up your lab environment | [Configure your lab environment](Instructions/Labs/LAB_AK_00_configure_lab_environment_py.md) | – |
-| 0 – Enable GitHub Copilot | [Enable GitHub Copilot in Visual Studio Code](Instructions/Labs/LAB_AK_00_enable_github_copilot_in_visual_studio_code.md) | – |
-| 1 – Copilot settings and interface | [Examine GitHub Copilot settings and user interface features](Instructions/Labs/LAB_AK_01_examine_settings_interface.md) | – |
-| 2 – Analyze and document code | [Analyze and document code using GitHub Copilot](Instructions/Labs/LAB_AK_02_analyze_document_code_py.md) | [`LabFiles/02-python-analyze-document-code`](LabFiles/02-python-analyze-document-code) |
-| 3 – Develop code features | [Develop code features using GitHub Copilot](Instructions/Labs/LAB_AK_03_develop_code_features_py.md) | [`LabFiles/03-python-develop-code-features`](LabFiles/03-python-develop-code-features) |
-| 4 – Develop unit tests | [Develop unit tests using GitHub Copilot](Instructions/Labs/LAB_AK_04_develop_unit_tests_pytest.md) | [`LabFiles/04-python-develop-unit-tests-pytest`](LabFiles/04-python-develop-unit-tests-pytest) |
-| 5 – Refactor existing code | [Refactor existing code using GitHub Copilot](Instructions/Labs/LAB_AK_05_refactor_improve_existing_code_py.md) | [`LabFiles/05-python-refactor-improve-existing-code`](LabFiles/05-python-refactor-improve-existing-code) |
+The labs take about 3½ hours in total.
 
-Each lab has its own copy of the starter code, so you can start any lab from a known state.
+| Lab | Instructions | Time | Folder to open in VS Code |
+|---|---|---|---|
+| 00a | [Configure your lab environment](Instructions/Labs/LAB_AK_00_configure_lab_environment_py.md) | 30 min | The root folder of your copy |
+| 00b | [Enable GitHub Copilot in Visual Studio Code](Instructions/Labs/LAB_AK_00_enable_github_copilot_in_visual_studio_code.md) | 10 min | The root folder of your copy |
+| 01 | [Examine GitHub Copilot settings and user interface features](Instructions/Labs/LAB_AK_01_examine_settings_interface.md) | 25 min | A new folder you create in the lab |
+| 02 | [Analyze and document code using GitHub Copilot](Instructions/Labs/LAB_AK_02_analyze_document_code_py.md) | 20 min | [`LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot`](LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot) |
+| 03 | [Develop code features using GitHub Copilot](Instructions/Labs/LAB_AK_03_develop_code_features_py.md) | 60 min | [`LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot`](LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot) |
+| 04 | [Develop unit tests using GitHub Copilot](Instructions/Labs/LAB_AK_04_develop_unit_tests_pytest.md) | 25 min | [`LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot`](LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot) |
+| 05 | [Refactor existing code using GitHub Copilot](Instructions/Labs/LAB_AK_05_refactor_improve_existing_code_py.md) | 30 min | [`LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot`](LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot) |
 
 ## Source
 
