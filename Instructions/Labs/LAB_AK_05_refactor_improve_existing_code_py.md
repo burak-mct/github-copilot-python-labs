@@ -25,90 +25,83 @@ This exercise includes the following tasks:
 
 1. Set up the library application in Visual Studio Code.
 1. Analyze and refactor code using the Chat view in Ask and Agent modes.
-1. Refactor code using inline chat and the Chat view in Agent mode.
+1. Refactor code using inline chat and Agent mode.
 
 ## Set up the library application in Visual Studio Code
 
-You need to clone the training repository and then open the library project in Visual Studio Code.
+You work in the `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` folder that you opened from your copy in [Before you start](#before-you-start). You don't need to clone anything.
 
-Use the following steps to set up the library application:
+> **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of your copy. Your copy contains the project files for several exercises, and many of them use the same file names. When the root of your copy is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises. If VS Code offers to open the repository in a parent folder, select **Yes**. This only turns on Git features. Your workspace stays the same.
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
-
-1. Open a new Visual Studio Code window.
-
-1. On the Welcome page, select **Clone Git Repository...** (or open the Command Palette with **Ctrl+Shift+P** and run **Git: Clone**), and then enter the following URL:
-
-    ```plaintext
-    https://github.com/MicrosoftLearning/mslearn-github-copilot-dev.git
-    ```
-
-1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
-
-1. After the clone completes, open the exercise folder as your workspace.
-
-    Select **File** > **Open Folder**, browse to the `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
-
-    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+Use the following steps to check the project:
 
 1. In the Visual Studio Code Explorer view, verify the following project structure:
 
-    - AccelerateDevGHCopilot/library
-        ├── application_core
-        ├── console
-        ├── infrastructure
-        └── tests
-
-1. Ensure that the initial code runs by tests successfully in the next section. Optionally, run the application if you're familiar with the previous labs from the **library** folder in the terminal using **`python console/main.py`**.
-
-### Enable Pytest
-
-Compared to Unittest, Pytest some advantages such as concise syntax, features like fixtures and parameterization, and better failure reporting. Pytest makes tests easier to write and maintain and Pytest runs Unittest test cases.
-
-1. Ensure that pytest is installed in the Python environment that Visual Studio Code uses.
-
-    The <a href="https://marketplace.visualstudio.com/items?itemName=ms-python.python" target="_blank">Python extension for Visual Studio Code</a> provides the test integration, but it doesn't install pytest. The starter tests for this exercise import pytest, so the tests fail if pytest isn't installed. To install pytest, run `python -m pip install pytest` in a terminal.
-
-1. Select the flask icon  ![Screenshot showing the test flask icon.](./Media/m04-pytest-flask-py.png) on the toolbar once tests are discovered. If the icon isn't present review the previous instructions
-
-1. Choose "Configure Python Tests" or if previously configured:
-
-1. if the tests haven't been configured or are testing the correct project go to the next step. If you need to change the test project continue with:
-    - `Ctrl+Shift+P` to open the Command Palette.
-    - enter **"Python: Configure Tests"**.
-    - Select "pytest."
-    - Select the directory for your python code.
-    - Select the play icon to run tests.
-
-1. Select Pytest from the options.
-
-1. Choose the **library** folder, which contains your test code.
-
-1. Select the play icon to run tests.
-    ![Screenshot showing the pytest results.](./Media/m04-pytest-configure-results-py.png)
-
-1. Optionally, run pytest from the **library** folder in the terminal:
-
     ```plaintext
-    python -m pytest -v
+    AccelerateDevGHCopilot/library
+    ├── application_core
+    ├── console
+    ├── infrastructure
+    └── tests
     ```
 
-## Analyze and refactor code using the Chat view in Ask and Agent mode
+1. In the terminal, go to the **library** folder:
 
-Reflection is a powerful coding feature that allows you to inspect and manipulate objects at runtime. However, reflection can be slow and there are potential security risks associated with reflection that should be considered.
+    ```plaintext
+    cd library
+    ```
+
+    Run the terminal commands in the rest of this exercise from the **library** folder.
+
+### Enable pytest
+
+Compared to unittest, pytest has some advantages, such as concise syntax, features like fixtures and parameterization, and better failure reporting. pytest also runs unittest test cases. The starter tests for this exercise import pytest, so they need pytest even when you run them with unittest. You installed pytest in your `.venv` when you configured your lab environment.
+
+Configure pytest as in [Lab 04](LAB_AK_04_develop_unit_tests_pytest.md#configure-pytest-in-the-testing-view). In short:
+
+1. In the Activity Bar, select **Testing** (the beaker icon), and then select **Configure Python Tests**. If you don't see this button, because tests are already configured, open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**) and run **Python: Configure Tests**.
+
+1. Select **pytest**, and then select the **library** folder, which contains your tests.
+
+1. Select **Run Tests** (the play button at the top of the Testing view).
+
+    The Testing view lists the tests from all three test files, and all tests pass.
+
+1. Run pytest in the terminal:
+
+    ```plaintext
+    python -m pytest -q
+    ```
+
+    **Checkpoint**: The last line of the output is `23 passed` (the time varies), for example:
+
+    ```plaintext
+    23 passed in 0.05s
+    ```
+
+## Analyze and refactor code using the Chat view in Ask and Agent modes
+
+The `ConsoleApp` class in **console/console_app.py** uses long `if/elif` chains to decide what to do next:
+
+- The `run()` method has a five-branch `if/elif` chain, one branch for each `ConsoleState` value: `PATRON_SEARCH`, `PATRON_SEARCH_RESULTS`, `PATRON_DETAILS`, `LOAN_DETAILS` and `QUIT`.
+- The input handlers check the user's choice the same way: `patron_search_results`, `_handle_patron_details_selection`, `_handle_no_loans_selection` and `loan_details`.
+
+Every new state or menu option means another branch. Dictionary dispatch is a common Python alternative: a dictionary maps each state or choice to the function that handles it, and the code looks up the handler instead of testing each case in turn.
+
+The class also uses calls such as `getattr(loan, 'return_date', None)`. These read an attribute safely and return a default value when it's missing. Keep these checks when you refactor.
 
 You need to:
 
 1. Analyze your workspace and investigate how to address your assigned task.
-1. Refactor the `ConsoleApp` class (**console/console_app.py**) to use dictionaries instead of reflection (`getattr`) and long `if/elif` chains.
+1. Refactor the `ConsoleApp` class (**console/console_app.py**) to replace the `if/elif` chains in `run()` and the input handlers with dictionary dispatch.
 
-### Analyze Enum use with the Chat view in Ask mode
+### Analyze the code with the Chat view in Ask mode
 
-GitHub Copilot's Chat view has three modes: **Ask**, **Plan**, and **Agent**. Each mode is designed for different types of interactions with GitHub Copilot.
+The Chat view has three built-in agents: **Ask**, **Plan**, and **Agent**. You switch between them in the agent picker. Each one is designed for a different type of interaction with GitHub Copilot.
 
-- **Ask**: Use this mode to ask GitHub Copilot questions about your codebase. You can ask GitHub Copilot to explain code, suggest changes, or provide information about the codebase.
-- **Plan**: Use this mode to plan code changes before implementing them. GitHub Copilot breaks a complex task into smaller steps that you can review before any code changes are made.
-- **Agent**: Use this mode to run GitHub Copilot as an agent. You can use GitHub Copilot to run commands, execute code, or perform other tasks in your workspace.
+- **Ask**: Ask GitHub Copilot questions about your codebase. You can ask GitHub Copilot to explain code, suggest changes, or provide information about the codebase.
+- **Plan**: Plan code changes before you make them. GitHub Copilot breaks a complex task into smaller steps that you can review before any code changes are made.
+- **Agent**: Run GitHub Copilot as an agent. GitHub Copilot can edit files, run commands, and perform other tasks in your workspace.
 
 In this section of the exercise, you use the Chat view in **Ask** mode to analyze your coding assignment.
 
@@ -124,296 +117,237 @@ Use the following steps to complete this section of the exercise:
 
     ![Screenshot showing the Copilot Toggle Chat button.](./Media/m01-github-copilot-toggle-chat.png)
 
-    You can also use the keyboard shortcut **Ctrl+Alt+I** to toggle the Chat view.
+    You can also use the keyboard shortcut **Ctrl+Alt+I** (macOS **⌃⌘I**) to toggle the Chat view.
 
-1. Notice that the Chat view opens in **Ask** mode by default.
+1. Select **Ask** in the agent picker, and select **Auto** in the model picker.
 
-    The current Chat mode is displayed near the bottom-right corner of the Chat view. Chat responses are displayed in the Chat view when you're working in **Ask** mode.
+    In **Ask** mode, GitHub Copilot answers in the Chat view and doesn't change your files.
 
-1. Set the chat mode to **Ask** and select the **Auto** model.
-
-    The Set Mode and Pick Model menus are in the bottom-left corner of the Chat view.
-
-    > **NOTE**: You can use a different model if your plan allows it, but responses may differ from those shown in this exercise. Free-plan users have a limited number of monthly chat requests, so each prompt counts against your quota.
+    > **NOTE**: You can use a different model if your plan allows it, but responses may differ from those shown in this exercise. The Free plan uses **Auto** only. Free-plan users have a limited number of monthly chat requests, so each prompt counts against your quota.
 
 1. Review and then submit the following prompt:
 
     ```plaintext
-    #codebase Provide an explanation of how the current Python code can be improved with code refactoring to:
-    - avoid reflection
-    - avoid repeated `if/elif`
-    - make the code more explicit and efficient.
-    Then provide suggestion for refactoring this Python project to implement the improvement suggestions.
+    #codebase Explain how the Python code in this workspace can be improved by refactoring to:
+    - replace long `if/elif` chains with dictionary dispatch
+    - keep the code explicit and easy to extend
+    - handle unknown states and input clearly.
+    Then suggest how to refactor this project to apply these improvements.
     ```
 
-1. Take a minute to review the response, such as this , with code suggestions removed:
+1. Take a minute to review the response. A shortened example, with most code suggestions removed:
 
-    >**NOTE** It is normal to see a very different response, but there should be similar themes.
+    > **NOTE**: It's normal to see a very different response, but there should be similar themes.
 
-    -----
-
-    >### Code Improvement Explanation
+    > **Code improvement explanation**
     >
-    > To improve the current code, consider the following refactoring strategies:
+    > 1. **Replace long `if/elif` chains with dictionary dispatch.** Long chains are hard to read and grow with every new case. A dictionary that maps each case to a handler function keeps the cases in one place.
+    > 1. **Keep the code explicit.** Name the handlers clearly, keep the mapping next to the code that uses it, and avoid magic strings where an enum value exists.
+    > 1. **Handle unknown cases clearly.** Use `dict.get()` or `in` to check for a handler, and print a clear message or raise an error when there isn't one.
     >
-    > 1. **Avoid Reflection**:  
-    >    Reflection can be slow and error-prone. Instead, use explicit method calls, interfaces, or dictionaries to map actions to functions. This makes the code more maintainable and performant.
-    >
-    > 2. **Avoid Repeated `if/elif` Chains**:  
-    >    Long `if/elif` chains are hard to read and maintain. Replace them with a dictionary (in Python) or a switch expression (in C# 8+), or use polymorphism (object-oriented design) to delegate behavior.
-    >
-    > 3. **Make Code More Explicit and Efficient**:  
-    >    Explicit code is easier to understand and debug. Use clear variable names, avoid magic strings/numbers, and structure logic so that intent is obvious. Efficiency can often be improved by reducing unnecessary checks or lookups.
-    >
-    >#### Refactoring Suggestions
-    >
-    > Suppose you have code like this (Python example):
+    > **Example**
     >
     > ```python
-    > # ...existing code...
-    > def handle_action(action, data):
-    >     if action == "create":
-    >         return create_item(data)
-    >     elif action == "update":
-    >         return update_item(data)
-    >     elif action == "delete":
-    >         return delete_item(data)
-    >     else:
-    >         raise ValueError("Unknown action")
-    > # ...existing code...
-    > ```
-    >
-    > **Refactored Version (Avoids Reflection and if/elif, More Explicit)**
-    >
-    > ```python
-    > # ...existing code...
     > def handle_action(action, data):
     >     action_map = {
     >         "create": create_item,
     >         "update": update_item,
     >         "delete": delete_item,
     >     }
-    >     try:
-    >         return action_map[action](data)
-    >     except KeyError:
+    >     handler = action_map.get(action)
+    >     if handler is None:
     >         raise ValueError(f"Unknown action: {action}")
-    > # ...existing code...
+    >     return handler(data)
     > ```
     >
-    > **Benefits:**
-    >
-    > - No reflection is used.
-    > - No repeated `if/elif`.
-    > - The mapping is explicit and easy to extend.
-    > - More efficient due to direct function lookup.
-    >
-    >### Summary
-    >
-    > - Use dictionaries or switch expressions instead of reflection or long `if/elif` chains.
-    > - Make mappings explicit for maintainability and efficiency.
-    > - Use clear error handling for unknown cases.
-    >
-    > These changes will make your codebase easier to maintain, more efficient, and less error-prone.
+    > **Suggested refactoring for this project:** In `console/console_app.py`, replace the `if/elif` chain in `ConsoleApp.run()` with a dictionary that maps each `ConsoleState` to its handler method, and replace the chains in the input handlers with dictionaries of actions.
 
 1. Review and then submit the following prompt:
 
     ```plaintext
-    #codebase Which Python files in this workspace use reflection or long `if/elif` chains?
+    #codebase Which Python files in this workspace use long `if/elif` chains to decide what to do next?
     ```
 
-    The response should tell you **console/console_app.py**  (`getattr`) and that **console/console_app.py** also uses long `if/elif` chains for command and input handling.
+    The response should name **console/console_app.py**: the `run()` method checks the current `ConsoleState`, and the input handlers (`patron_search_results`, `_handle_patron_details_selection`, `_handle_no_loans_selection` and `loan_details`) check the user's choice.
 
-1. Add the **console/console_app.py** file to the Chat context:
+1. Add the **console/console_app.py** file to the Chat context.
 
-    You can use a drag-and-drop operation to add the files from Visual Studio Code's explorer view to the Chat view. You can also use the **Add Context** button in the Chat view to add files and other resources.
+    You can use a drag-and-drop operation to add the files from Visual Studio Code's Explorer view to the Chat view. You can also use the **Add Context** button in the Chat view to add files and other resources.
 
     > **NOTE**: Adding files to the Chat context ensures that GitHub Copilot considers those files when generating a response. The relevance and accuracy of responses increase when GitHub Copilot understands the context associated with your prompts.
 
 1. Review and then submit the following prompt:
 
     ```plaintext
-
-    #codebase I need to refactor the `library\console\console_app.py` Python file to: Use dictionaries or switch expressions instead of reflection or long `if/elif` chains; Make mappings explicit for maintainability and efficiency; Use clear error handling for unknown cases; Provide refactored code to apply.
-
+    #codebase I need to refactor library/console/console_app.py to: replace the `if/elif` chain in `run()` and the `if/elif` chains in the input handlers with dictionary dispatch; keep the existing `getattr` checks with default values; make the mappings explicit; handle unknown states and input clearly. Provide refactored code to apply.
     ```
 
     When writing any prompt, clarity and context are important. Using chat participants, slash commands, and chat variables helps to define context in a way that GitHub Copilot can understand.
 
     For a prompt that asks GitHub Copilot how to solve a problem, start with the problem that you're trying to solve. Use concise sentences to describe details, specify constraints, and identify resources. Finally, be sure to tell GitHub Copilot what to include in the response.
 
-    In this case, your prompt begins with a description of your problem/goal. You tell GitHub Copilot that you need to refactor the `library\console\console_app.py` file to:
+    In this case, your prompt begins with your goal. You tell GitHub Copilot that you need to refactor the `library/console/console_app.py` file to:
 
-    - Use dictionaries or switch expressions instead of reflection or long `if/elif` chains.
-    - Make mappings explicit for maintainability and efficiency.
-    - Use clear error handling for unknown cases.
+    - Replace the `if/elif` chains with dictionary dispatch.
+    - Keep the existing `getattr` checks with default values.
+    - Make the mappings explicit.
+    - Handle unknown states and input clearly.
 
-    For clarity, to finish the prompt by you provide the instruction to "provide refactored code to apply."
+    To finish the prompt, you tell GitHub Copilot what to include in the response: "Provide refactored code to apply."
 
 1. Take a minute to review the response provided by GitHub Copilot. You **don't apply the edits** in this step.
 
-    > ### Code Improvement Explanation
-    >
-    > To improve the current code, consider the following refactoring strategies:
-    >
-    > 1. **Avoid Reflection**:  
-    >    Reflection can be slow and error-prone. Instead, use explicit method calls, interfaces, or dictionaries to map actions to functions. This makes the code more maintainable and performant.
-    >
-    > 2. **Avoid Repeated `if/elseif` Chains**:  
-    >    Long `if/elseif` chains are hard to read and maintain. Replace them with a dictionary (in Python) or a switch expression (in C# 8+), or use polymorphism (object-oriented design) to delegate behavior.
-    >
-    > 3. **Make Code More Explicit and Efficient**:  
-    >    Explicit code is easier to understand and debug. Use clear variable names, avoid magic strings/numbers, and structure logic so that intent is obvious. Efficiency can often be improved by reducing unnecessary checks or lookups.
-    >
-    >
-    > ### Refactoring Suggestions
-    >
-    > Suppose you have code like this (Python example):
-    >
-    > ```python
-    > # ...existing code...
-    >    def _handle_patron_details_selection(self, selection, patron, valid_loans):
-    >        if selection == 'q':
-    >            return ConsoleState.QUIT
-    >        elif selection == 's':
-    >            return ConsoleState.PATRON_SEARCH
-    >        elif selection == 'm':
-    >            status = self._patron_service.renew_membership(patron.id)
-    >            print(status)
-    >            self.selected_patron_details = self._patron_repository.get_patron(patron.id)
-    >            return ConsoleState.PATRON_DETAILS
-    > # ...existing code...
-    > ```
-    >
-    > #### Refactored Version (Avoids Reflection and if/elif, More Explicit)
-    >
-    > ```python
-    > # ...existing code...
-    >    def _handle_patron_details_selection(self, selection, patron, valid_loans):
-    >        def renew_membership():
-    >           status = self._patron_service.renew_membership(patron.id)
-    >           print(status)
-    >           self.selected_patron_details = self._patron_repository.get_patron(patron.id)
-    >           return ConsoleState.PATRON_DETAILS
-    > # ...existing code...
-    > ```
-    >
-    > **Benefits:**
-    >
-    > - No reflection is used.
-    > - No repeated `if/elif`.
-    > - The mapping is explicit and easy to extend.
-    > - More efficient due to direct function lookup.
-    >
-    >
-    > ### Summary
-    >
-    > - Use dictionaries or switch expressions instead of reflection or long `if/elseif` chains.
-    > - Make mappings explicit for maintainability and efficiency.
-    > - Use clear error handling for unknown cases.
-    >
-    > These changes will make your codebase easier to maintain, more efficient, and less error-prone.
+    The response should suggest a dictionary for `run()` and dictionaries of actions for the input handlers. For example, it might refactor `_handle_patron_details_selection` like this:
+
+    ```python
+    def _handle_patron_details_selection(self, selection, patron, valid_loans):
+        actions = {
+            'q': lambda: ConsoleState.QUIT,
+            's': lambda: ConsoleState.PATRON_SEARCH,
+            'm': lambda: self._renew_membership(patron),
+            'b': self.search_books,
+        }
+        if selection in actions:
+            return actions[selection]()
+        if selection.isdigit():
+            return self._select_loan(int(selection), valid_loans)
+        print("Invalid input. Please enter a number, 'm', 'b', 's', or 'q'.")
+        return ConsoleState.PATRON_DETAILS
+    ```
+
+    The letter choices go through the dictionary. Number choices still need their own check, because any number can be typed. The suggestion moves the membership renewal and the loan selection into small helper methods (`_renew_membership` and `_select_loan`).
 
 1. In the Chat view, hover the mouse pointer over the code sample included in the response.
 
-1. Notice the three buttons that appear in the top-right corner of the code snippet.
+1. Notice the buttons that appear in the top-right corner of the code snippet.
 
 1. Hover the mouse pointer over each of the buttons to see a tooltip that describes the action.
 
-    The first two buttons copies code into the editor. The third button copies code to the clipboard. You **don't apply the edits** in this step.
+    You **don't apply the edits** in this step.
 
-> **NOTE**: You could use the Ask mode to update the code. However, the Agent mode refactors your code directly within the code editor and provides more options for accepting updates.
+> **NOTE**: You could use Ask mode to update the code. However, Agent mode edits your files directly, and you can review each change before you keep it.
 
-### Refactor the class ConsoleApp (console/console_app.py) file using the Chat view in Agent mode
+### Refactor the ConsoleApp class using the Chat view in Agent mode
 
 The Chat view's Agent mode can edit the code in your workspace directly. You can use the Agent mode to refactor code, add comments, or make other changes to your code.
 
-1. In the Chat view, use the **Set Agent** dropdown to select **Agent** mode.
+1. In the Chat view, select **Agent** in the agent picker.
 
     In Agent mode, GitHub Copilot edits the files in your workspace directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
 
     > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task.
 
-1. Add the console/console_app.py file to the Chat context:
+1. Add the **console/console_app.py** file to the Chat context.
 
 1. Review and then submit the following prompt:
 
     ```plaintext
-
-    #codebase I need to refactor the ConsoleApp class. Use static dictionaries to supply enum description attributes. Use dictionaries or switch expressions instead of reflection or long `if/elif` chains. Make mappings explicit for maintainability and efficiency. Use clear error handling for unknown cases.
-
+    #codebase Refactor the ConsoleApp class in library/console/console_app.py. Replace the `if/elif` chain in `run()` with a dictionary that maps each ConsoleState to its handler method. Replace the `if/elif` chains that handle the user's choice in `patron_search_results`, `_handle_patron_details_selection`, `_handle_no_loans_selection` and `loan_details` with dictionaries of actions. Keep number selection, the existing messages and the `getattr` checks with default values. Handle unknown states and input clearly. Don't change how the app behaves.
     ```
 
-    The agent should propose updates in the `ConsoleApp` class and provide a response similar to the following:
+    The agent should update the `ConsoleApp` class and provide a summary similar to the following:
 
     ```plaintext
-    The ConsoleApp class has been refactored to use static dictionaries for enum descriptions, explicit dictionaries for state and input handling, and clear error handling for unknown cases, improving maintainability and efficiency.
+    The ConsoleApp class now uses a dictionary in run() to map each ConsoleState to its handler, and dictionaries of actions in the input handlers. Unknown states raise a clear error, and unknown input prints a message as before.
     ```
 
-1. Take a minute to review the suggested code updates in **console_app.py**. Results should complete the following:
+1. Take a minute to review the suggested code updates in **console_app.py**. Check that:
 
-    - Introduced static dictionaries for enum descriptions (`CONSOLE_STATE_DESCRIPTIONS` and `COMMON_ACTIONS_DESCRIPTIONS`) to replace reflection and long `if/elif` chains.
-    - Refactored `write_input_options` to use the static dictionary for displaying input options.
-    - Replaced the main state loop in `run` with a dictionary-based handler lookup for maintainability and efficiency.
-    - Added explicit error handling for unknown states and next states.
-    - All action mappings in input handlers are now explicit dictionaries for clarity and maintainability.
+    - `run()` uses a dictionary that maps each `ConsoleState` to its handler method, instead of an `if/elif` chain.
+    - The input handlers look up the user's choice in a dictionary of actions.
+    - Number selections and the "Invalid input" messages still work as before.
+    - The `getattr(..., None)` checks are still there.
 
-1. In the Chat view, to accept all updates, select **Keep**.
+1. In the Chat view, to keep all updates, select **Keep**.
 
-    You could also use the Chat Edits toolbar near the bottom of the code editor tab to accept or reject code updates.
+    You can also use the **Keep** and **Undo** controls in the code editor to keep or undo each change.
 
-1. Take a minute to review the updated **run** method.
+1. Take a minute to review the updated `run` method.
 
-    GitHub Copilot should have updated the **run** method to replace the long if/elif chain with a state_handlers dictionary that maps each ConsoleState to its corresponding handler function. The updated method should look similar to one of the following:
+    GitHub Copilot should have replaced the `if/elif` chain with a `state_handlers` dictionary that maps each `ConsoleState` to its handler method. The updated method should look similar to the following:
 
     ```python
-
     def run(self) -> None:
         state_handlers = {
             ConsoleState.PATRON_SEARCH: self.patron_search,
             ConsoleState.PATRON_SEARCH_RESULTS: self.patron_search_results,
             ConsoleState.PATRON_DETAILS: self.patron_details,
             ConsoleState.LOAN_DETAILS: self.loan_details,
-            ConsoleState.QUIT: lambda: ConsoleState.QUIT
         }
-        while True:
+        while self._current_state != ConsoleState.QUIT:
             handler = state_handlers.get(self._current_state)
             if handler is None:
-                print(f"Unknown state: {self._current_state}")
-                break
-            next_state = handler()
-            if next_state == ConsoleState.QUIT:
-                print("Exiting application.")
-                break
-            if next_state not in state_handlers:
-                print(f"Unknown next state: {next_state}")
-                break
-            self._current_state = next_state
+                raise ValueError(f"Unknown console state: {self._current_state}")
+            self._current_state = handler()
     ```
 
-    This code uses the `state_handlers` dictionary that maps each `ConsoleState` to its corresponding handler function. It now retrieves the handler from the dictionary, raises an error for unknown states, and updates the current state based on the handler’s return value.
+    The loop looks up the handler for the current state in the dictionary, raises an error for an unknown state, and stores the state that the handler returns. It stops when the state is `QUIT`.
 
-1. Run Pytest and manually Test to ensure that there are no errors were introduced.
+1. Check that the refactor didn't break anything. In the terminal, from the **library** folder, run the tests:
 
-    You'll see the same warnings that you saw at the start of this exercise, but there shouldn't be any error messages.
+    ```plaintext
+    python -m pytest -q
+    ```
 
-## Refactor code using inline chat, and the Chat view in Edit and Agent modes
+    **Checkpoint**: The last line is still `23 passed` (the time varies).
 
-By adopting Python’s **list comprehensions**, **generator expressions**, and **built-in functions** like `any()`, `all()`, `sum()`, `map()`, `filter()`, and `sorted()`, the codebase can become more concise, expressive, and efficient, reducing boilerplate and potential errors associated with manual iteration and data processing.
+1. Run the app and try a short search:
+
+    ```plaintext
+    python console/main.py
+    ```
+
+    Type **One** and press Enter, type **2** and press Enter, and then type **q** and press Enter. You should see output like this (your dates can differ):
+
+    ```plaintext
+    Enter a string to search for patrons by name: One
+
+    Matching Patrons:
+    1) Patron Forty-One
+    2) Patron One
+    3) Patron Thirty-One
+    4) Patron Twenty-One
+    Input Options:
+     - "s" for new search
+     - "q" to quit
+     - type a number to select a list item.
+    Enter your choice: 2
+
+    Name: Patron One
+    Membership Expiration: 2027-12-01 00:40:43.158972
+
+    Book Loans History:
+    1) Book One - Due: 2028-06-24 10:00:00 - Returned: False
+    2) Book Twelve - Due: 2026-01-15 10:00:00 - Returned: True
+    Input Options:
+     - "m" to extend patron's membership
+     - "s" for new search
+     - "b" to check for book availability
+     - "q" to quit
+     - type a number to select a list item.
+    Enter your choice: q
+    ```
+
+    The app exits after **q**. If you see an error instead, ask Copilot to fix it, or select **Undo** and try again.
+
+## Refactor code using inline chat and Agent mode
+
+By adopting Python's **list comprehensions**, **generator expressions**, and **built-in functions** like `any()`, `all()`, `sum()`, `max()`, `next()`, and `sorted()`, the codebase can become more concise, expressive, and efficient, reducing boilerplate and potential errors associated with manual iteration and data processing.
 
 This section of the exercise includes the following tasks:
 
-- **Inline Chat: Generator expression refactoring**
-- **Agent Mode Chat: List comprehensions and Python built-in methods refactoring**
-- **Agent Mode: Built-in Functions Refactoring**
+- Refactor the `JsonPatronRepository` class using inline chat, and then explain the result with a smart action.
+- Refactor the `checkout_book` method using inline chat.
+- Refactor the `JsonLoanRepository` and `PatronService` classes using Agent mode.
+- Test and run the application.
 
-### Generator Expression refactoring using Inline Chat
+### Refactor the JsonPatronRepository class using inline chat
 
 1. In the Explorer view, expand the **library/infrastructure** folder, and then open the **json_patron_repository.py** file and examine the **`JsonPatronRepository` class**.
 
 1. To select the **`JsonPatronRepository` class**, highlight the entire class.
 
     ```python
-
     class JsonPatronRepository(IPatronRepository):
         def __init__(self, json_data: JsonData):
             self._json_data = json_data
@@ -463,13 +397,12 @@ This section of the exercise includes the following tasks:
     
         def get_all_book_items(self):
             return self._json_data.book_items
-
     ```
 
-1. Open an inline Copilot Chat, and then enter a prompt that refactors the method.
+1. Press **Ctrl+I** (macOS **⌘I**) to open inline chat, and then enter the following prompt:
 
     ```plaintext
-    #selection Refactor any manual aggregation or search over loans in this method to use generator expressions with built-in functions like any(), all(), sum(), or max() for improved readability and performance.
+    #selection Refactor the manual loops in this class to use comprehensions, `next()` and `sorted()`.
     ```
 
 1. Take a minute to review the suggested update.
@@ -477,68 +410,69 @@ This section of the exercise includes the following tasks:
     The suggested updates should look similar to the following code:
 
     ```python
-    # --code continues-- 
+    # --code continues--
     def get_patron(self, patron_id: int) -> Optional[Patron]:
         return next((patron for patron in self._json_data.patrons if patron.id == patron_id), None)
 
     def search_patrons(self, search_input: str) -> List[Patron]:
-        results = [p for p in self._json_data.patrons if search_input.lower() in p.name.lower()]
-        results.sort(key=lambda p: p.name)
-        return results
+        return sorted(
+            (p for p in self._json_data.patrons if search_input.lower() in p.name.lower()),
+            key=lambda p: p.name,
+        )
 
     def update_patron(self, patron: Patron) -> None:
-        for idx, existing_patron in enumerate(self._json_data.patrons):
-            if existing_patron.id == patron.id:
-                self._json_data.patrons[idx] = patron
-                self._json_data.save_patrons(self._json_data.patrons)
-                return
+        idx = next((i for i, p in enumerate(self._json_data.patrons) if p.id == patron.id), None)
+        if idx is not None:
+            self._json_data.patrons[idx] = patron
+            self._json_data.save_patrons(self._json_data.patrons)
 
-    # --code continues--    
+    # --code continues--
     def find_patrons_by_name(self, name: str) -> List[Patron]:
         return [patron for patron in self._json_data.patrons if patron.name.lower() == name.lower()]
-    # --code continues-- 
+    # --code continues--
     ```
 
-1. To accept the suggested update, select **Accept**.
+1. To keep the suggested update, select **Keep**.
 
-#### Use **Inline Chat "Explain" smart action** to examine a method
+### Explain the search_patrons method with a smart action
 
-1. Use the **Explain** smart action to see an explanation of the `search_patrons` method.
-
-1. select the following lines of code (after the comment) from the `search_patrons` method.:
+1. Select the refactored `search_patrons` method in the editor:
 
     ```python
-    # def search_patrons(self, search_input: str) -> List[Patron]:
-        results = [p for p in self._json_data.patrons if search_input.lower() in p.name.lower()]
-        results.sort(key=lambda p: p.name)
+    def search_patrons(self, search_input: str) -> List[Patron]:
+        return sorted(
+            (p for p in self._json_data.patrons if search_input.lower() in p.name.lower()),
+            key=lambda p: p.name,
+        )
     ```
 
-    To open the **Explain** smart action, select the `search_patrons` method code in the editor, right-click the selected code, select Copilot, and then select **Explain**. The **Explain** smart action provides a detailed explanation of the selected code.
+1. Right-click the selected code, and then select **Explain**.
 
-    For example, the explanation might look like this:
+    The **Explain** smart action provides a detailed explanation of the selected code. For example, the explanation might look like this:
 
     ```plaintext
+    The `search_patrons` method finds patrons whose names contain a given search string, regardless of case. It takes one argument, `search_input`, which is the string to search for. A generator expression goes through `self._json_data.patrons` and keeps only the patrons whose `name` contains `search_input`. Both strings are converted to lowercase, so the search isn't case-sensitive.
 
-    The `search_patrons` method is responsible for finding patrons whose names contain a given search string, regardless of case. It takes a single argument, `search_input`, which is the string to search for. The method iterates over all patrons stored in `self._json_data.patrons` and uses a list comprehension to filter those whose `name` attribute contains the `search_input` substring. Both the patron's name and the search input are converted to lowercase to ensure the search is case-insensitive.
-    
-    After collecting the matching patrons, the method sorts the results alphabetically by the patron's name using the `sort()` method with a key function that extracts the `name` attribute from each patron. Finally, the sorted list of matching patrons is returned. This ensures that users receive a case-insensitive, alphabetically ordered list of patrons matching their search criteria.
-    
-    A potential consideration is that the search will match any part of the name, not just the beginning, which may lead to more results than expected. Also, the sorting is done in-place on a new list,
+    The built-in `sorted()` function then sorts the matching patrons alphabetically by name, using a key function that returns each patron's `name`. `sorted()` always returns a new list, so the method returns a sorted list of matching patrons.
 
+    Note that the search matches any part of the name, not just the beginning, so it can return more results than expected.
     ```
 
-1. Test & run  your project to ensure that there are no errors were introduced.
+1. Run the tests from the **library** folder to check that nothing broke:
 
-#### Continue Generator Expression refactoring using InlineChat
+    ```plaintext
+    python -m pytest -q
+    ```
 
-1. Next, continue with the refactoring process for **loan_service.py**.
+    **Checkpoint**: `23 passed`.
 
-1. In the Explorer view, expand the **application_core\services\loan_service.py** project, and then open the **loan_service.py** file and examine the **`LoanService` class**.
+### Refactor the checkout_book method using inline chat
+
+1. In the Explorer view, expand the **library/application_core/services** folder, and then open the **loan_service.py** file and examine the **`LoanService` class**.
 
 1. To select the **`LoanService` class**, highlight the entire class, and then examine the `checkout_book` method.
 
     ```python
-
     class LoanService(ILoanService):
         EXTEND_BY_DAYS = 14
     
@@ -575,7 +509,7 @@ This section of the exercise includes the following tasks:
             except Exception:
                 return LoanExtensionStatus.ERROR
     
-        def checkout_book(self, patron, book_item, loan_id=None) -> None:
+        def checkout_book(self, patron, book_item, loan_id=None) -> Loan:
             from ..entities.loan import Loan
             from datetime import datetime, timedelta
             # Generate a new loan ID if not provided
@@ -600,77 +534,77 @@ This section of the exercise includes the following tasks:
             )
             self._loan_repository.add_loan(new_loan)
             return new_loan
-
     ```
 
-1. Open an inline chat, and then enter a prompt that refactors the method.
+1. Press **Ctrl+I** (macOS **⌘I**) to open inline chat, and then enter the following prompt:
 
     ```plaintext
-    #selection Refactor any manual aggregation or search over loans in this method to use generator expressions with built-in functions like any(), all(), sum(), or max() for improved readability and performance.
+    #selection Refactor the manual loop in `checkout_book` that finds the highest loan ID to use a generator expression with `max()`.
     ```
 
-1. Take a minute to review the suggested update with the added code in the `checkout_book` method:
+1. Take a minute to review the suggested update. The loop that finds the highest loan ID becomes one line:
 
     ```python
-
-            loan_id = max((l.id for l in all_loans), default=0) + 1 if all_loans else 1
+    loan_id = max((l.id for l in all_loans), default=0) + 1
     ```
 
-    The full  `checkout_book` method should look similar to the following code:
+    `default=0` covers the case where there are no loans yet, so the first loan ID is still `1`.
+
+    The full `checkout_book` method should look similar to the following code:
 
     ```python
-    # --code continues-- 
-
-    def checkout_book(self, patron, book_item, loan_id=None) -> None:
-            from ..entities.loan import Loan
-            from datetime import datetime, timedelta
-            if loan_id is None:
-                all_loans = getattr(self._loan_repository, 'get_all_loans', lambda: [])()
-                loan_id = max((l.id for l in all_loans), default=0) + 1 if all_loans else 1
-            now = datetime.now()
-            due = now + timedelta(days=14)
-            new_loan = Loan(
-                id=loan_id,
-                book_item_id=book_item.id,
-                patron_id=patron.id,
-                patron=patron,
-                loan_date=now,
-                due_date=due,
-                return_date=None,
-                book_item=book_item
-            )
-            self._loan_repository.add_loan(new_loan)
-            return new_loan
+    # --code continues--
+    def checkout_book(self, patron, book_item, loan_id=None) -> Loan:
+        from ..entities.loan import Loan
+        from datetime import datetime, timedelta
+        # Generate a new loan ID if not provided
+        if loan_id is None:
+            all_loans = getattr(self._loan_repository, 'get_all_loans', lambda: [])()
+            loan_id = max((l.id for l in all_loans), default=0) + 1
+        now = datetime.now()
+        due = now + timedelta(days=14)
+        new_loan = Loan(
+            id=loan_id,
+            book_item_id=book_item.id,
+            patron_id=patron.id,
+            patron=patron,
+            loan_date=now,
+            due_date=due,
+            return_date=None,
+            book_item=book_item
+        )
+        self._loan_repository.add_loan(new_loan)
+        return new_loan
     ```
 
-    Refactoring to use generator expressions replaces manual iteration with concise, memory-efficient constructs that *work seamlessly with built-in functions* like `max()`, `any()`, and `sum()`. This not only reduces boilerplate code and potential errors but also improves performance, especially when processing large datasets, since generator expressions do not create intermediate lists in memory. Overall, these changes make the codebase more Pythonic, readable, and maintainable.
+    Refactoring to use generator expressions replaces manual iteration with concise, memory-efficient constructs that *work seamlessly with built-in functions* like `max()`, `any()`, and `sum()`. This reduces boilerplate code and potential errors. Generator expressions also don't create intermediate lists in memory, which helps when you process large datasets. Overall, these changes make the codebase more Pythonic, readable, and maintainable.
 
-### Refactor the JsonLoanRepository class using the Chat view in Agent mode
+1. To keep the suggested update, select **Keep**.
 
-The **JsonLoanRepository** class includes the following methods that use manual `for` loops:
+### Refactor the JsonLoanRepository and PatronService classes using Agent mode
 
-- get_loans_by_patron_id: The get_loans_by_patron_id method is used to find all loans for a patron. This method returns a list of loans.
-- get_overdue_loans: The get_overdue_loans method is used to find loans that are past their due date and haven't been returned.
-- sort_loans_by_due_date: The sort_loans_by_due_date method sorts the loans by due date by using a manual bubble sort.
+Two classes still use manual `for` loops.
 
-Each of these methods iterates over the loans manually to find or order loans.
+The **JsonLoanRepository** class (**library/infrastructure/json_loan_repository.py**) manages library book loans. It includes the following methods that use manual `for` loops:
+
+- `get_loan` and `update_loan` search the loans for a matching ID.
+- `get_loans_by_patron_id` finds all loans for a patron.
+- `get_overdue_loans` finds loans that are past their due date and haven't been returned.
+- `sort_loans_by_due_date` sorts the loans by due date by using a manual bubble sort.
+
+The **PatronService** class (**library/application_core/services/patron_service.py**) has a `find_patron_by_name` method that builds a list of matching patrons in a manual loop.
 
 Use the following steps to complete this section of the exercise:
 
-1. Open the **json_loan_repository.py** file.
-
-    The **JsonLoanRepository** class is designed to manage library book loans.
-
-1. Take a minute to review some of the methods included in the **JsonLoanRepository** class.
+1. Open the **json_loan_repository.py** file, and take a minute to review some of the methods in the **JsonLoanRepository** class.
 
     ```python
-
-    #  ----code continues----   
+    #  ----code continues----
     class JsonLoanRepository(ILoanRepository):
         def __init__(self, json_data: JsonData):
             self._json_data = json_data
     
-        #  ----code continues----   
+        #  ----code continues----
         def get_loans_by_patron_id(self, patron_id: int):
             result = []
             for loan in self._json_data.loans:
@@ -678,7 +612,7 @@ Use the following steps to complete this section of the exercise:
                     result.append(loan)
             return result
     
-        #  ----code continues----  
+        #  ----code continues----
         def get_overdue_loans(self, current_date):
             overdue = []
             for loan in self._json_data.loans:
@@ -694,28 +628,50 @@ Use the following steps to complete this section of the exercise:
                     if self._json_data.loans[j].due_date > self._json_data.loans[j + 1].due_date:
                         self._json_data.loans[j], self._json_data.loans[j + 1] = self._json_data.loans[j + 1], self._json_data.loans[j]
             return self._json_data.loans
-
-        #  ----code continues----  
     ```
 
-1. In the Chat view, use the **Set Agent** dropdown to select **Agent** mode.
+1. Open the **patron_service.py** file, and review the `find_patron_by_name` method.
 
-    In Agent mode, GitHub Copilot edits the files in your workspace directly. The code editor shows the suggested changes with **Keep** and **Undo** controls.
+    ```python
+    def find_patron_by_name(self, name: str):
+        results = []
+        all_patrons = self._patron_repository.get_all_patrons()
+        for patron in all_patrons:
+            if patron.name.lower() == name.lower():
+                results.append(patron)
+        return results
+    ```
 
-    > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task.
+1. In the Chat view, select **Agent** in the agent picker.
 
-1. Enter the prompt
+    Agent mode is designed for running GitHub Copilot as an agent. You can use natural language to specify a high-level task. The agent evaluates the task, plans the work needed, and applies the changes to your codebase.
+
+    As it processes your request, the agent monitors the outcome of its edits and tools, and iterates to resolve any issues that arise. If the agent can't resolve an issue, it asks you to intervene. For example, it might ask for more context or ask you to cancel.
+
+    > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions Copilot takes on your behalf. The total number of premium requests used is based on the complexity of the task, the number of steps involved, and the model selected.
+
+1. Enter the following prompt:
 
     ```plaintext
-    #codebase Refactor methods in the JsonLoanRepository class with for-loops to use list comprehensions
-    or Python built-in methods to improve code clarity, conciseness, and efficiency.
+    #codebase Refactor the manual `for` loops in the JsonLoanRepository class (library/infrastructure/json_loan_repository.py) and the PatronService class (library/application_core/services/patron_service.py) to use comprehensions, `next()` and `sorted()`. Keep the behavior the same.
     ```
 
-1. Notice in the updated code that follows that `get_loans_by_patron_id` and `get_overdue_loans` methods are now using list comprehensions and the`sort_loans_by_due_date` method now uses a Python built-in `sorted` function.
+1. Monitor the agent's progress as it refactors the code.
+
+    The agent might work in several passes and review its own edits. If it asks for permission to run a command, such as the tests, check the command before you allow it.
+
+1. Once the agent has finished, take a minute to review the suggested updates.
+
+    In **JsonLoanRepository**, check that:
+
+    - `get_loan` and `update_loan` use `next()` (with `enumerate()` in `update_loan`) instead of manual loops.
+    - `get_loans_by_patron_id` and `get_overdue_loans` use list comprehensions.
+    - `sort_loans_by_due_date` uses the built-in `sorted()` function instead of the bubble sort.
+
+    The suggested updates should look similar to the following code:
 
     ```python
     #  ----code continues----
-
     def get_loan(self, loan_id: int) -> Optional[Loan]:
         return next((loan for loan in self._json_data.loans if loan.id == loan_id), None)
 
@@ -724,97 +680,52 @@ Use the following steps to complete this section of the exercise:
         if idx is not None:
             self._json_data.loans[idx] = loan
             self._json_data.save_loans(self._json_data.loans)
-            return
 
     #  ----code continues----
     def get_loans_by_patron_id(self, patron_id: int):
         return [loan for loan in self._json_data.loans if loan.patron_id == patron_id]
-    
+
     #  ----code continues----
     def get_overdue_loans(self, current_date):
         return [loan for loan in self._json_data.loans if loan.return_date is None and loan.due_date < current_date]
 
     def sort_loans_by_due_date(self):
-        # Use built-in sorted for clarity and efficiency
         self._json_data.loans = sorted(self._json_data.loans, key=lambda l: l.due_date)
         return self._json_data.loans
     ```
 
-    List comprehensions and built-in functions replaced manual for-loops for filtering and sorting, making the code shorter, clearer, and more efficient.
-
-### Refactor the JsonLoanRepository & JsonPatronRepository classes using the Chat view in Agent mode
-
-1. In the Chat view, change the mode to **Agent**
-
-    Agent mode is designed for running GitHub Copilot as an agent. You can use natural language to specify a high-level task. The agent will evaluate the assigned task, plan the work needed, and apply the changes to your codebase.
-
-    Agent mode uses a combination of code editing and tool invocation to accomplish the task you specified. As it processes your request, it monitors the outcome of edits and tools, and iterates to resolve any issues that arise. If the agent is unable to resolve an issue, it will ask you to intervene. For example, if the agent uses several iterations working to resolve the same issue, it will pause the process and ask you to provide additional context to clarify your request or cancel the process.
-
-    > **IMPORTANT**: When you use the Chat view in agent mode, GitHub Copilot may make multiple premium requests to complete a single task. Premium requests can be used by user-initiated prompts and follow-up actions Copilot takes on your behalf. The total number of premium requests used is based on the complexity of the task, the number of steps involved, and the model selected.
-
-1. Take a minute to consider the task that you need to assign to the agent.
-
-    The task is to refactor the **JsonLoanRepository** & **JsonPatronRepository** classes. The goal is to locate manual loops to refactor with **Built-in Python Functions** that produce the same result as the original foreach code.
-
-    You can use your experience with the previous refactoring to help you write the task for the agent.
-
-1. To assign the agent task, enter the following prompt using **AGENT mode**:
-
-    ```plaintext
-
-    #codebase Review the manual loop code used in the methods of the JsonLoanRepository and JsonPatronRepository classes to make them more pythonic. Refactor with Built-in Python Functions that produce the same result as the original foreach code.
-
-    ```
-
-    This prompt tells the agent to refactor the **JsonLoanRepository** and **JsonPatronRepository** classes. It specifies that the foreach loops should be replaced with Built-in Python Functions.
-
-1. Monitor the agent's progress as it refactors the code.
-
-    Notice that the agent completes the task in several iterations. Each code edit pass is followed by a review pass that check for issues. If the agent encounters an issue, it will refactor the code to resolve the issue. If the agent is unable to resolve an issue, it will ask you to intervene.
-
-1. Once the agent has finished, take a minute to review the suggested updates.
-
-    The changes made in JsonPatronRepository should be similar to the following:
-
-    - `update_patron` now uses `next` with `enumerate` for efficient index lookup.
-    - `search_patrons` uses a generator expression and `sorted` for concise, readable code.
-    - All manual bubble sort and redundant code have been removed.
-
-    > **NOTE:** The agent might make few or no changes to JsonLoanRepository, because you already refactored it to use built-in functions and comprehensions in the previous section.
-
-    The suggested updates should look similar to the following code:
+    In **PatronService**, `find_patron_by_name` should use a list comprehension:
 
     ```python
-    #  ----code continues----
-    def search_patrons(self, search_input: str) -> List[Patron]:
-        return sorted(
-            (p for p in self._json_data.patrons if search_input.lower() in p.name.lower()),
-            key=lambda patron: patron.name
-        )
-
-    def update_patron(self, patron: Patron) -> None:
-        idx = next((i for i, existing_patron in enumerate(self._json_data.patrons) if existing_patron.id == patron.id), None)
-        if idx is not None:
-            self._json_data.patrons[idx] = patron
-            self._json_data.save_patrons(self._json_data.patrons)
-
-        #  ----code continues----
-
+    def find_patron_by_name(self, name: str):
+        return [
+            patron
+            for patron in self._patron_repository.get_all_patrons()
+            if patron.name.lower() == name.lower()
+        ]
     ```
 
-1. To accept all updates, select **Keep**.
+1. To keep all updates, select **Keep**.
+
+1. Run the tests from the **library** folder:
+
+    ```plaintext
+    python -m pytest -q
+    ```
+
+    **Checkpoint**: `23 passed`.
 
 These updates make the code more concise, readable, and Pythonic while preserving the original behavior.
 
 ### Test and run the application
 
-Now that you've refactored the code, it's time to test and run the application to ensure that everything is working correctly. You'll also test the application to ensure that the refactored code is functioning as expected.
+Now that you've refactored the code, it's time to run the application and check that the refactored code works as expected.
 
 1. To run the application in Visual Studio Code using Python, open **library/console/main.py** in the editor, and then press **F5** (or select **Run** > **Start Debugging**). If you're prompted to select a debugger, select **Python Debugger**, and then select **Python File**.
 
     The application runs in the integrated terminal. You can also run the application without the debugger by running `python console/main.py` from the **library** folder.
 
-    > **TIP**: The following steps assume the original sample data. If you returned a book while running the application earlier, restore the sample data first by running `git checkout -- library/infrastructure/Json` in a terminal from the **AccelerateDevGHCopilot** folder.
+    > **TIP**: The following steps assume the original sample data. If you returned a book while running the application earlier, restore the sample data first by running `git restore library/infrastructure/Json` in a terminal from the **AccelerateDevGHCopilot** folder.
 
     The following steps guide you through a simple use case.
 
@@ -824,19 +735,19 @@ Now that you've refactored the code, it's time to test and run the application t
 
     > **NOTE**: The patron search isn't case-sensitive, and it matches any part of the patron's name.
 
-1. At the "Input Options" prompt, type **2** and then press Enter.
+1. At the `Enter your choice:` prompt, type **2** and then press Enter.
 
     Entering **2** selects the second patron in the list.
 
     You should see the patron's name and membership status followed by book loan details.
 
-1. At the "Input Options" prompt, type **1** and then press Enter.
+1. At the `Enter your choice:` prompt, type **1** and then press Enter.
 
     Entering **1** selects the first book in the list.
 
     You should see book details listed, including the due date and return status.
 
-1. At the "Input Options" prompt, type **r** and then press Enter.
+1. At the `Enter your choice:` prompt, type **r** and then press Enter.
 
     Entering **r** returns the book.
 
@@ -848,18 +759,42 @@ Now that you've refactored the code, it's time to test and run the application t
 
 1. When prompted for a patron name, type **One** and then press Enter.
 
-1. At the "Input Options" prompt, type **2** and then press Enter.
+1. At the `Enter your choice:` prompt, type **2** and then press Enter.
 
-1. Verify that first book loan is marked **Returned: True**.
+1. Verify that the first book loan is marked **Returned: True**.
 
-1. At the "Input Options" prompt, type **q** and then press Enter.
+1. At the `Enter your choice:` prompt, type **q** and then press Enter.
 
 1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
 ## Summary
 
-In this exercise, the focus was on refactoring and improving existing code with the help of GitHub Copilot. You systematically enhanced the codebase by replacing manual loops and repetitive patterns with Pythonic constructs such as list comprehensions, generator expressions, and built-in functions. You used GitHub Copilot's Ask mode, Inline Chat, and Agent mode to analyze code, generate refactoring suggestions, and apply improvements directly in Visual Studio Code. These approaches improved code quality, readability, maintainability, and performance. With these skills, you can now confidently refactor and modernize Python projects, making your codebase more robust and efficient as you continue to develop new features.
+In this exercise, the focus was on refactoring and improving existing code with the help of GitHub Copilot. You replaced long `if/elif` chains with dictionary dispatch, and replaced manual loops with Pythonic constructs such as list comprehensions, generator expressions, and built-in functions. You used GitHub Copilot's Ask mode, inline chat, the **Explain** smart action, and Agent mode to analyze code, generate refactoring suggestions, and apply improvements directly in Visual Studio Code. These approaches improved code quality, readability, maintainability, and performance. With these skills, you can now confidently refactor and modernize Python projects, making your codebase more robust and efficient as you continue to develop new features.
 
 ## Clean up
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any unwanted changes, revert them now.
+
+## Wrap up
+
+Save your refactor on a branch in your copy, so your `main` branch stays as it was.
+
+1. In the terminal, go to the **AccelerateDevGHCopilot** folder and restore the sample data, so the app starts from the original data next time:
+
+    ```plaintext
+    cd ..
+    git restore library/infrastructure/Json
+    ```
+
+1. Create a branch, and commit and push your changes:
+
+    ```plaintext
+    git switch -c lab05-refactor
+    git add .
+    git commit -m "Refactor the library app with GitHub Copilot"
+    git push -u origin lab05-refactor
+    ```
+
+    The branch is now in your copy on GitHub.
+
+You've finished the Python labs. Go back to the [README](../../README.md) to review the labs or start again.
