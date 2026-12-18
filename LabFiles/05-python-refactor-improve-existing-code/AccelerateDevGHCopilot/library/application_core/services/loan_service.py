@@ -2,6 +2,7 @@ from ..interfaces.iloan_service import ILoanService
 from ..interfaces.iloan_repository import ILoanRepository
 from ..enums.loan_return_status import LoanReturnStatus
 from ..enums.loan_extension_status import LoanExtensionStatus
+from ..entities.loan import Loan
 from datetime import datetime, timedelta
 
 class LoanService(ILoanService):
@@ -40,7 +41,7 @@ class LoanService(ILoanService):
         except Exception:
             return LoanExtensionStatus.ERROR
 
-    def checkout_book(self, patron, book_item, loan_id=None) -> None:
+    def checkout_book(self, patron, book_item, loan_id=None) -> Loan:
         from ..entities.loan import Loan
         from datetime import datetime, timedelta
         # Generate a new loan ID if not provided
