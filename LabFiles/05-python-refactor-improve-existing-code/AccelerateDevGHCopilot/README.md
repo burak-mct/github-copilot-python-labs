@@ -45,7 +45,6 @@ Library App is a Python-based console application for managing a library's books
     - test_loan_service.py
     - test_patron_service.py
     - __init__.py
-- readme.md
 
 ## Key Classes and Interfaces
 
@@ -68,21 +67,21 @@ Library App is a Python-based console application for managing a library's books
 ## Usage
 
 1. **Install Requirements**  
-   No external dependencies are required beyond Python 3.7+.
+   No external dependencies are required beyond Python 3.10+.
 
 2. **Run the Application**  
-   From the `console` directory (or project root), run:
+   From the `library` folder, run:
    ```
    python -m console.main
    ```
    Follow the on-screen prompts to search for patrons, manage loans, and check book availability.
 
 3. **Run Tests**  
-   From the project root, run:
+   From the `library` folder, run:
    ```
    python -m unittest discover tests
    ```
 
 ## License
 
-This project is licensed under the MIT
+This project is licensed under the MIT License.
