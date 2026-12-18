@@ -29,45 +29,35 @@ This exercise includes the following tasks:
 
 ## Set up the library application in Visual Studio Code
 
-Your colleague has developed an initial version of the library application and made it available in the training repository. You need to clone the repository and then open the library project in Visual Studio Code.
+Your colleague has developed an initial version of the library application. It's in the `AccelerateDevGHCopilot` folder that you opened in **Before you start**.
 
-Use the following steps to set up the library application:
+> **IMPORTANT**: Keep the **AccelerateDevGHCopilot** folder open as your workspace, not the root of your copy. Your copy holds the files for every lab, and many of them use the same file names. If the root is open, prompts that use **#codebase** can return results from other labs, and the test tools can find tests from other labs.
 
-> **NOTE**: If you already cloned the `mslearn-github-copilot-dev` repository for a previous exercise, skip the cloning steps below and continue with the step that opens the exercise folder.
-
-1. Open a new Visual Studio Code window.
-
-1. On the Welcome page, select **Clone Git Repository...** (or open the Command Palette with **Ctrl+Shift+P** and run **Git: Clone**), and then enter the following URL:
-
-    ```plaintext
-    https://github.com/MicrosoftLearning/mslearn-github-copilot-dev.git
-    ```
-
-1. When the file selection dialog appears, create a new folder in a convenient location to hold the repository (for example, `learn-github-copilot`), select it, and then click **Select as Repository Destination**.
-
-1. After the clone completes, open the exercise folder as your workspace.
-
-    Select **File** > **Open Folder**, browse to the `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` folder inside the folder where you cloned the repository, and then select **Select Folder**.
-
-    > **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of the cloned repository. The repository contains the project files for several exercises, and many of them use the same file names. When the repository root is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
+Use the following steps to check the library application:
 
 1. In the Visual Studio Code Explorer view, verify the following project structure:
 
-    - AccelerateDevGHCopilot/library
+    ```plaintext
+    AccelerateDevGHCopilot
+    └── library
         ├── application_core
         ├── console
         ├── infrastructure
         └── tests
+    ```
 
-1. Ensure that the application runs successfully.
+    If you see a **LabFiles** folder at the top instead, you opened the root of your copy. Select **File** > **Open Folder** and open the **AccelerateDevGHCopilot** folder.
 
-    For example, open a terminal in Visual Studio Code, navigate to the **library** directory (for example, run `cd library`), and run the following command:
+1. Check that the tests pass.
+
+    In the terminal, go to the **library** folder and run the tests:
 
     ```bash
+    cd library
     python -m unittest discover tests
     ```
 
-    You'll see some Warnings, but there shouldn't be any Errors.
+    The tests print a few status lines, such as `Running test_extend_loan_success...`. The last lines should be `Ran 4 tests` and `OK`.
 
 ## Use GitHub Copilot to explain the library application codebase
 
@@ -83,19 +73,17 @@ GitHub Copilot's Chat view includes a chat-based interface that allows you to in
 
 Use the following steps to complete this section of the exercise:
 
-1. Ensure that the AccelerateDevGHCopilot/library project is open in Visual Studio Code.
+1. Ensure that the **AccelerateDevGHCopilot** folder is open in Visual Studio Code.
 
 1. Open GitHub Copilot's Chat view.
 
     To open the Chat view, select the **Toggle Chat** button at the top of the Visual Studio Code window.
 
-    ![Screenshot showing the GitHub Copilot status menu.](./Media/m02-github-copilot-toggle-chat.png)
+    ![Screenshot showing the Toggle Chat button at the top of the Visual Studio Code window.](./Media/m02-github-copilot-toggle-chat.png)
 
-    You can also open the Chat view using the **Ctrl+Alt+I** keyboard shortcut.
+    You can also open the Chat view using the **Ctrl+Alt+I** keyboard shortcut (macOS **⌃⌘I**).
 
-1. Set the chat mode to **Ask** and select the **Auto** model.
-
-    The Set Mode and Pick Model menus are in the bottom-left corner of the Chat view.
+1. In the agent picker, select **Ask**. In the model picker, select **Auto**.
 
     > **NOTE**: You can use a different model if your plan allows it, but responses may differ from those shown in this exercise. Free-plan users have a limited number of monthly chat requests, so each prompt counts against your quota.
 
@@ -111,7 +99,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a minute to compare GitHub Copilot's response with the actual project files.
 
-    You should see a response that describes each of the projects in the project:
+    You should see a response that describes the four folders in the **library** folder:
 
     - **application_core**
     - **infrastructure**
@@ -126,7 +114,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a moment to review the code file.
 
-1. Enter a prompt in the Chat view that generates a description of the **console_app.py** class.
+1. Enter a prompt in the Chat view that generates a description of the **ConsoleApp** class in **console_app.py**.
 
     For example, enter the following prompt in the Chat view:
 
@@ -140,7 +128,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a minute to verify the accuracy of GitHub Copilot's response.
 
-    You should see a response that the describes where the **ConsoleApp** class is defined and how it's used in the codebase. The **console_app.py** and **main.py** files are referenced in the response, along with line numbers
+    You should see a response that describes where the **ConsoleApp** class is defined and how it's used in the codebase. The response refers to the **console_app.py** and **main.py** files, often with line numbers.
 
 1. Open the **main.py** file from the **library/console** folder and examine the code.
 
@@ -164,7 +152,7 @@ Use the following steps to complete this section of the exercise:
 
 GitHub Copilot uses context to generate more relevant responses.
 
-Opening files in the code editor is one way to establish context, but you can also add files to the Chat context using drag-and-drop operations or by using the **Attach Context** button in the Chat view.
+Opening files in the code editor is one way to establish context, but you can also add files to the Chat context using drag-and-drop operations or by using the **Add Context** button in the Chat view.
 
 Use the following steps to complete this section of the exercise:
 
@@ -172,11 +160,11 @@ Use the following steps to complete this section of the exercise:
 
 1. Use a drag-and-drop operation to add the following files from the Explorer view to the Chat context: **json_data.py**, **json_loan_repository.py**, and **json_patron_repository.py**.
 
-    GitHub Copilot uses the Chat Context to understand the code files that are relevant to your prompt. You can add files to the Chat context using drag-and-drop operations, or you can use the **Attach Context** button in the Chat view.
+    GitHub Copilot uses the Chat Context to understand the code files that are relevant to your prompt. You can add files to the Chat context using drag-and-drop operations, or you can use the **Add Context** button in the Chat view.
 
     Instead of adding individual files manually, you can let Copilot find the right files from your codebase automatically. This can be useful when you don't know which files are relevant to your question.
 
-    To let Copilot find the right files automatically, add #codebase in your prompt or select Codebase from the list of context types.
+    To let Copilot find the right files automatically, add **#codebase** to your prompt.
 
 1. Enter a prompt in the Chat view that generates an explanation of the data access classes.
 
@@ -194,11 +182,11 @@ Use the following steps to complete this section of the exercise:
 
     The JSON data files are located in the **library/infrastructure/Json** folder.
 
-    The data files use ID properties to link entities. For example, a **loan** object has a **patron_id** property that links to a **patron** object with the same ID. The JSON files contain data for authors, books, book items, patrons, and loans.
+    The data files use ID properties to link entities. For example, each loan in **Loans.json** has a **PatronId** property that links to the patron in **Patrons.json** with the same **Id**. The JSON files contain data for authors, books, book items, patrons, and loans.
 
     > **NOTE**: Notice that Author names, book titles, and patron names have been anonymized for the purposes of this training.
 
-### Build and run the application
+### Run the application
 
 Running the application helps you understand the user interface, key features of the application, and how app components interact.
 
@@ -206,31 +194,31 @@ Use the following steps to complete this section of the exercise:
 
 1. Ensure that you have the **Explorer** view open.
 
-1. To run the application in Visual Studio Code using Python, open **library/console/main.py** in the editor, and then press **F5** (or select **Run** > **Start Debugging**). If you're prompted to select a debugger, select **Python Debugger**, and then select **Python File**.
+1. To run the application in Visual Studio Code, open **library/console/main.py** in the editor, and then press **F5** (or select **Run** > **Start Debugging**). If you're prompted to select a debugger, select **Python Debugger**, and then select **Python File**.
 
     The application runs in the integrated terminal. You can also run the application without the debugger by running `python console/main.py` from the **library** folder.
 
     The following steps guide you through a simple use case.
 
-1. When prompted for a patron name, type **One** and then press Enter.
+1. At **Enter a string to search for patrons by name:**, type **One** and then press Enter.
 
-    You should see a list of patrons that match the search query.
+    You should see a list of four matching patrons. **Patron One** is number 2 in the list.
 
     > **NOTE**: The patron search isn't case-sensitive, and it matches any part of the patron's name.
 
-1. At the "Input Options" prompt, type **2** and then press Enter.
+1. At **Enter your choice:**, type **2** and then press Enter.
 
-    Entering **2** selects the second patron in the list.
+    Entering **2** selects the second patron in the list, **Patron One**.
 
-    You should see the patron's name and membership status followed by book loan details.
+    You should see the patron's name and membership expiration date, followed by a list of book loans.
 
-1. At the "Input Options" prompt, type **1** and then press Enter.
+1. At **Enter your choice:**, type **1** and then press Enter.
 
-    Entering **1** selects the first book in the list.
+    Entering **1** selects the first book loan in the list, **Book One**.
 
-    You should see book details listed, including the due date and return status.
+    You should see the book details, including the due date and **Returned: False**.
 
-1. At the "Input Options" prompt, type **r** and then press Enter.
+1. At **Enter your choice:**, type **r** and then press Enter.
 
     Entering **r** returns the book.
 
@@ -238,22 +226,22 @@ Use the following steps to complete this section of the exercise:
 
     The message "Book was successfully returned." should be followed by the book details. Returned books are marked with **Returned: True**.
 
-1. To begin a new search, type **s** and then press Enter.
+1. At **Enter your choice:**, type **s** and then press Enter to begin a new search.
 
-1. When prompted for a patron name, type **One** and then press Enter.
+1. At **Enter a string to search for patrons by name:**, type **One** and then press Enter.
 
-1. At the "Input Options" prompt, type **2** and then press Enter.
+1. At **Enter your choice:**, type **2** and then press Enter.
 
-1. Verify that first book loan is marked **Returned: True**.
+1. Verify that the first book loan, **Book One**, is marked **Returned: True**.
 
-1. At the "Input Options" prompt, type **q** and then press Enter.
+1. At **Enter your choice:**, type **q** and then press Enter.
 
 1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
     > **TIP**: Running the application updates the sample data in **library/infrastructure/Json/Loans.json**, for example when you return a book. If you run the application again, the results might not match the steps in this exercise. To restore the original sample data, run the following command in a terminal from the **AccelerateDevGHCopilot** folder:
     >
     > ```bash
-    > git checkout -- library/infrastructure/Json
+    > git restore library/infrastructure/Json
     > ```
 
 ## Create the project documentation for the README file
@@ -273,9 +261,11 @@ In this section of the exercise, you'll use GitHub Copilot to create project doc
 
 Use the following steps to complete this section of the exercise:
 
-1. Add a new file named **README.md** to the root folder of the **AccelerateDevGHCopilot** project.
+1. Add a new file named **README.md** to the **AccelerateDevGHCopilot** folder, next to the **library** folder (not inside it).
 
-1. Open the Chat view.
+    GitHub shows a **README.md** file at the top of a folder, so this is where readers expect to find it.
+
+1. Open the Chat view (**Ctrl+Alt+I**, macOS **⌃⌘I**) and check that **Ask** is selected in the agent picker.
 
 1. To generate project documentation for your README file, enter the following prompt:
 
@@ -294,15 +284,16 @@ Use the following steps to complete this section of the exercise:
 
     You can update sections individually to provide more detailed information or if they aren't formatted correctly. You can also copy GitHub Copilot's response to the README file and then make corrections directly in the markdown file.
 
-1. Copy the suggested documentation, and then paste it into the README.md file.
+1. Add the suggested documentation to the README.md file. Use one of these options:
 
-    To copy the entire response, scroll to the bottom of the response, right-click in the empty space to the right of the "thumbs-up" icon, and then select **Copy**
+    - Select **Agent** in the agent picker, and then enter the following prompt: `Write the README content from your last response to README.md`. Review the change in README.md, and then select **Keep**.
+    - If the response shows the README content in a code block, hover over the code block, select **Copy**, and then paste the content into README.md.
 
 1. Format the README.md file as needed.
 
-    You can update the settings for GitHub Copilot to enable markdown formatting, then use GitHub Copilot to help you update sections of the README.md file.
+    If you enabled Copilot completions for Markdown in the previous lab (the `markdown` item of the `github.copilot.enable` setting), Copilot suggests text as you type in README.md. You can also select a section and press **Ctrl+I** (macOS **⌘I**) to ask inline chat to update it.
 
-    When you're finished, you should have a README.md file that includes each of the specified sections, with an appropriate level of detail.
+1. Check your work. README.md should have the six sections listed at the start of this section: the **Library App** title, **Description**, **Project Structure**, **Key Classes and Interfaces**, **Usage**, and **License**.
 
 ## Summary
 
