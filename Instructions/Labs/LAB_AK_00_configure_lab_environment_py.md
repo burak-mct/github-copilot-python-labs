@@ -93,6 +93,14 @@ Git adds your name and email to every commit you make. Set them once, with your 
 
     The Explorer view now shows the root of your copy, with `Instructions`, `LabFiles`, `README.md` and `requirements.txt`.
 
+1. Let Visual Studio Code find your Git repository from a lab folder.
+
+    Each lab from Lab 02 on opens a folder inside your copy, but the Git repository is in the root of your copy. With this setting, the Source Control view shows your repository without asking.
+
+    1. Open Settings (**Ctrl+,**, macOS **⌘,**).
+    1. Search for `git.openRepositoryInParentFolders`.
+    1. Set **Git: Open Repository In Parent Folders** to `always`.
+
 ## Set up your Python environment
 
 You create one virtual environment, named `.venv`, in the root of your copy. All labs use it. Git ignores the `.venv` folder, so it never ends up in your commits.
