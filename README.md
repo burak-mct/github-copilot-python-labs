@@ -32,10 +32,10 @@ The labs take about 3½ hours in total.
 | 00a | [Configure your lab environment](Instructions/Labs/LAB_AK_00_configure_lab_environment_py.md) | 30 min | The root folder of your copy |
 | 00b | [Enable GitHub Copilot in Visual Studio Code](Instructions/Labs/LAB_AK_00_enable_github_copilot_in_visual_studio_code.md) | 10 min | The root folder of your copy |
 | 01 | [Examine GitHub Copilot settings and user interface features](Instructions/Labs/LAB_AK_01_examine_settings_interface.md) | 25 min | A new folder you create in the lab |
-| 02 | [Analyze and document code using GitHub Copilot](Instructions/Labs/LAB_AK_02_analyze_document_code_py.md) | 20 min | [`LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot`](LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot) |
-| 03 | [Develop code features using GitHub Copilot](Instructions/Labs/LAB_AK_03_develop_code_features_py.md) | 60 min | [`LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot`](LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot) |
-| 04 | [Develop unit tests using GitHub Copilot](Instructions/Labs/LAB_AK_04_develop_unit_tests_pytest.md) | 25 min | [`LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot`](LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot) |
-| 05 | [Refactor existing code using GitHub Copilot](Instructions/Labs/LAB_AK_05_refactor_improve_existing_code_py.md) | 30 min | [`LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot`](LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot) |
+| 02 | [Analyze and document code using GitHub Copilot](Instructions/Labs/LAB_AK_02_analyze_document_code_py.md) | 20 min | [`LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot`](https://github.com/burak-mct/github-copilot-python-labs/tree/main/LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot) |
+| 03 | [Develop code features using GitHub Copilot](Instructions/Labs/LAB_AK_03_develop_code_features_py.md) | 60 min | [`LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot`](https://github.com/burak-mct/github-copilot-python-labs/tree/main/LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot) |
+| 04 | [Develop unit tests using GitHub Copilot](Instructions/Labs/LAB_AK_04_develop_unit_tests_pytest.md) | 25 min | [`LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot`](https://github.com/burak-mct/github-copilot-python-labs/tree/main/LabFiles/04-python-develop-unit-tests-pytest/AccelerateDevGHCopilot) |
+| 05 | [Refactor existing code using GitHub Copilot](Instructions/Labs/LAB_AK_05_refactor_improve_existing_code_py.md) | 30 min | [`LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot`](https://github.com/burak-mct/github-copilot-python-labs/tree/main/LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot) |
 
 ## Source
 
