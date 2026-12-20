@@ -12,6 +12,7 @@ GitHub Copilot's code completion and interactive chat features help developers w
 - Open the lab folder in a new window: select **File** > **New Window**, then in the new window select **File** > **Open Folder** and open `LabFiles/03-python-develop-code-features/AccelerateDevGHCopilot` from your copy. It already contains the finished work from the previous lab, so you don't need your own code from earlier labs.
 - Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
 - Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
+- Check that the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**) shows your copy's repository. If VS Code asks whether to open the Git repository in a parent folder, select **Always** or **Yes**. If the view shows an **Open Repository** button instead, select it.
 
 > **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
@@ -81,9 +82,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Open the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**).
 
-    The lab folder is inside your copy of the repository, so the Git repository is in a parent folder. If VS Code asks whether to open the Git repository it found in a parent folder, select **Yes**.
-
-    > **NOTE**: If the Source Control view doesn't show your repository, use the notification or the button in the Source Control view to open the repository from the parent folder. To always open it, set `git.openRepositoryInParentFolders` to `always` in Settings.
+    Source Control shows your copy's repository. If it doesn't, see [Before you start](#before-you-start).
 
 1. Check that the current branch is **main**. The status bar at the bottom of the window shows the branch name.
 

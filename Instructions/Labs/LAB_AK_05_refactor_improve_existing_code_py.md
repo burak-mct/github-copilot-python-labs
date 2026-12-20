@@ -12,6 +12,7 @@ GitHub Copilot can be used to evaluate your entire codebase and suggest updates 
 - Open the lab folder in a new window: select **File** > **New Window**, then in the new window select **File** > **Open Folder** and open `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` from your copy. It already contains the finished work from the previous lab, so you don't need your own code from earlier labs.
 - Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
 - Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
+- Check that the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**) shows your copy's repository. If VS Code asks whether to open the Git repository in a parent folder, select **Always** or **Yes**. If the view shows an **Open Repository** button instead, select it.
 
 > **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
@@ -31,7 +32,7 @@ This exercise includes the following tasks:
 
 You work in the `LabFiles/05-python-refactor-improve-existing-code/AccelerateDevGHCopilot` folder that you opened from your copy in [Before you start](#before-you-start). You don't need to clone anything.
 
-> **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of your copy. Your copy contains the project files for several exercises, and many of them use the same file names. When the root of your copy is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises. If VS Code offers to open the repository in a parent folder, select **Yes**. This only turns on Git features. Your workspace stays the same.
+> **IMPORTANT**: Open the **AccelerateDevGHCopilot** folder as your workspace, not the root of your copy. Your copy contains the project files for several exercises, and many of them use the same file names. When the root of your copy is your workspace, prompts that use **#codebase** can return results from other exercises, and test tools can discover tests from other exercises.
 
 Use the following steps to check the project:
 
