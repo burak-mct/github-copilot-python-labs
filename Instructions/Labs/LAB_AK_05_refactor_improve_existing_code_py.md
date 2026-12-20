@@ -784,6 +784,34 @@ Now that you've refactored the code, it's time to run the application and check 
 
 1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
+## Save your work
+
+Save your work in your copy on GitHub with a branch and a pull request, as in Lab 03.
+
+1. Restore the sample data. In the terminal, from the **AccelerateDevGHCopilot** folder (run `cd ..` first if you're in the **library** folder), run:
+
+    ```bash
+    git restore library/infrastructure/Json
+    ```
+
+1. Create a branch, and commit and push your changes. In the same terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git switch -c lab05-refactor
+    git add .
+    git commit -m "Lab 05: refactor the library app"
+    git push -u origin lab05-refactor
+    ```
+
+1. On GitHub, create a pull request from `lab05-refactor` into `main` and merge it, as in Lab 03.
+
+1. Switch back to `main` and pull the merged changes. In the terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git switch main
+    git pull
+    ```
+
 ## Summary
 
 In this exercise, the focus was on refactoring and improving existing code with the help of GitHub Copilot. You replaced long `if/elif` chains with dictionary dispatch, and replaced manual loops with Pythonic constructs such as list comprehensions, generator expressions, and built-in functions. You used GitHub Copilot's Ask mode, inline chat, the **Explain** smart action, and Agent mode to analyze code, generate refactoring suggestions, and apply improvements directly in Visual Studio Code. These approaches improved code quality, readability, maintainability, and performance. With these skills, you can now confidently refactor and modernize Python projects, making your codebase more robust and efficient as you continue to develop new features.
@@ -791,27 +819,5 @@ In this exercise, the focus was on refactoring and improving existing code with 
 ## Clean up
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any unwanted changes, revert them now.
-
-## Wrap up
-
-Save your refactor on a branch in your copy, so your `main` branch stays as it was.
-
-1. In the terminal, go to the **AccelerateDevGHCopilot** folder and restore the sample data, so the app starts from the original data next time:
-
-    ```plaintext
-    cd ..
-    git restore library/infrastructure/Json
-    ```
-
-1. Create a branch, and commit and push your changes. In the terminal, from the **AccelerateDevGHCopilot** folder, run:
-
-    ```plaintext
-    git switch -c lab05-refactor
-    git add .
-    git commit -m "Refactor the library app with GitHub Copilot"
-    git push -u origin lab05-refactor
-    ```
-
-    The branch is now in your copy on GitHub.
 
 You've finished the Python labs. Go back to the [README](../../README.md) to review the labs or start again.
