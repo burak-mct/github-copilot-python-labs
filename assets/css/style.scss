@@ -1,0 +1,91 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+// Dark mode: follows the reader's system or browser setting.
+@media (prefers-color-scheme: dark) {
+  $bg: #0d1117;
+  $bg-subtle: #151b23;
+  $fg: #e6edf3;
+  $fg-muted: #9198a1;
+  $border: #3d444d;
+  $border-muted: #30363d;
+  $link: #4493f8;
+
+  body {
+    color: $fg;
+    background-color: $bg;
+  }
+
+  a { color: $link; }
+
+  .markdown-body {
+    color: $fg;
+
+    h1, h2 { border-bottom-color: $border-muted; }
+    h1 .octicon-link, h2 .octicon-link, h3 .octicon-link,
+    h4 .octicon-link, h5 .octicon-link, h6 .octicon-link { color: $fg; }
+
+    hr { background-color: $border-muted; }
+
+    blockquote {
+      color: $fg-muted;
+      border-left-color: $border;
+    }
+
+    table {
+      th, td { border-color: $border; }
+      tr {
+        background-color: $bg;
+        border-top-color: $border-muted;
+      }
+      tr:nth-child(2n) { background-color: $bg-subtle; }
+    }
+
+    code, tt { background-color: rgba(101, 108, 118, 0.2); }
+
+    pre, .highlight pre {
+      color: $fg;
+      background-color: $bg-subtle;
+    }
+
+    pre code, pre tt { background-color: transparent; }
+
+    kbd {
+      color: $fg;
+      background-color: $bg-subtle;
+      border-color: $border;
+      border-bottom-color: $border;
+      box-shadow: inset 0 -1px 0 $border;
+    }
+  }
+
+  .footer { border-top-color: $border-muted !important; }
+  .text-gray { color: $fg-muted !important; }
+
+  // Syntax highlighting: reset the light colours, then use GitHub's dark palette.
+  .highlight {
+    color: $fg;
+    background-color: $bg-subtle;
+
+    [class] {
+      color: inherit;
+      background-color: transparent;
+    }
+
+    .c, .cd, .cm, .c1, .cs, .cp { color: #9198a1; }
+    .k, .kc, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: #ff7b72; }
+    .s, .sa, .sb, .sc, .sd, .s1, .s2, .se, .sh, .si, .sx, .sr, .ss, .dl { color: #a5d6ff; }
+    .m, .mb, .mf, .mh, .mi, .il, .mo, .mx { color: #79c0ff; }
+    .nf, .fm { color: #d2a8ff; }
+    .nc, .nn, .ne, .bp, .nb { color: #ffa657; }
+    .na, .no, .nv, .vc, .vg, .vi, .vm { color: #79c0ff; }
+    .nt { color: #7ee787; }
+    .nd { color: #d2a8ff; }
+    .err { color: #f85149; }
+    .gd { color: #ffa198; background-color: rgba(248, 81, 73, 0.15); }
+    .gi { color: #7ee787; background-color: rgba(46, 160, 67, 0.15); }
+    .gh, .gu { color: #79c0ff; }
+  }
+}
