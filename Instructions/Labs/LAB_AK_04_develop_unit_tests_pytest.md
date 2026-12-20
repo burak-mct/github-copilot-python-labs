@@ -664,6 +664,34 @@ Add pytest-style test functions with the **Agent** agent in the Chat view. Check
 
 1. Run the tests again, and check that all tests pass.
 
+## Save your work
+
+Save your work in your copy on GitHub with a branch and a pull request, as in Lab 03.
+
+1. Restore the sample data. In the terminal, from the **AccelerateDevGHCopilot** folder (run `cd ..` first if you're in the **library** folder), run:
+
+    ```bash
+    git restore library/infrastructure/Json
+    ```
+
+1. Create a branch, and commit and push your changes. In the same terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git switch -c lab04-tests
+    git add .
+    git commit -m "Lab 04: add unit tests"
+    git push -u origin lab04-tests
+    ```
+
+1. On GitHub, create a pull request from `lab04-tests` into `main` and merge it, as in Lab 03.
+
+1. Switch back to `main` and pull the merged changes. In the terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git switch main
+    git pull
+    ```
+
 ## Summary
 
 In this exercise, you learned how to use GitHub Copilot to accelerate the development of unit tests in a Python application, and how to run the tests by using pytest. You used the **Ask** agent to examine the existing unit testing approach, and the **Agent** agent to create a new test class and unit tests. You also used inline chat to add a unit test, and **Fix Test Failure** to fix a failing test.
