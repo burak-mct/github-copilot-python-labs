@@ -308,6 +308,28 @@ Use the following steps to complete this section of the exercise:
 
 1. Check your work. README.md should have the six sections listed at the start of this section: the **Library App** title, **Description**, **Project Structure**, **Key Classes and Interfaces**, **Usage**, and **License**.
 
+## Save your work
+
+Commit your README and push it to your copy on GitHub. This keeps your work in your copy on GitHub, and the next lab starts from a clean working tree. In this lab, you commit straight to the `main` branch. In Lab 03, you learn to use a branch and a pull request.
+
+1. Restore the sample data, so you don't commit test data. Running the app changed **Loans.json**.
+
+    In the terminal, from the **AccelerateDevGHCopilot** folder (run `cd ..` first if you're in the **library** folder), run:
+
+    ```bash
+    git restore library/infrastructure/Json
+    ```
+
+1. Commit your work and push it to GitHub. In the same terminal, from the **AccelerateDevGHCopilot** folder, run:
+
+    ```bash
+    git add .
+    git commit -m "Lab 02: add README"
+    git push
+    ```
+
+    Run from this folder, `git add .` stages only the files in this lab.
+
 ## Summary
 
 In this exercise, you learned how to use GitHub Copilot to analyze and document a codebase. You used GitHub Copilot to generate explanations for the project structure, key classes, and data access classes. You also used GitHub Copilot to create a README.md file for the project.

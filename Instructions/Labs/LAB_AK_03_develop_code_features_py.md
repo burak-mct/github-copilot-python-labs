@@ -874,9 +874,25 @@ Use the following steps to complete this section of the exercise:
 
 1. Switch back to the Visual Studio Code window.
 
+1. Check that you have no uncommitted changes. In the terminal, from the **AccelerateDevGHCopilot** folder (run `cd ..` first if you're in the **library** folder), run:
+
+    ```bash
+    git status
+    ```
+
+    If it lists changes, commit or discard them first. For example, if you ran the app again after your commit, run `git restore library/infrastructure/Json` to discard the changes to the sample data.
+
 1. Switch to the **main** branch: select **book-availability** in the status bar, and then select **main**.
 
 1. Pull the changes from GitHub: run `git pull` in the terminal, or select **Pull** in the **...** menu of the Source Control view.
+
+    > **NOTE**: If the pull fails with `cannot pull with rebase: You have unstaged changes` or `Your local changes to the following files would be overwritten`, you still have uncommitted changes. Put them aside, pull, and then bring them back. In the terminal, from the **AccelerateDevGHCopilot** folder, run:
+    >
+    > ```bash
+    > git stash
+    > git pull
+    > git stash pop
+    > ```
 
 1. Verify that the book-availability feature is available in the **main** branch.
 
