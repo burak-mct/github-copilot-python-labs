@@ -13,6 +13,16 @@ GitHub Copilot can be used to evaluate your entire codebase and suggest updates 
 - Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
 - Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
 - Check that the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**) shows your copy's repository. If VS Code asks whether to open the Git repository in a parent folder, select **Always** or **Yes**. If the view shows an **Open Repository** button instead, select it.
+- Run Python commands (tests and the app) from the **library** folder, and Git commands from the **AccelerateDevGHCopilot** folder. The terminal prompt shows the current folder. A new terminal opens in **AccelerateDevGHCopilot**, so run `cd library` before Python commands.
+
+> **If a command fails**: Check the folder first. These messages mean that the terminal is in the wrong folder:
+>
+> - `ImportError: Start directory is not importable: 'tests'`
+> - `can't open file '…/console/main.py'`
+> - pytest says `no tests ran`
+> - `error: pathspec '…' did not match any file(s) known to git`
+>
+> Run `cd library` (for Python commands) or `cd ..` (for Git commands), and then run the command again.
 
 > **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
@@ -68,7 +78,7 @@ Configure pytest as in [Lab 04](LAB_AK_04_develop_unit_tests_pytest.md#configure
 
     The Testing view lists the tests from all three test files, and all tests pass.
 
-1. Run pytest in the terminal:
+1. Run pytest. In the terminal, from the **library** folder, run:
 
     ```plaintext
     python -m pytest -q
@@ -292,7 +302,7 @@ The Chat view's Agent mode can edit the code in your workspace directly. You can
 
     **Checkpoint**: The last line is still `23 passed` (the time varies).
 
-1. Run the app and try a short search:
+1. Run the app and try a short search. In the terminal, from the **library** folder, run:
 
     ```plaintext
     python console/main.py
@@ -459,7 +469,7 @@ This section of the exercise includes the following tasks:
     Note that the search matches any part of the name, not just the beginning, so it can return more results than expected.
     ```
 
-1. Run the tests from the **library** folder to check that nothing broke:
+1. Check that nothing broke. In the terminal, from the **library** folder, run:
 
     ```plaintext
     python -m pytest -q
@@ -708,7 +718,7 @@ Use the following steps to complete this section of the exercise:
 
 1. To keep all updates, select **Keep**.
 
-1. Run the tests from the **library** folder:
+1. Run the tests. In the terminal, from the **library** folder, run:
 
     ```plaintext
     python -m pytest -q
@@ -726,7 +736,13 @@ Now that you've refactored the code, it's time to run the application and check 
 
     The application runs in the integrated terminal. You can also run the application without the debugger by running `python console/main.py` from the **library** folder.
 
-    > **TIP**: The following steps assume the original sample data. If you returned a book while running the application earlier, restore the sample data first by running `git restore library/infrastructure/Json` in a terminal from the **AccelerateDevGHCopilot** folder.
+    > **TIP**: The following steps assume the original sample data. If you returned a book while running the application earlier, restore the sample data first. In the terminal, go to the **AccelerateDevGHCopilot** folder, run `git restore`, and then go back to the **library** folder:
+    >
+    > ```plaintext
+    > cd ..
+    > git restore library/infrastructure/Json
+    > cd library
+    > ```
 
     The following steps guide you through a simple use case.
 
@@ -787,7 +803,7 @@ Save your refactor on a branch in your copy, so your `main` branch stays as it w
     git restore library/infrastructure/Json
     ```
 
-1. Create a branch, and commit and push your changes:
+1. Create a branch, and commit and push your changes. In the terminal, from the **AccelerateDevGHCopilot** folder, run:
 
     ```plaintext
     git switch -c lab05-refactor

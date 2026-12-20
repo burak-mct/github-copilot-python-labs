@@ -13,6 +13,16 @@ The large language models behind GitHub Copilot are trained on a variety of code
 - Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
 - Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
 - Check that the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**) shows your copy's repository. If VS Code asks whether to open the Git repository in a parent folder, select **Always** or **Yes**. If the view shows an **Open Repository** button instead, select it.
+- Run Python commands (tests and the app) from the **library** folder, and Git commands from the **AccelerateDevGHCopilot** folder. The terminal prompt shows the current folder. A new terminal opens in **AccelerateDevGHCopilot**, so run `cd library` before Python commands.
+
+> **If a command fails**: Check the folder first. These messages mean that the terminal is in the wrong folder:
+>
+> - `ImportError: Start directory is not importable: 'tests'`
+> - `can't open file '…/console/main.py'`
+> - pytest says `no tests ran`
+> - `error: pathspec '…' did not match any file(s) known to git`
+>
+> Run `cd library` (for Python commands) or `cd ..` (for Git commands), and then run the command again.
 
 > **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
@@ -504,7 +514,7 @@ For unit testing `get_loan`:
 
 1. In the Chat view, to accept all updates, select **Keep**.
 
-1. Run the unit tests to check that there are no obvious errors. In the terminal, in the **library** folder, enter:
+1. Run the unit tests to check that there are no obvious errors. In the terminal, from the **library** folder, run:
 
     ```bash
     python -m unittest discover -v tests
@@ -512,15 +522,15 @@ For unit testing `get_loan`:
 
     The last lines should be `Ran 6 tests` and `OK`: the 4 starter tests, plus `test_get_loan` and `test_get_loan_not_found`.
 
-1. Run the same tests with pytest. pytest runs unittest tests too, so you get the same result in a different output format.
+1. Run the same tests with pytest. pytest runs unittest tests too, so you get the same result in a different output format. In the terminal, from the **library** folder, run:
 
     ```bash
-    python -m pytest tests -v
+    python -m pytest -v
     ```
 
     The last line should include `6 passed`.
 
-1. Manually test the application:
+1. Manually test the application. In the terminal, from the **library** folder, run:
 
     ```bash
     python console/main.py
@@ -537,7 +547,13 @@ For unit testing `get_loan`:
 
     You should see `Book 'Book Twenty' is available for loan.`, and then a message that the book was checked out successfully.
 
-    > **TIP**: Checking out a book updates the sample data in **library/infrastructure/Json/Loans.json**. To restore the original sample data, run `git restore infrastructure/Json` from the **library** folder.
+    > **TIP**: Checking out a book updates the sample data in **library/infrastructure/Json/Loans.json**. To restore the original sample data, go to the **AccelerateDevGHCopilot** folder, run `git restore`, and then go back to the **library** folder:
+    >
+    > ```bash
+    > cd ..
+    > git restore library/infrastructure/Json
+    > cd library
+    > ```
 
 ### Use Copilot inline chat to create unit tests
 
@@ -588,10 +604,10 @@ You installed pytest in your `.venv` when you configured your lab environment. T
 
     The Testing view lists the tests from all three test files, and all tests pass. You should have at least 7 tests: the 4 starter tests, the 2 `get_loan` tests and the `get_loans_by_patron_id` test from inline chat.
 
-Optionally, run pytest from the **library** folder in the terminal. Pass the path to the **tests** folder and the `-v` ("verbose") option, or the `-vv` ("very verbose") option:
+Optionally, run pytest in the terminal, from the **library** folder. Add the `-v` ("verbose") option, or the `-vv` ("very verbose") option:
 
 ```bash
-python -m pytest tests -v
+python -m pytest -v
 ```
 
 > **NOTE**: All the tests you have so far are unittest tests. pytest runs them without any changes, along with any pytest-style tests you add next.
