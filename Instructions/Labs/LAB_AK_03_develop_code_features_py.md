@@ -880,7 +880,7 @@ Use the following steps to complete this section of the exercise:
     git status
     ```
 
-    If it lists changes, commit or discard them first. For example, if you ran the app again after your commit, run `git restore library/infrastructure/Json` to discard the changes to the sample data.
+    Your work is already committed and merged, so the list should be empty. If it lists changes to the sample data, for example because you ran the app again after your commit, discard them with `git restore library/infrastructure/Json`. Don't commit anything on the **book-availability** branch now: it's already merged, so a new commit there wouldn't reach **main**.
 
 1. Switch to the **main** branch: select **book-availability** in the status bar, and then select **main**.
 
