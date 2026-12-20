@@ -156,7 +156,7 @@ Use the following steps to complete this section of the exercise:
 
     Notice that GitHub Copilot's response provides instructions for creating a console app, but doesn't offer to complete the task on your behalf.
 
-1. Create the console app yourself in a scratch folder. Use the folder and file names below, even if Copilot's response suggests other names, so that the rest of this exercise matches.
+1. Create the console app yourself in a new folder. Use the folder and file names below, even if Copilot's response suggests other names, so that the rest of this exercise matches.
 
     Create the app **outside** your labs repository, so that these practice files don't end up in your copy of the labs.
 
@@ -164,13 +164,13 @@ Use the following steps to complete this section of the exercise:
 
     1. Select **File > Open Folder**.
 
-    1. In the dialog, go to your home folder or your Documents folder. Create a folder named `copilot-scratch`, and inside it a folder named `HelloWorldApp`. You can use the dialog's new folder button, or your file manager.
+    1. In the dialog, go to your home folder or your Documents folder. Create a folder named `hello-copilot`. You can use the dialog's new folder button, or your file manager.
 
-    1. Select the `HelloWorldApp` folder, and then open it.
+    1. Select the `hello-copilot` folder, and then open it.
 
         If Visual Studio Code asks whether you trust the authors of the files in this folder, select **Yes, I trust the authors**.
 
-    1. In the Explorer view, hover over the **HELLOWORLDAPP** heading, select the **New File** icon, type `hello.py`, and then press **Enter**.
+    1. In the Explorer view, hover over the **HELLO-COPILOT** heading, select the **New File** icon, type `hello.py`, and then press **Enter**.
 
     1. Add the following line of code to `hello.py`, and then save the file (**Ctrl+S**, macOS **⌘S**):
 
@@ -443,6 +443,6 @@ In this exercise, you examined GitHub Copilot settings and explored the GitHub C
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any changes, revert them now.
 
-You can delete the `copilot-scratch` folder. The other labs don't use it.
+You can delete the `hello-copilot` folder. The other labs don't use it.
 
 **Next:** [Analyze and document code using GitHub Copilot](LAB_AK_02_analyze_document_code_py.md)
