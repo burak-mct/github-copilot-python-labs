@@ -32,7 +32,7 @@ You're a developer working in the IT department of your local community. The bac
 
 An initial version of your library application was tested by end users and several additional features are requested. Your team agreed to work on the following features:
 
-- Book availability: Enable a librarian to determine the availability status of a book. This feature should display a message indicating that a book is available for loan or the return due date if the book is currently on loan to another patron.
+- Book availability: Enable a librarian to determine the availability status of a book. This feature should display a message indicating that a book is available for loan or the return due date if the book is currently on loan.
 
 - Book loans: Enable a librarian to loan a book to a patron (if the book is available). This feature should display the option for a patron to receive a book on loan, update Loans.json with the new loan, and display updated loan details for the patron.
 
@@ -84,6 +84,13 @@ Use the following steps to check the Library application:
 
     You should see `Ran 4 tests` and then `OK`.
 
+1. Take a minute to see how the console app works. Two types in the **library/console** folder control it:
+
+    - `CommonActions` (**common_actions.py**) lists the options that a screen can offer, such as "s" for a new search or "q" to quit.
+    - `ConsoleState` (**console_state.py**) says which screen the app shows next, such as `PATRON_SEARCH` or `PATRON_DETAILS`.
+
+    Each handler method in `ConsoleApp` (**console_app.py**) returns the next `ConsoleState`, and the `run()` method shows that screen.
+
 ## Create a branch for the feature
 
 Before you start developing the new "book availability" feature, you create a new branch. This lets you work on the feature without changing the `main` branch. You merge the feature into `main` when the code is ready.
@@ -122,11 +129,15 @@ To implement the book availability feature, you'll need to complete the followin
 - Update the `_handle_patron_details_selection` method in **library/console/console_app.py**.
 
   - Add an `elif` block that handles the `SEARCH_BOOKS` action (the user enters `b`).
+  - The `elif` block for the `SEARCH_BOOKS` action should call a new method named `search_books`.
 
 - Update the `patron_details` method in **library/console/console_app.py**.
 
   - Add `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`.
-  - The `elif` block for the `SEARCH_BOOKS` action should call a new method named `search_books`.
+
+- Update the `_handle_no_loans_selection` method in **library/console/console_app.py**.
+
+  - Handle the `SEARCH_BOOKS` action (the user enters `b`) by calling `search_books`, so that patrons without loans can search too.
 
 - Create a new `search_books` method in **library/console/console_app.py**.
 
@@ -134,7 +145,7 @@ To implement the book availability feature, you'll need to complete the followin
   - Check if a book is available for loan, and display a message stating either:
 
     - "`{book.title}` is available for loan", or
-    - "`{book.title}` is on loan to another patron. The return due date is `{loan.due_date}`."
+    - "`{book.title}` is on loan. The return due date is `{loan.due_date}`."
 
 GitHub Copilot Chat can help you implement the code updates needed to complete the new feature.
 
@@ -222,15 +233,17 @@ Use the following steps to complete this section of the exercise:
 
 1. Scroll down to find and then select the `_handle_patron_details_selection` method in the **library/console/console_app.py** file.
 
-    Once again, you need to add support for the new `CommonActions.SEARCH_BOOKS` option. Include a case that handles the user selecting the `SEARCH_BOOKS` action (when the user enters "b").
+    Once again, you need to add support for the new `CommonActions.SEARCH_BOOKS` option. Include a case that handles the user selecting the `SEARCH_BOOKS` action (when the user enters "b"). The case calls a new `search_books` method. For now, `search_books` is a placeholder. You implement it later in this exercise.
+
+    You don't need a new `ConsoleState`. After the book search, the app goes back to the patron details screen, so `search_books` returns `ConsoleState.PATRON_DETAILS`.
 
 1. Press **Ctrl+I** (macOS **⌘I**) to open inline chat, and then enter the following prompt:
 
     ```plaintext
-    Update selection to include an option for the `CommonActions.SEARCH_BOOKS` action.
+    Update selection to add an `elif` block for "b" (the `CommonActions.SEARCH_BOOKS` action) that returns `self.search_books()`. Also add a `search_books` method to the ConsoleApp class that prints "Book search is not implemented yet." and returns `ConsoleState.PATRON_DETAILS`. Don't add a new ConsoleState.
     ```
 
-    GitHub Copilot should suggest an update that adds a new `elif` block that handles the user selecting the `SEARCH_BOOKS` action.
+    GitHub Copilot should suggest an update that adds a new `elif` block that handles the user selecting the `SEARCH_BOOKS` action, and a `search_books` method.
 
 1. Review the suggested update and then select **Keep**.
 
@@ -238,12 +251,17 @@ Use the following steps to complete this section of the exercise:
 
     ```python
     def _handle_patron_details_selection(self, selection, patron, valid_loans):
-    # ...existing code...
-
-        elif selection == 'b':
-            # Placeholder for book search functionality
-            print("Book search functionality is not implemented yet.")
+        if selection == 'q':
+            return ConsoleState.QUIT
+        elif selection == 's':
+            return ConsoleState.PATRON_SEARCH
+        elif selection == 'm':
+            status = self._patron_service.renew_membership(patron.id)
+            print(status)
+            self.selected_patron_details = self._patron_repository.get_patron(patron.id)
             return ConsoleState.PATRON_DETAILS
+        elif selection == 'b':
+            return self.search_books()
         elif selection.isdigit():
             idx = int(selection)
             if 1 <= idx <= len(valid_loans):
@@ -254,7 +272,13 @@ Use the following steps to complete this section of the exercise:
         else:
             print("Invalid input. Please enter a number, 'm', 's', 'b', or 'q'.")
             return ConsoleState.PATRON_DETAILS
+
+    def search_books(self) -> ConsoleState:
+        print("Book search is not implemented yet.")
+        return ConsoleState.PATRON_DETAILS
     ```
+
+    If Copilot doesn't add the `search_books` method, add it yourself, as shown in the sample.
 
 ### Send a selection to the Chat view (Ask)
 
@@ -264,8 +288,8 @@ In this section, you send a code selection from the editor to the Chat view and 
 
 1. There are two things that you need to accomplish:
 
-    - You need to add `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`.
-    - You also need to add an `if` or `elif` block to handle the `"b"` selection for the `SEARCH_BOOKS` action. The block should call a new method named `search_books`.
+    - You need to add `CommonActions.SEARCH_BOOKS` to `options` in both branches of `patron_details`, before calling `_get_patron_details_input`.
+    - You also need to handle the `"b"` selection in the `_handle_no_loans_selection` method, which `patron_details` calls for patrons without loans. Like the `elif` block that you added in the previous section, it should return `self.search_books()`.
 
     You can address both requirements with the same prompt.
 
@@ -276,10 +300,10 @@ In this section, you send a code selection from the editor to the Chat view and 
 1. Enter the following prompt:
 
     ```plaintext
-    Update selection to add `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`. Add an `if` or `elif` block to handle the `"b"` selection for the `SEARCH_BOOKS` action. The block should call a new method named `search_books`.
+    Update selection to add `CommonActions.SEARCH_BOOKS` to `options` in both branches, before calling `_get_patron_details_input`. Also update the `_handle_no_loans_selection` method to handle the `"b"` selection by returning `self.search_books()`.
     ```
 
-    GitHub Copilot Chat should suggest a code update that adds `CommonActions.SEARCH_BOOKS` to `options` before calling `_get_patron_details_input`. Hover over the suggested code, and then select the **Apply in Editor** icon.
+    GitHub Copilot Chat should suggest a code update that adds `CommonActions.SEARCH_BOOKS` to `options` and handles `"b"` in `_handle_no_loans_selection`. Hover over the suggested code, and then select the **Apply in Editor** icon.
 
     ![Screenshot showing a GitHub Copilot Ask mode - Apply in Editor icon.](./Media/m03-github-copilot-chat-view-response-ask-mode.png)
 
@@ -317,28 +341,7 @@ In this section, you send a code selection from the editor to the Chat view and 
             selection = self._get_patron_details_input(options)
             return self._handle_no_loans_selection(selection)
 
-    def _handle_patron_details_selection(self, selection, patron, valid_loans):
-        if selection == 'q':
-            return ConsoleState.QUIT
-        elif selection == 's':
-            return ConsoleState.PATRON_SEARCH
-        elif selection == 'm':
-            status = self._patron_service.renew_membership(patron.id)
-            print(status)
-            self.selected_patron_details = self._patron_repository.get_patron(patron.id)
-            return ConsoleState.PATRON_DETAILS
-        elif selection == 'b':
-            return self.search_books()  # Call the new search_books method
-        elif selection.isdigit():
-            idx = int(selection)
-            if 1 <= idx <= len(valid_loans):
-                self.selected_loan_details = valid_loans[idx - 1][1]
-                return ConsoleState.LOAN_DETAILS
-            print("Invalid selection. Please enter a number shown in the list above.")
-            return ConsoleState.PATRON_DETAILS
-        else:
-            print("Invalid input. Please enter a number, 'm', 's', 'b', or 'q'.")
-            return ConsoleState.PATRON_DETAILS
+    # ...existing code...
 
     def _handle_no_loans_selection(self, selection):
         if selection == 'q':
@@ -350,13 +353,9 @@ In this section, you send a code selection from the editor to the Chat view and 
         else:
             print("Invalid input.")
             return ConsoleState.PATRON_DETAILS
-
-    def search_books(self) -> ConsoleState:
-        print("Book search functionality is not implemented yet.")
-        return ConsoleState.PATRON_DETAILS
     ```
 
-    > **NOTE**: Copilot's answer might include a stub for the `search_books` method, as in the sample above. You can keep that stub. You implement the `search_books` method in the next section.
+    The `_handle_patron_details_selection` and `search_books` methods from the previous section don't change. You implement the `search_books` method in the next section.
 
 ### Plan the search_books method in Ask mode
 
@@ -384,7 +383,7 @@ Use the following steps to complete this section of the exercise:
     1. Display a message stating one of the following options:
 
         - "`{book.title}` is available for loan"
-        - "`{book.title}` is on loan to another patron. The return due date is `{loan.due_date}`."
+        - "`{book.title}` is on loan. The return due date is `{loan.due_date}`."
 
     To build the message options, your code will need to access the following JSON files:
 
@@ -398,7 +397,7 @@ Use the following steps to complete this section of the exercise:
 
     ```python
     def search_books(self) -> ConsoleState:
-        print("Book search functionality is not implemented yet.")
+        print("Book search is not implemented yet.")
         return ConsoleState.PATRON_DETAILS
     ```
 
@@ -454,7 +453,7 @@ Use the following steps to complete this section of the exercise:
 1. Enter the following prompt:
 
     ```plaintext
-    Provide a simple text overview plan of how to update the search_books method and ConsoleApp class to find a matching book title in the Books.json file. Use the user supplied book title to find a matching book. If a book is found, use Loans.json to check if the book is available for loan. If the book has been returned, display a message stating "book.title is available for loan". If the book is on loan, display a message stating "book.title is on loan to another patron. The return due date is loan.due_date". Don't provide code yet. List the general change recommendations for each high level item as a numbered list of paragraphs.
+    Provide a simple text overview plan of how to update the search_books method and ConsoleApp class to find a matching book title in the Books.json file. Use the user supplied book title to find a matching book. If a book is found, use Loans.json to check if the book is available for loan. If the book has been returned, display a message stating "book.title is available for loan". If the book is on loan, display a message stating "book.title is on loan. The return due date is loan.due_date". Don't provide code yet. List the general change recommendations for each high level item as a numbered list of paragraphs.
     ```
 
 1. Take a minute to review the suggested updates.
@@ -472,7 +471,7 @@ Use the following steps to complete this section of the exercise:
     Once a matching book is found, use the book's ID to find all related book items (copies) and then check the Loans.json data to determine if any copies are currently on loan (i.e., have a loan record with a null ReturnDate). If all copies are returned, the book is available for loan.
 
     4. Display book availability status to the user:
-    If at least one copy of the book is available (not currently on loan), display a message such as "book.title is available for loan." If all copies are on loan, display a message such as "book.title is on loan to another patron. The return due date is loan.due_date," using the due date from the active loan.
+    If at least one copy of the book is available (not currently on loan), display a message such as "book.title is available for loan." If all copies are on loan, display a message such as "book.title is on loan. The return due date is loan.due_date," using the due date from the active loan.
 
     5. Handle no match or multiple matches:
     If no book matches the search, display an appropriate message to the user. Optionally, if multiple books match, prompt the user to refine their search or select from a list.
@@ -507,7 +506,7 @@ Use the following steps to complete this section of the exercise:
 1. Enter the following prompt:
 
     ```plaintext
-    Update the ConsoleApp class so it can access the loaded books data from JsonData, and update main.py to instantiate ConsoleApp with the loaded JsonData instance by passing json_data=json_data. In the search_books method, prompt the user for a book title and search for a matching book in Books.json using a case-insensitive, partial or exact match. If a book is found, use its ID to find all related book items (copies) and check Loans.json to determine if any copies are currently on loan (ReturnDate is null). If at least one copy is available, display a message stating the book is available for loan; if all are on loan, display a message with the book title and the due date of the loan. If no book matches, inform the user, and if multiple books match, prompt for refinement or selection. After displaying the result, allow the user to search again or return to the previous menu.
+    Update the ConsoleApp class so it can access the loaded books data from JsonData, and update main.py to instantiate ConsoleApp with the loaded JsonData instance by passing json_data=json_data. In the search_books method, prompt the user for a book title and search for a matching book in Books.json using a case-insensitive, partial or exact match. If a book is found, use its ID to find all related book items (copies) and check Loans.json to determine if any copies are currently on loan (ReturnDate is null). If at least one copy is available, display a message stating the book is available for loan; if all are on loan, display a message with the book title and the due date of the loan. If no book matches, inform the user, and if multiple books match, prompt for refinement or selection. After the result, ask "Search for another book? (y/n)". On "y", search again; on "n", return to the patron details.
     ```
 
 1. Take a minute to review the suggested updates in the console_app.py file.
@@ -654,7 +653,7 @@ Use the following steps to complete this section of the exercise:
     python -m unittest discover tests
     ```
 
-    You should see `Ran 4 tests` and then `OK`.
+    You should see at least 4 tests (for example, `Ran 4 tests`; more if the agent added tests), and then `OK`.
 
 ## Merge your "book availability" updates into the main branch of the repository
 
@@ -722,6 +721,8 @@ Use the following steps to complete this section of the exercise:
 
 1. When you're asked `Search for another book? (y/n)`, enter **n**.
 
+    If your app asks differently, answer its prompt to get back to the patron details.
+
 1. To quit the application, enter **q**.
 
 **There is a problem with the application**. Book availability is being reported, but there's no option to check out a book.
@@ -746,7 +747,7 @@ Copilot is an AI tool, and like people, it can make mistakes, so you need to che
 1. Enter the following prompt to address the bug:
 
     ```plaintext
-    My goal is to make it possible for a patron to check out an available book directly from the console app menu. Right now, when I search for a book and it is available, the app only tells me "...is available for loan" but doesn't let me check it out. Please update the search_books method so that when a book is available, the app asks me whether to check it out. If I choose yes, check out the first available copy to the current patron by calling the existing LoanService.checkout_book method, and display the due date of the new loan. checkout_book already creates and saves the loan and returns it, so don't add a new loan method. Only use enum values and menu option names that are already defined in the codebase. Do not invent, rename, or add new enum values or menu options.
+    My goal is to make it possible for a patron to check out an available book directly from the console app menu. Right now, when I search for a book and it is available, the app only tells me "...is available for loan" but doesn't let me check it out. Please update the search_books method so that when a book is available, the app asks "Would you like to check out this book? (y/n)". On "y", check out the first available copy to the current patron by calling the existing LoanService.checkout_book method, print "Book '<title>' checked out successfully. Due date: <due date>", and return to the patron details. checkout_book already creates and saves the loan and returns it, so don't add a new loan method. Only use enum values and menu option names that are already defined in the codebase. Do not invent, rename, or add new enum values or menu options.
     ```
 
     Notice that the agent reads specific lines of several files. It makes updates, then checks them, and makes further updates if needed.
@@ -783,9 +784,9 @@ Copilot is an AI tool, and like people, it can make mistakes, so you need to che
     - From the **library** folder, run `python console/main.py`.
     - Type **One**, and then enter **2** to select "Patron One". "Book One" is still returned from your earlier test.
     - Enter **b**, and then enter **One** as the book title.
-    - When you're asked `Would you like to check out this book? (y/n)`, enter **y**.
+    - When you're asked `Would you like to check out this book? (y/n)`, enter **y**. If your app asks differently, answer its prompt to check out the book and get back to the patron details.
 
-    You should see `Book 'Book One' checked out successfully. Due date: …`. The **Book Loans History** list for "Patron One" now ends with a new "Book One" loan that shows **Returned: False**.
+    Check that the book is checked out: the **Book Loans History** list for "Patron One" now ends with a new "Book One" loan that shows **Returned: False**. The app also shows a message such as `Book 'Book One' checked out successfully. Due date: …`.
 
     To quit the application, enter **q**. If issues remain, continue troubleshooting with Agent or Ask as needed.
 
