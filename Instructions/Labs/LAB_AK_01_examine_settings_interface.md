@@ -194,8 +194,6 @@ Use the following steps to complete this section of the exercise:
     - Open Inline Chat: **Ctrl+I** (macOS **⌘I**)
     - Open Quick Chat: **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**)
 
-1. If `hello.py` is open in the editor, close its tab.
-
 1. Press **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**) to open the Quick Chat window.
 
     By default, the Quick Chat window opens at the top center of the Visual Studio Code window.
@@ -210,7 +208,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a moment to review the response.
 
-    As long as you haven't opened the `hello.py` file in the editor or added it to the Quick Chat context, GitHub Copilot is unable to provide specific information about the file. It may ask you to add the file to the context.
+    You didn't tell GitHub Copilot which file you mean, so it has to find it first. Copilot might search your workspace and read `hello.py` by itself, and then describe it. Or it might ask you to add the file to the context.
 
 1. To add `hello.py` to the Quick Chat context, drag-and-drop the `hello.py` file from the Explorer view to the very top of the Quick Chat window.
 
@@ -224,7 +222,9 @@ Use the following steps to complete this section of the exercise:
     Tell me about the hello.py file
     ```
 
-1. Notice that the new response provides a detailed description of your `hello.py` file, including what it does and how to run it.
+1. Compare the new response with the first one.
+
+    With `hello.py` in the context, Copilot doesn't have to search for the file, and it focuses on exactly that file. The answer is usually more direct and more specific, for example what the code does and how to run it. Adding context matters even more in large projects with many similar files.
 
 1. In the top-right corner of the Quick Chat window, select **Open in Chat View**.
 
