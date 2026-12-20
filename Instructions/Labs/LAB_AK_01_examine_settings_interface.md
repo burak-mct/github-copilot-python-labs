@@ -156,7 +156,7 @@ Use the following steps to complete this section of the exercise:
 
     Notice that GitHub Copilot's response provides instructions for creating a console app, but doesn't offer to complete the task on your behalf.
 
-1. Create the console app yourself in a scratch folder. Use the folder and file names below, even if Copilot's response suggests other names, so that the rest of this exercise matches.
+1. Create the console app yourself in a new folder. Use the folder and file names below, even if Copilot's response suggests other names, so that the rest of this exercise matches.
 
     Create the app **outside** your labs repository, so that these practice files don't end up in your copy of the labs.
 
@@ -164,13 +164,13 @@ Use the following steps to complete this section of the exercise:
 
     1. Select **File > Open Folder**.
 
-    1. In the dialog, go to your home folder or your Documents folder. Create a folder named `copilot-scratch`, and inside it a folder named `HelloWorldApp`. You can use the dialog's new folder button, or your file manager.
+    1. In the dialog, go to your home folder or your Documents folder. Create a folder named `hello-copilot`. You can use the dialog's new folder button, or your file manager.
 
-    1. Select the `HelloWorldApp` folder, and then open it.
+    1. Select the `hello-copilot` folder, and then open it.
 
         If Visual Studio Code asks whether you trust the authors of the files in this folder, select **Yes, I trust the authors**.
 
-    1. In the Explorer view, hover over the **HELLOWORLDAPP** heading, select the **New File** icon, type `hello.py`, and then press **Enter**.
+    1. In the Explorer view, hover over the **HELLO-COPILOT** heading, select the **New File** icon, type `hello.py`, and then press **Enter**.
 
     1. Add the following line of code to `hello.py`, and then save the file (**Ctrl+S**, macOS **⌘S**):
 
@@ -194,8 +194,6 @@ Use the following steps to complete this section of the exercise:
     - Open Inline Chat: **Ctrl+I** (macOS **⌘I**)
     - Open Quick Chat: **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**)
 
-1. If `hello.py` is open in the editor, close its tab.
-
 1. Press **Ctrl+Shift+Alt+L** (macOS **⇧⌥⌘L**) to open the Quick Chat window.
 
     By default, the Quick Chat window opens at the top center of the Visual Studio Code window.
@@ -210,7 +208,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Take a moment to review the response.
 
-    As long as you haven't opened the `hello.py` file in the editor or added it to the Quick Chat context, GitHub Copilot is unable to provide specific information about the file. It may ask you to add the file to the context.
+    You didn't tell GitHub Copilot which file you mean, so it has to find it first. Copilot might search your workspace and read `hello.py` by itself, and then describe it. Or it might ask you to add the file to the context.
 
 1. To add `hello.py` to the Quick Chat context, drag-and-drop the `hello.py` file from the Explorer view to the very top of the Quick Chat window.
 
@@ -224,7 +222,9 @@ Use the following steps to complete this section of the exercise:
     Tell me about the hello.py file
     ```
 
-1. Notice that the new response provides a detailed description of your `hello.py` file, including what it does and how to run it.
+1. Compare the new response with the first one.
+
+    With `hello.py` in the context, Copilot doesn't have to search for the file, and it focuses on exactly that file. The answer is usually more direct and more specific, for example what the code does and how to run it. Adding context matters even more in large projects with many similar files.
 
 1. In the top-right corner of the Quick Chat window, select **Open in Chat View**.
 
@@ -294,7 +294,7 @@ Use the following steps to complete this section of the exercise:
 1. In the Chat view, enter the following prompt:
 
     ```text
-    Refactor the selected code to display "Generate equations for addition and subtraction:"
+    Add a function add(a, b) that returns the sum of a and b. In main(), call add(2, 3) and print the result.
     ```
 
 1. Take a minute to review response displayed in the Chat view.
@@ -316,7 +316,7 @@ Use the following steps to complete this section of the exercise:
 1. Submit the following prompt:
 
     ```text
-    Refactor the selected code to display "Generate equations for addition and subtraction:"
+    Add a function add(a, b) that returns the sum of a and b. In main(), call add(2, 3) and print the result.
     ```
 
 1. Take a minute to review the updates suggested in the code editor.
@@ -330,6 +330,8 @@ Use the following steps to complete this section of the exercise:
     In addition to the edit controls displayed in the editor tab, the Chat view displays a **Keep** button that you can use to apply all edits and an **Undo** button to cancel the edits, and an abbreviated description of the suggested update.
 
 1. In the Chat view, select **Keep** to apply all suggested code updates.
+
+    `hello.py` now has an `add()` function, and `main()` prints the result of `add(2, 3)`. Your code might look slightly different, for example the order of the functions or the docstrings.
 
 > **NOTE**: When you use Agent, Copilot may also run terminal commands, search your workspace for context, and use other tools autonomously. By default, Copilot asks for your approval before running terminal commands. To conserve GitHub Copilot resources, this exercise uses a simple prompt that only requires file edits.
 
@@ -346,17 +348,21 @@ Both features are enabled by default and can be configured via the GitHub Copilo
 
 Use the following steps to complete this section of the exercise:
 
-1. With the `hello.py` file open in the code editor, position the cursor at the end of the `print` statement.
+1. With the `hello.py` file open in the code editor, place the cursor on the empty line just above `if __name__ == "__main__":`.
 
-1. To generate a code completion suggestion, press **Enter**.
+1. Type the following line, and then press **Enter**:
 
-    After a moment, GitHub Copilot generates a code completion suggestion (ghost text) based on the context of the code in the editor.
+    ```python
+    def subtract(a, b):
+    ```
+
+    After a moment, GitHub Copilot suggests the body of the function as dimmed ghost text, such as `return a - b`. The function name and the parameters tell Copilot what the code should do.
 
 1. To accept the code completion suggestion, press **Tab**.
 
-    The code in the editor is updated to include the suggested code lines.
+    The code in the editor is updated to include the suggested code.
 
-    When you accept a code completion suggestion, GitHub Copilot may suggest additional code lines. When this happens, you can press the **Tab** key to accept the suggestion, press the **Esc** key to reject the suggestion, or enter your own code to override the suggestion.
+    Copilot might then suggest more code. You can press **Tab** to accept a suggestion, press **Esc** to reject it, or keep typing your own code.
 
 #### Explore next edit suggestions (NES)
 
@@ -387,13 +393,13 @@ Use the following steps to complete this section of the exercise:
 
     This code has a deliberate inefficiency: it creates a new `random.Random()` object for every number. Leave it as it is. The Review smart action finds it at the end of this exercise.
 
-1. In the code editor, select the variable name **num1**.
+1. In the code editor, in the line `num1 = random.Random().randint(1, 100)`, select the variable name **num1**.
 
 1. To change the variable name, type **position1**
 
 1. Look for the next edit suggestions.
 
-    You should see next edit suggestions to update the variable name **num1** to **position1** on the other lines of code in the `main()` function. You may also see next edit suggestions to change the **num2** variable name to **position2**. The suggestions may not appear on all lines at once. Instead, they may appear one at a time as you make changes to the code.
+    You should see a next edit suggestion to update the variable name **num1** to **position1** on another line of code in the `main()` function. Suggestions appear one at a time, so you might not see every line at once.
 
 1. Look for an arrow indicator in the left gutter of the editor.
 
@@ -401,9 +407,13 @@ Use the following steps to complete this section of the exercise:
 
     You should see options that include accepting or rejecting the next suggestion(s).
 
-1. Press **Tab** to go to the suggested edit, and then press **Tab** again to accept it.
+1. Press **Tab** to accept the suggestion.
+
+    If the suggestion is at your cursor, one **Tab** accepts it. If it's somewhere else in the file, the first **Tab** moves the cursor to it, and the second **Tab** accepts it. After you accept, Copilot might suggest related edits on other lines.
 
     NES helps you stay in the flow of coding by predicting related changes you need to make. Suggestions might span a single symbol, an entire line, or multiple lines, depending on the scope of the change.
+
+1. Make sure that every **num1** in the `main()` function is now **position1**. Accept more suggestions, or rename the rest yourself.
 
 ### Access Smart Actions
 
@@ -433,7 +443,7 @@ Use the following steps to complete this section of the exercise:
 
     The review comments appear inline in the editor and in the **Comments** panel.
 
-    The Review smart action should recommend creating a single `random.Random` instance outside the loop, or using the `random.randint` module function. It may also suggest improved variable names that replace `position1` and `position2`, since the current names might not be descriptive in the current context.
+    The Review smart action should recommend creating a single `random.Random` instance outside the loop, or using the `random.randint` module function. It may also suggest a more descriptive variable name than `position1`.
 
 ## Summary
 
@@ -443,6 +453,6 @@ In this exercise, you examined GitHub Copilot settings and explored the GitHub C
 
 Now that you've finished the exercise, take a minute to ensure that you haven't made changes to your GitHub account or GitHub Copilot subscription that you don't want to keep. If you made any changes, revert them now.
 
-You can delete the `copilot-scratch` folder. The other labs don't use it.
+You can delete the `hello-copilot` folder. The other labs don't use it.
 
 **Next:** [Analyze and document code using GitHub Copilot](LAB_AK_02_analyze_document_code_py.md)
