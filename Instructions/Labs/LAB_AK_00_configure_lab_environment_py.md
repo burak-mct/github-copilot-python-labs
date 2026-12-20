@@ -9,6 +9,8 @@ You need:
 - A GitHub account with access to GitHub Copilot.
 - Git, Python 3.10 or later, and Visual Studio Code with the Python extension.
 
+> **TIP**: Read the labs on the <a href="https://burak-mct.github.io/github-copilot-python-labs/" target="_blank">labs site</a>, in your browser next to Visual Studio Code. From Lab 02 on, you open each lab's folder in a new Visual Studio Code window (**File** > **New Window**, then **File** > **Open Folder**), and the instructions stay open in your browser. If the site isn't available, read the labs on your copy's page on github.com.
+
 Commands are given for Windows (PowerShell) and for macOS/Linux (bash or zsh). Keyboard shortcuts are given as Windows/Linux first, then macOS.
 
 ## Check your tools
