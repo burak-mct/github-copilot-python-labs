@@ -14,10 +14,12 @@ Lab 00 helps you check and set up each of these.
 
 ## Start here
 
-1. On this repository's GitHub page, select **Use this template** > **Create a new repository**. Give it a name, for example `copilot-python-labs`. You do all the labs in this copy.
+Read the labs on the labs site, [burak-mct.github.io/github-copilot-python-labs](https://burak-mct.github.io/github-copilot-python-labs/), in your browser next to VS Code. Opening a folder in VS Code then never closes the instructions. If the site isn't available, read the labs on your copy's page on github.com.
+
+1. On [this repository's GitHub page](https://github.com/burak-mct/github-copilot-python-labs), select **Use this template** > **Create a new repository**. Give it a name, for example `copilot-python-labs`. You do all the labs in this copy.
 2. In VS Code, open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**) and run **Git: Clone**. Select your new repository and choose where to save it.
 3. Complete both parts of Lab 00. They set up Git, a Python virtual environment (`.venv`) and GitHub Copilot.
-4. Do labs 01–05 in order. For labs 02–05, select **File** > **Open Folder** and open that lab's `AccelerateDevGHCopilot` folder from your copy (see the table below). Open that folder, not the root of your copy.
+4. Do labs 01–05 in order. For labs 02–05, select **File** > **New Window**, then in the new window select **File** > **Open Folder** and open that lab's `AccelerateDevGHCopilot` folder from your copy (see the table below). Open that folder, not the root of your copy.
 
 Each lab's folder already contains the finished work from the previous lab. You don't need your own code from an earlier lab, so you can start any lab from a known state.
 
