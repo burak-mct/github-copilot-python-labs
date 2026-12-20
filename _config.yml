@@ -1,0 +1,10 @@
+title: GitHub Copilot Python labs
+description: Hands-on labs for developers learning GitHub Copilot in Visual Studio Code, using Python.
+theme: jekyll-theme-primer
+
+# Publish only README.md and the lab instructions. The lab code stays on github.com.
+exclude:
+  - LabFiles/
+  - requirements.txt
+  - LICENSE
+  - .gitignore

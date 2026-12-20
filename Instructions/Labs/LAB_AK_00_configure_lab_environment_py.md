@@ -9,6 +9,8 @@ You need:
 - A GitHub account with access to GitHub Copilot.
 - Git, Python 3.10 or later, and Visual Studio Code with the Python extension.
 
+> **TIP**: Read the labs on the <a href="https://burak-mct.github.io/github-copilot-python-labs/" target="_blank">labs site</a>, in your browser next to Visual Studio Code. From Lab 02 on, you open each lab's folder in a new Visual Studio Code window (**File** > **New Window**, then **File** > **Open Folder**), and the instructions stay open in your browser. If the site isn't available, read the labs on your copy's page on github.com.
+
 Commands are given for Windows (PowerShell) and for macOS/Linux (bash or zsh). Keyboard shortcuts are given as Windows/Linux first, then macOS.
 
 ## Check your tools
@@ -90,6 +92,14 @@ Git adds your name and email to every commit you make. Set them once, with your 
     1. When Visual Studio Code asks, select **Open** to open the cloned folder.
 
     The Explorer view now shows the root of your copy, with `Instructions`, `LabFiles`, `README.md` and `requirements.txt`.
+
+1. Let Visual Studio Code find your Git repository from a lab folder.
+
+    Each lab from Lab 02 on opens a folder inside your copy, but the Git repository is in the root of your copy. With this setting, the Source Control view shows your repository without asking.
+
+    1. Open Settings (**Ctrl+,**, macOS **⌘,**).
+    1. Search for `git.openRepositoryInParentFolders`.
+    1. Set **Git: Open Repository In Parent Folders** to `always`.
 
 ## Set up your Python environment
 

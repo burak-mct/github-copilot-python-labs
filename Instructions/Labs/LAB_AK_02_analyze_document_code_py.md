@@ -9,9 +9,20 @@ GitHub Copilot can help you understand and document a codebase by generating exp
 ## Before you start
 
 - Complete [Configure your lab environment](LAB_AK_00_configure_lab_environment_py.md) and [Enable GitHub Copilot in Visual Studio Code](LAB_AK_00_enable_github_copilot_in_visual_studio_code.md).
-- Open `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` from your copy (**File** > **Open Folder**). It contains the starter code for this lab.
+- Open the lab folder in a new window: select **File** > **New Window**, then in the new window select **File** > **Open Folder** and open `LabFiles/02-python-analyze-document-code/AccelerateDevGHCopilot` from your copy. It contains the starter code for this lab.
 - Select your `.venv` interpreter. VS Code might not list it, because `.venv` is in the root of your copy, outside the lab folder. Open the Command Palette (**Ctrl+Shift+P**, macOS **⇧⌘P**), run **Python: Select Interpreter**, select **Enter interpreter path...** > **Find...**, and pick `.venv\Scripts\python.exe` (Windows) or `.venv/bin/python` (macOS/Linux) in the root of your copy. If the dialog hides `.venv`, show hidden files (macOS **⇧⌘.**, Linux **Ctrl+H**).
 - Open a new terminal (**Ctrl+Shift+\`**, macOS **⌃⇧\`**) and check that the prompt starts with `(.venv)`. If it doesn't, activate it: `..\..\..\.venv\Scripts\Activate.ps1` (Windows) or `source ../../../.venv/bin/activate` (macOS/Linux).
+- Check that the Source Control view (**Ctrl+Shift+G**, macOS **⌃⇧G**) shows your copy's repository. If VS Code asks whether to open the Git repository in a parent folder, select **Always** or **Yes**. If the view shows an **Open Repository** button instead, select it.
+- Run Python commands (tests and the app) from the **library** folder, and Git commands from the **AccelerateDevGHCopilot** folder. The terminal prompt shows the current folder. A new terminal opens in **AccelerateDevGHCopilot**, so run `cd library` before Python commands.
+
+> **If a command fails**: Check the folder first. These messages mean that the terminal is in the wrong folder:
+>
+> - `ImportError: Start directory is not importable: 'tests'`
+> - `can't open file '…/console/main.py'`
+> - pytest says `no tests ran`
+> - `error: pathspec '…' did not match any file(s) known to git`
+>
+> Run `cd library` (for Python commands) or `cd ..` (for Git commands), and then run the command again.
 
 > **If Copilot's answer is different**: That's expected. Copilot's responses change from run to run. Check your result against the requirements in each step, not against the exact sample code. If the app or tests break, select **Undo** in the Chat view, or ask Copilot: `The tests now fail with <paste the error>. Fix it.` To start the lab again, run `git restore .` in the terminal from the `AccelerateDevGHCopilot` folder. This discards all your changes to files in that folder. It doesn't delete new files, so delete those yourself.
 
@@ -238,7 +249,7 @@ Use the following steps to complete this section of the exercise:
 
 1. Verify that the application exits and the debug session ends. If the debug session is still running, stop it.
 
-    > **TIP**: Running the application updates the sample data in **library/infrastructure/Json/Loans.json**, for example when you return a book. If you run the application again, the results might not match the steps in this exercise. To restore the original sample data, run the following command in a terminal from the **AccelerateDevGHCopilot** folder:
+    > **TIP**: Running the application updates the sample data in **library/infrastructure/Json/Loans.json**, for example when you return a book. If you run the application again, the results might not match the steps in this exercise. To restore the original sample data, run the following command in the terminal from the **AccelerateDevGHCopilot** folder. If the terminal is in the **library** folder, run `cd ..` first.
     >
     > ```bash
     > git restore library/infrastructure/Json
