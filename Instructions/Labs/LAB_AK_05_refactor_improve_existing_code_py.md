@@ -193,7 +193,7 @@ Use the following steps to complete this section of the exercise:
     #codebase I need to refactor library/console/console_app.py to: replace the `if/elif` chain in `run()` and the `if/elif` chains in the input handlers with dictionary dispatch; keep the existing `getattr` checks with default values; make the mappings explicit; handle unknown states and input clearly. Provide refactored code to apply.
     ```
 
-    When writing any prompt, clarity and context are important. Using chat participants, slash commands, and chat variables helps to define context in a way that GitHub Copilot can understand.
+    When writing any prompt, clarity and context are important. **#** mentions such as **#codebase** and the files that you attach to the chat give GitHub Copilot the context it needs. **/** commands such as **/explain** are shortcuts for common tasks.
 
     For a prompt that asks GitHub Copilot how to solve a problem, start with the problem that you're trying to solve. Use concise sentences to describe details, specify constraints, and identify resources. Finally, be sure to tell GitHub Copilot what to include in the response.
 
