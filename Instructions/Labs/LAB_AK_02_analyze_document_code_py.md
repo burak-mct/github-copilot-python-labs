@@ -197,11 +197,19 @@ Use the following steps to complete this section of the exercise:
 
     The data files use ID properties to link entities. For example, each loan in **Loans.json** has a **PatronId** property that links to the patron in **Patrons.json** with the same **Id**. The JSON files contain data for authors, books, book items, patrons, and loans.
 
+    The following diagram shows what each file keeps track of and how the records link together.
+
+    ![What the Library App keeps track of: authors, books, book copies, members, and loans, and how they link together.](./Media/library-app-what-it-stores.svg)
+
     > **NOTE**: Notice that Author names, book titles, and patron names have been anonymized for the purposes of this training.
 
 ### Run the application
 
 Running the application helps you understand the user interface, key features of the application, and how app components interact.
+
+The following diagram shows what library staff can do in the application. The steps in this section walk you through part of it. You add the book search in Lab 03.
+
+![How the Library App works: find a member in three steps, then renew their membership, return or extend a book, or find and lend a book.](./Media/library-app-how-it-works.svg)
 
 Use the following steps to complete this section of the exercise:
 

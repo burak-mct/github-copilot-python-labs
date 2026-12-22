@@ -25,18 +25,6 @@ Each lab's folder already contains the finished work from the previous lab. You 
 
 ## Labs
 
-Labs 02–05 use the same small Python library application. These diagrams give you a quick overview of what library staff can do and how the app stores its data.
-
-### What library staff can do
-
-![How the Library App works: find a member in three steps, then renew their membership, return or extend a book, or find and lend a book.](./Instructions/Labs/Media/library-app-how-it-works.svg)
-
-### How the data is organized
-
-The app stores records in JSON files rather than using a separate database server. The diagram shows the main record types and how their IDs link together.
-
-![What the Library App keeps track of: authors, books, book copies, members, and loans, and how they link together.](./Instructions/Labs/Media/library-app-what-it-stores.svg)
-
 | Lab | Instructions | Time | Folder to open in VS Code |
 |---|---|---|---|
 | 00a | [Configure your lab environment](Instructions/Labs/LAB_AK_00_configure_lab_environment_py.md) | 30 min | The root folder of your copy |
