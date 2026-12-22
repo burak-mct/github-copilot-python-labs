@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="930" viewBox="0 0 1200 930" role="img" aria-labelledby="title description">
+  <title id="title">What the Library App keeps track of</title>
+  <desc id="description">The app keeps five kinds of records. An author writes books. A book is a title in the catalog and can have several physical copies on the shelf. A member borrows copies, and each borrowing is saved as a loan that records which copy, which member, the date borrowed, the due date, and the return date, which stays blank until the book comes back. Example from the sample data: Author One wrote Book One; the library has one copy of it; Patron One borrowed that copy on June 10, it is due back June 24, and it has not been returned yet. Each record has an ID number that other records use to point to it, and each kind of record is saved in its own JSON file.</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:#1E293B}
+      .title{font-size:34px;font-weight:700}
+      .subtitle{font-size:17px;fill:#475569}
+      .head{font-size:22px;font-weight:700}
+      .file{font-family:Consolas,"Courier New",monospace;font-size:12.5px;fill:#94A3B8}
+      .body{font-size:15.5px;fill:#475569}
+      .label{font-size:11.5px;font-weight:700;letter-spacing:1.5px;fill:#94A3B8}
+      .item{font-size:15px;fill:#1E293B}
+      .pill{font-size:14px;font-weight:700;fill:#475569}
+      .story{font-size:15.5px;fill:#78350F}
+      .storyStrong{font-weight:700;fill:#78350F}
+      .note{font-size:14.5px;fill:#475569}
+      .card{fill:#fff;filter:url(#shadow)}
+      .link{fill:none;stroke:#CBD5E1;stroke-width:3}
+      .rule{stroke:#E2E8F0;stroke-width:1.5}
+    </style>
+  </defs>
+
+  <rect width="1200" height="930" rx="28" fill="#F8FAFC"/>
+
+  <text x="60" y="78" class="title">What the Library App keeps track of</text>
+  <text x="60" y="110" class="subtitle">Five kinds of records, linked together, describe every book in the library and who has borrowed it.</text>
+
+  <!-- ===================== LINKS (drawn first, behind cards) ===================== -->
+  <path d="M360 305H450" class="link"/>
+  <path d="M750 305H840" class="link"/>
+  <path d="M990 440V520" class="link"/>
+  <path d="M750 655H840" class="link"/>
+
+  <!-- ===================== AUTHOR ===================== -->
+  <rect x="60" y="170" width="300" height="270" rx="20" class="card"/>
+  <rect x="60" y="170" width="300" height="8" rx="4" fill="#8B5CF6"/>
+  <g transform="translate(84 198)">
+    <circle cx="28" cy="28" r="28" fill="#EDE9FE"/>
+    <circle cx="24" cy="21" r="8" fill="#7C3AED"/>
+    <path d="M10 44c1.5-8 7-12 14-12s12.5 4 14 12Z" fill="#7C3AED"/>
+    <path d="M36 42L47 23l4 2.5-11 19-5 2Z" fill="#C4B5FD" stroke="#7C3AED" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="156" y="222" class="head">Author</text>
+  <text x="156" y="244" class="file">Authors.json</text>
+  <text x="84" y="290" class="body">The person who wrote a book.</text>
+  <line x1="84" y1="318" x2="336" y2="318" class="rule"/>
+  <text x="84" y="344" class="label">WHAT IT REMEMBERS</text>
+  <text x="84" y="370" class="item">• Name</text>
+
+  <!-- ===================== BOOK ===================== -->
+  <rect x="450" y="170" width="300" height="270" rx="20" class="card"/>
+  <rect x="450" y="170" width="300" height="8" rx="4" fill="#3B82F6"/>
+  <g transform="translate(474 198)">
+    <circle cx="28" cy="28" r="28" fill="#DBEAFE"/>
+    <rect x="16" y="12" width="26" height="33" rx="3" fill="#2563EB"/>
+    <rect x="16" y="12" width="6" height="33" rx="2" fill="#1D4ED8"/>
+    <rect x="26" y="19" width="12" height="3" rx="1.5" fill="#BFDBFE"/>
+    <rect x="26" y="25" width="9" height="3" rx="1.5" fill="#BFDBFE"/>
+  </g>
+  <text x="546" y="222" class="head">Book</text>
+  <text x="546" y="244" class="file">Books.json</text>
+  <text x="474" y="290" class="body">A title in the library's catalog.</text>
+  <line x1="474" y1="318" x2="726" y2="318" class="rule"/>
+  <text x="474" y="344" class="label">WHAT IT REMEMBERS</text>
+  <text x="474" y="370" class="item">• Title, author and genre</text>
+  <text x="474" y="394" class="item">• ISBN and cover picture</text>
+
+  <!-- ===================== COPY ===================== -->
+  <rect x="840" y="170" width="300" height="270" rx="20" class="card"/>
+  <rect x="840" y="170" width="300" height="8" rx="4" fill="#14B8A6"/>
+  <g transform="translate(864 198)">
+    <circle cx="28" cy="28" r="28" fill="#CCFBF1"/>
+    <rect x="13" y="14" width="8" height="28" rx="2" fill="#5EEAD4"/>
+    <rect x="23" y="18" width="8" height="24" rx="2" fill="#0D9488"/>
+    <rect x="33" y="14" width="8" height="28" rx="2" fill="#2DD4BF"/>
+    <path d="M10 43.5H46" stroke="#0F766E" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="936" y="222" class="head">Book copy</text>
+  <text x="936" y="244" class="file">BookItems.json</text>
+  <text x="864" y="290" class="body">One physical copy of a book.</text>
+  <text x="864" y="312" class="body" style="font-size:14px;fill:#64748B">A title can have several copies.</text>
+  <line x1="864" y1="328" x2="1116" y2="328" class="rule"/>
+  <text x="864" y="352" class="label">WHAT IT REMEMBERS</text>
+  <text x="864" y="378" class="item">• Which book it is</text>
+  <text x="864" y="402" class="item">• Date added and condition</text>
+
+  <!-- ===================== EXAMPLE ===================== -->
+  <rect x="60" y="520" width="300" height="270" rx="20" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1.5"/>
+  <g transform="translate(84 544)">
+    <circle cx="18" cy="18" r="18" fill="#F59E0B"/>
+    <path d="M18 8a7 7 0 0 0-4 12.7V24h8v-3.3A7 7 0 0 0 18 8Z" fill="#fff"/>
+    <rect x="14.5" y="26" width="7" height="2.5" rx="1.2" fill="#fff"/>
+  </g>
+  <text x="132" y="568" class="head" style="font-size:19px;fill:#92400E">For example…</text>
+  <text x="84" y="616" class="story"><tspan class="storyStrong">Author One</tspan> wrote <tspan class="storyStrong">Book One</tspan>.</text>
+  <text x="84" y="646" class="story">The library has one copy of it,</text>
+  <text x="84" y="668" class="story">in good condition.</text>
+  <text x="84" y="698" class="story"><tspan class="storyStrong">Patron One</tspan> borrowed that copy</text>
+  <text x="84" y="720" class="story">on June 10. It's due back June 24</text>
+  <text x="84" y="742" class="story">and hasn't been returned yet.</text>
+
+  <!-- ===================== MEMBER ===================== -->
+  <rect x="450" y="520" width="300" height="270" rx="20" class="card"/>
+  <rect x="450" y="520" width="300" height="8" rx="4" fill="#F97316"/>
+  <g transform="translate(474 548)">
+    <circle cx="28" cy="28" r="28" fill="#FFEDD5"/>
+    <rect x="9" y="15" width="38" height="27" rx="5" fill="#fff" stroke="#EA580C" stroke-width="3"/>
+    <circle cx="20" cy="26" r="4.5" fill="#EA580C"/>
+    <path d="M13 37c1.5-4 4-5.5 7-5.5s5.5 1.5 7 5.5" fill="#EA580C"/>
+    <rect x="30" y="22" width="12" height="3.5" rx="1.75" fill="#FDBA74"/>
+    <rect x="30" y="29" width="9" height="3.5" rx="1.75" fill="#FDBA74"/>
+  </g>
+  <text x="546" y="572" class="head">Member</text>
+  <text x="546" y="594" class="file">Patrons.json</text>
+  <text x="474" y="640" class="body">Someone with a library card.</text>
+  <line x1="474" y1="668" x2="726" y2="668" class="rule"/>
+  <text x="474" y="694" class="label">WHAT IT REMEMBERS</text>
+  <text x="474" y="720" class="item">• Name and photo</text>
+  <text x="474" y="744" class="item">• Membership start and end</text>
+
+  <!-- ===================== LOAN ===================== -->
+  <rect x="840" y="520" width="300" height="270" rx="20" class="card"/>
+  <rect x="840" y="520" width="300" height="8" rx="4" fill="#EC4899"/>
+  <g transform="translate(864 548)">
+    <circle cx="28" cy="28" r="28" fill="#FCE7F3"/>
+    <path d="M15 11h26v34l-4.3-3-4.3 3-4.4-3-4.3 3-4.4-3-4.3 3Z" fill="#fff" stroke="#DB2777" stroke-width="2.6" stroke-linejoin="round"/>
+    <rect x="20" y="18" width="16" height="3" rx="1.5" fill="#F9A8D4"/>
+    <rect x="20" y="24" width="12" height="3" rx="1.5" fill="#F9A8D4"/>
+    <circle cx="40" cy="38" r="9" fill="#DB2777"/>
+    <path d="M40 33v5.5l3.5 2.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="936" y="572" class="head">Loan</text>
+  <text x="936" y="594" class="file">Loans.json</text>
+  <text x="864" y="640" class="body">A record of one borrowing.</text>
+  <line x1="864" y1="668" x2="1116" y2="668" class="rule"/>
+  <text x="864" y="694" class="label">WHAT IT REMEMBERS</text>
+  <text x="864" y="720" class="item">• Which copy and which member</text>
+  <text x="864" y="744" class="item">• Date borrowed and due date</text>
+  <text x="864" y="768" class="item">• Date returned <tspan style="fill:#94A3B8">(blank until back)</tspan></text>
+
+  <!-- ===================== LINK LABELS (on top) ===================== -->
+  <rect x="363" y="290" width="84" height="30" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="405" y="310" class="pill" text-anchor="middle">writes</text>
+
+  <rect x="753" y="290" width="84" height="30" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="795" y="310" class="pill" text-anchor="middle">has</text>
+
+  <rect x="940" y="465" width="100" height="30" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="990" y="485" class="pill" text-anchor="middle">lent out</text>
+
+  <rect x="753" y="640" width="84" height="30" rx="15" fill="#fff" stroke="#CBD5E1" stroke-width="1.5"/>
+  <text x="795" y="660" class="pill" text-anchor="middle">borrows</text>
+
+  <!-- ===================== FOOTER ===================== -->
+  <rect x="60" y="826" width="1080" height="72" rx="18" fill="#EEF2FF"/>
+  <g transform="translate(84 844)">
+    <circle cx="18" cy="18" r="18" fill="#6366F1"/>
+    <text x="18" y="24" text-anchor="middle" style="font-size:17px;font-weight:700;fill:#fff">#</text>
+  </g>
+  <text x="136" y="859" class="head" style="font-size:17px">Every record has its own ID number, and records point to each other by ID.</text>
+  <text x="136" y="883" class="note">That's how a loan knows which copy and which member it's about. Each kind of record is saved in its own JSON file.</text>
+</svg>
