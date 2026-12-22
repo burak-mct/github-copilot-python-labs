@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title description">
+  <title id="title">How the Library App works</title>
+  <desc id="description">A librarian finds a member in three steps: type the member's name, pick the right person from the list, and open the member's page showing their membership date and borrowed books. From the member's page they can do one of three things: renew the membership for one more year, return a book or keep it two more weeks, or find a book and lend it if a copy is on the shelf. Finding and lending books is added in Lab 03. After each task the app goes back to the member's page. At any time the librarian can start a new search or quit.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#94A3B8"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;fill:#1E293B}
+      .title{font-size:34px;font-weight:700}
+      .subtitle{font-size:17px;fill:#475569}
+      .section{font-size:14px;font-weight:700;letter-spacing:2px;fill:#64748B}
+      .stepnum{font-size:18px;font-weight:700;fill:#fff}
+      .head{font-size:21px;font-weight:700}
+      .body{font-size:15.5px;fill:#475569}
+      .tag{font-size:12.5px;font-weight:700;fill:#fff}
+      .key{font-family:Consolas,"Courier New",monospace;font-size:14px;font-weight:700}
+      .note{font-size:14.5px;fill:#64748B}
+      .card{fill:#fff;filter:url(#shadow)}
+      .flow{fill:none;stroke:#94A3B8;stroke-width:3;stroke-linecap:round;marker-end:url(#arrow)}
+      .loop{fill:none;stroke:#94A3B8;stroke-width:2.5;stroke-dasharray:2 7;stroke-linecap:round}
+    </style>
+  </defs>
+
+  <rect width="1200" height="860" rx="28" fill="#F8FAFC"/>
+
+  <text x="60" y="78" class="title">How the Library App works</text>
+  <text x="60" y="110" class="subtitle">A librarian looks up a member, then helps them with their membership or their books.</text>
+
+  <!-- ============ PART 1: FIND THE MEMBER ============ -->
+  <text x="60" y="168" class="section">FIRST, FIND THE MEMBER</text>
+
+  <!-- Step 1 -->
+  <rect x="60" y="188" width="330" height="200" rx="20" class="card"/>
+  <rect x="60" y="188" width="330" height="8" rx="4" fill="#3B82F6"/>
+  <circle cx="102" cy="238" r="20" fill="#3B82F6"/><text x="102" y="244.5" class="stepnum" text-anchor="middle">1</text>
+  <g transform="translate(300 206)">
+    <circle cx="30" cy="30" r="30" fill="#DBEAFE"/>
+    <circle cx="26" cy="26" r="11" fill="none" stroke="#2563EB" stroke-width="4"/>
+    <path d="M34 34L43 43" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <text x="84" y="302" class="head">Type a name</text>
+  <text x="84" y="330" class="body">Search for the member who is</text>
+  <text x="84" y="352" class="body">at the desk.</text>
+
+  <!-- Step 2 -->
+  <rect x="435" y="188" width="330" height="200" rx="20" class="card"/>
+  <rect x="435" y="188" width="330" height="8" rx="4" fill="#3B82F6"/>
+  <circle cx="477" cy="238" r="20" fill="#3B82F6"/><text x="477" y="244.5" class="stepnum" text-anchor="middle">2</text>
+  <g transform="translate(675 206)">
+    <circle cx="30" cy="30" r="30" fill="#DBEAFE"/>
+    <rect x="13" y="16" width="34" height="7" rx="3.5" fill="#93C5FD"/>
+    <rect x="13" y="27" width="34" height="7" rx="3.5" fill="#2563EB"/>
+    <rect x="13" y="38" width="34" height="7" rx="3.5" fill="#93C5FD"/>
+  </g>
+  <text x="459" y="302" class="head">Pick the right person</text>
+  <text x="459" y="330" class="body">Choose them from the list of</text>
+  <text x="459" y="352" class="body">matches. No match? Try again.</text>
+
+  <!-- Step 3 -->
+  <rect x="810" y="188" width="330" height="200" rx="20" class="card"/>
+  <rect x="810" y="188" width="330" height="8" rx="4" fill="#3B82F6"/>
+  <circle cx="852" cy="238" r="20" fill="#3B82F6"/><text x="852" y="244.5" class="stepnum" text-anchor="middle">3</text>
+  <g transform="translate(1050 206)">
+    <circle cx="30" cy="30" r="30" fill="#DBEAFE"/>
+    <rect x="11" y="17" width="38" height="27" rx="5" fill="#fff" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="22" cy="28" r="4.5" fill="#2563EB"/>
+    <path d="M15 39c1.5-4 4-5.5 7-5.5s5.5 1.5 7 5.5" fill="#2563EB"/>
+    <rect x="32" y="24" width="12" height="3.5" rx="1.75" fill="#93C5FD"/>
+    <rect x="32" y="31" width="9" height="3.5" rx="1.75" fill="#93C5FD"/>
+  </g>
+  <text x="834" y="302" class="head">See their page</text>
+  <text x="834" y="330" class="body">When their membership ends</text>
+  <text x="834" y="352" class="body">and which books they borrowed.</text>
+
+  <path d="M394 288H427" class="flow"/>
+  <path d="M769 288H802" class="flow"/>
+
+  <!-- connector from step 3 down to the choices -->
+  <path d="M975 392V444H600V472" class="flow"/>
+
+  <!-- ============ PART 2: CHOOSE WHAT TO DO ============ -->
+  <text x="60" y="424" class="section">THEN, CHOOSE WHAT TO DO</text>
+
+  <!-- Renew -->
+  <rect x="60" y="480" width="330" height="236" rx="20" class="card"/>
+  <rect x="60" y="480" width="330" height="8" rx="4" fill="#10B981"/>
+  <g transform="translate(84 508)">
+    <circle cx="32" cy="32" r="32" fill="#D1FAE5"/>
+    <rect x="14" y="17" width="36" height="32" rx="6" fill="#fff" stroke="#059669" stroke-width="3"/>
+    <path d="M14 27H50" stroke="#059669" stroke-width="3"/>
+    <path d="M23 12V21M41 12V21" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M24 38l5 5 11-10" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="84" y="608" class="head">Renew membership</text>
+  <text x="84" y="636" class="body">Adds one more year to the</text>
+  <text x="84" y="658" class="body">member's card.</text>
+  <rect x="84" y="676" width="96" height="26" rx="13" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="132" y="694" class="key" text-anchor="middle" fill="#047857">press m</text>
+
+  <!-- Return or extend -->
+  <rect x="435" y="480" width="330" height="236" rx="20" class="card"/>
+  <rect x="435" y="480" width="330" height="8" rx="4" fill="#F59E0B"/>
+  <g transform="translate(459 508)">
+    <circle cx="32" cy="32" r="32" fill="#FEF3C7"/>
+    <path d="M17 18h13a4 4 0 0 1 4 4v26a4 4 0 0 0-4-4H17Z" fill="#fff" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M47 18H34v30a4 4 0 0 1 4-4h9Z" fill="#fff" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="48" cy="47" r="10" fill="#D97706"/>
+    <path d="M48 41v6l4 3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="459" y="608" class="head">Return or extend a book</text>
+  <text x="459" y="636" class="body">Pick one of their books, then mark</text>
+  <text x="459" y="658" class="body">it returned or keep it 2 more weeks.</text>
+  <rect x="459" y="676" width="128" height="26" rx="13" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="523" y="694" class="key" text-anchor="middle" fill="#B45309">press r or e</text>
+
+  <!-- Find and lend a book -->
+  <rect x="810" y="480" width="330" height="236" rx="20" class="card"/>
+  <rect x="810" y="480" width="330" height="8" rx="4" fill="#8B5CF6"/>
+  <g transform="translate(834 508)">
+    <circle cx="32" cy="32" r="32" fill="#EDE9FE"/>
+    <rect x="13" y="15" width="9" height="34" rx="2" fill="#A78BFA"/>
+    <rect x="24" y="20" width="9" height="29" rx="2" fill="#7C3AED"/>
+    <rect x="35" y="15" width="9" height="34" rx="2" fill="#C4B5FD"/>
+    <path d="M10 50H52" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="45" cy="40" r="8" fill="#fff" stroke="#7C3AED" stroke-width="3"/>
+    <path d="M51 46L56 51" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <rect x="1012" y="522" width="104" height="26" rx="13" fill="#8B5CF6"/>
+  <text x="1064" y="540" class="tag" text-anchor="middle">NEW IN LAB 03</text>
+  <text x="834" y="608" class="head">Find and lend a book</text>
+  <text x="834" y="636" class="body">On the shelf? Lend it to them.</text>
+  <text x="834" y="658" class="body">Already out? See when it's due back.</text>
+  <rect x="834" y="676" width="96" height="26" rx="13" fill="#F5F3FF" stroke="#DDD6FE"/>
+  <text x="882" y="694" class="key" text-anchor="middle" fill="#6D28D9">press b</text>
+
+  <path d="M600 444H225V472" class="flow"/>
+  <path d="M975 444V472" class="flow"/>
+
+  <!-- ============ FOOTER ============ -->
+  <rect x="60" y="752" width="1080" height="72" rx="18" fill="#EEF2FF"/>
+  <g transform="translate(84 770)">
+    <circle cx="18" cy="18" r="18" fill="#6366F1"/>
+    <path d="M11 18a7 7 0 1 1 2.2 5.1" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M9 13v6h6" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="136" y="785" class="head" style="font-size:17px">After each task, the app goes back to the member's page.</text>
+  <text x="136" y="809" class="note">Any time: press <tspan class="key" fill="#4338CA">s</tspan> to search for another member, or <tspan class="key" fill="#4338CA">q</tspan> to quit. Labs 04–05 test and tidy up these same steps.</text>
+</svg>
